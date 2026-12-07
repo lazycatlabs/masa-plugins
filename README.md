@@ -1,34 +1,31 @@
 # Masa plugins
 
-The plugins in Masa's gallery at [masa.lazycatlabs.com/plugins](https://masa.lazycatlabs.com/plugins): every plugin that
-isn't built into Masa. The site reads this repository as its `plugins/` folder (a git submodule) and lists exactly what's
-here.
+The plugins Masa's developers made for the gallery at [masa.lazycatlabs.com/plugins](https://masa.lazycatlabs.com/plugins),
+apart from the plugins built into Masa. Plugins from other developers are approved and kept in the site's own `plugins/`
+folder. The site reads this repository as its `official/` folder (a git submodule) and lists both.
 
-| File | What it is |
-| --- | --- |
-| `<name>.json` | One plugin, named after the last part of its id (`com.yourname.deep-work` → `deep-work.json`): the gallery's details (`category`, `color`, `addedAt`, `updatedAt`) around the `package` Masa installs |
-| `published.json` | Every published `id@version` and its SHA-256, written by the site's build. Never edit an entry |
-| `revoked.json` | Ids taken down from the gallery; Masa switches them off at its next check |
+## Plugins
+
+| Plugin | Id | Version | What it shows |
+| --- | --- | --- | --- |
+| [Agent Activity](agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.1.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been going, on Today or the floating timer |
 
 ## Add or update a plugin
 
-1. Write the package as the docs at [masa.lazycatlabs.com/docs](https://masa.lazycatlabs.com/docs) describe, and check it
-   with the checker on the gallery page.
-2. Open a pull request adding `<name>.json`. For an update, raise `version` and `updatedAt`: a published version is never
-   changed in place, since Masa checks each download against its SHA-256.
-3. A reviewer checks it against [the publishing rules](https://masa.lazycatlabs.com/docs/publishing). Merging is the
-   approval.
+1. Write the package as [the docs](https://masa.lazycatlabs.com/docs) describe, in one file named after the last part of
+   its id (`com.lazycatlabs.deep-work` → `deep-work.json`): the gallery's details (`category`, `color`, `addedAt`,
+   `updatedAt`) around the `package` Masa installs. Add it to the list above.
+2. For an update, raise `version` and `updatedAt`: a published version is never changed in place, since Masa checks each
+   download against its SHA-256.
+3. Check it with the checker on the gallery page, then open a pull request.
 
 ## Publish
 
-In the site's repository, move the submodule to the merged commit, build (which checks every plugin and records new
-versions in `published.json` here: commit that too) and deploy:
+In the site's repository, move the submodule to the merged commit, check, commit and deploy. The build checks every
+plugin and records each new version in the site's `plugins/published.json`; commit that too.
 
-    git -C plugins pull origin main
+    git -C official pull origin main
     bun run check
-    git -C plugins commit -am "chore: record published versions" && git -C plugins push   # when published.json changed
-    git commit -am "chore(plugins): publish <name> <version>"
+    git add official plugins/published.json && git commit -m "chore(plugins): publish <name> <version>"
 
-## Take one down
-
-Add its id to `revoked.json` and delete its file.
+To take one down, add its id to the site's `plugins/revoked.json` and delete its file here.
