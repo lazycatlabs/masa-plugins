@@ -6,7 +6,7 @@
   "package": {
     "schemaVersion": 2,
     "id": "com.lazycatlabs.agent-activity",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "name": {
       "en": "Agent Activity",
       "id": "Aktivitas Agent",
@@ -19,6 +19,7 @@
     },
     "author": "Lazycat Labs",
     "symbol": "sparkle",
+    "minMasaVersion": "1.0.0",
     "widget": {
       "slots": [
         "today",

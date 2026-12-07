@@ -8,7 +8,7 @@ folder. The site reads this repository as its `official/` folder (a git submodul
 
 | Plugin | Id | Version | What it shows |
 | --- | --- | --- | --- |
-| [Agent Activity](agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.1.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been going, on Today or the floating timer |
+| [Agent Activity](agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.2.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been going, on Today or the floating timer |
 
 ## Add or update a plugin
 
