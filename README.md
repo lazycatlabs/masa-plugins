@@ -9,7 +9,7 @@ needs a deploy.
 
 | Plugin | Id | Version | What it shows |
 | --- | --- | --- | --- |
-| [Agent Activity](plugins/agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.4.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task, on Today or the floating timer; hidden when none is, and while one is, focus doesn't pause as idle |
+| [Agent Activity](plugins/agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.5.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task in minutes and seconds, on Today or the floating timer; gone about two to three minutes after an agent's last step (it redraws once a minute), and focus doesn't pause as idle until agents have been quiet for five minutes |
 
 ## Submit a plugin
 
