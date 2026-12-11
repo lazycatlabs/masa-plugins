@@ -31,6 +31,19 @@ needs a deploy.
 To update your plugin, raise `version` and `updatedAt` in the same file: a published version is never changed in place,
 since Masa checks each download against its SHA-256.
 
+What the check holds a pull request from outside Masa's team to:
+
+- **One file in `plugins/`**, nothing else: not the ledger, `revoked.json`, the rules or the workflows.
+- **Your plugin stays yours.** A plugin belongs to the GitHub account that first published it: only that account (or a
+  maintainer) can update or remove it. A file name that's taken is someone else's plugin; pick another id.
+- **Your own id.** `com.lazycatlabs.*` is for Masa's developers; use something like `com.yourname.plugin-name`.
+
+The check runs straight away, also on your first pull request here, and again on every push. When it's merged, a comment
+on your pull request links to your plugin's page.
+
+No GitHub account? Email the file to help.me@lazycatlabs.com with the same details as the pull request template; we
+open the pull request for you, with you as the author in the file. Updates then come the same way.
+
 ## Review and approve (maintainers)
 
 - Read the file: the script, the permissions it asks for, credits and license, against
@@ -38,7 +51,8 @@ since Masa checks each download against its SHA-256.
 - **Approve = squash and merge.** The **Publish plugins** workflow checks again, records the new `id@version` and its
   SHA-256 in `plugins/published.json` (a bot commit) and deploys to Pages. The gallery shows it within about 15 minutes
   (Pages and the site each cache the index for a few minutes).
-- **Reject:** comment why and close the pull request.
+- **Reject:** comment why and close the pull request. Asking for changes is the same: the check reruns on every push.
+- **A plugin someone emailed:** open the pull request yourself; you're its owner on GitHub from then on.
 - **Take one down:** add its id to `plugins/revoked.json` and delete its file. Masa switches it off at its next check.
 
 The check runs main's checker on a pull request's files as data, never the pull request's code, and a pull request from

@@ -21,6 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
       TRUSTED: ${{ contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
     steps:
       - name: Checkout main (the checker and the ledger)
@@ -48,6 +49,15 @@ jobs:
             if [ "$TRUSTED" != true ]; then
               other=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' | awk '!/^plugins\/[a-z0-9-]+\.json$/ || /^plugins\/(published|revoked)\.json$/')
               [ -n "$other" ] && printf 'A plugin pull request changes only its own file in plugins/. Also changed:\n%s\n' "$other" && exit 1
+              for f in $(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename'); do
+                # A plugin belongs to whoever first published it: only they (or a maintainer) may change or remove it.
+                if [ -f "base/$f" ]; then
+                  owner=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=$f&per_page=100" --paginate --jq '.[].author.login' | tail -1)
+                  [ "$owner" != "$AUTHOR" ] && echo "$f is @$owner's plugin: only they or a maintainer can change it. Choose another id for a plugin of your own." && exit 1
+                fi
+                # Ids under com.lazycatlabs are Masa's developers' own.
+                [ -f "pr/$f" ] && node -e 'const id=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package?.id ?? ""; if (/^com\.lazycatlabs\./.test(id)) { console.log(`${process.argv[1].slice(3)}: com.lazycatlabs.* ids are Masa's developers' own; use your own, like com.yourname.plugin-name`); process.exit(1) }' "pr/$f" || exit 1
+              done
             fi
             PLUGINS_DIR=pr/plugins LEDGER=base/plugins/published.json node base/scripts/build.mjs --check 2>&1 || exit 1
             # Maintainers may change the rules too: run the pull request's own checker and tests on it.
