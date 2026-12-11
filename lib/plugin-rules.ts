@@ -1,0 +1,96 @@
+// What Masa accepts in a plugin: the same checks as PluginPackage.swift. Used by scripts/build.mjs, the site's docs and the
+// checker on /plugins, so a creator sees the same answer Masa would give.
+export const LIMITS = { bytes: 5_242_880, items: 1000, templates: 50, pomodoros: 20, text: 300, quote: 300, author: 80, id: 100 };
+export const CATEGORIES = ['Quotes', 'Blocklists', 'Days', 'Templates', 'Views'];
+/** Schema 2: a widget (a script Masa runs sandboxed), settings it changes, and assets: pictures for its views and a share card, fonts for a share card. PluginWidget.swift. */
+export const WIDGET = { script: 65_536, options: 10, choices: 10, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, assetsTotal: 3_145_728 };
+export const SLOTS = ['today', 'timer', 'shareCard'];
+const SETTINGS: Record<string, (v: unknown) => boolean> = {
+  ...Object.fromEntries(['idleDetection', 'breathBeforeFocus', 'autoStartNextFocus', 'builtInQuotes', 'suggestBreakIdeas', 'celebrateCompletions', 'glowOnFocusChange', 'cursorCountdown'].map((k) => [k, (v: unknown) => typeof v === 'boolean'])),
+  focusNoise: (v) => ['none', 'rain', 'heavyRain', 'waves', 'stream', 'crickets', 'campfire', 'fan', 'airConditioner', 'washingMachine', 'vacuum', 'hairDryer', 'tvStatic', 'airplane'].includes(v as string),
+  floatingStyle: (v) => ['standard', 'compact', 'ring', 'minimal'].includes(v as string)
+};
+export const SETTING_KEYS = Object.keys(SETTINGS);
+export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', ...SETTING_KEYS.map((k) => `settings.${k}`)];
+const unique = (a: unknown[]) => new Set(a).size === a.length;
+const option = (o: any): boolean => {
+  if (typeof o?.key !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(o.key) || !text(o.title)) return false;
+  if (typeof o.toggle === 'boolean' && o.choice === undefined) return o.choices === undefined;
+  if (o.toggle !== undefined || typeof o.choice !== 'string' || !Array.isArray(o.choices)) return false;
+  const values = o.choices.map((c: any) => c?.value);
+  return values.length >= 2 && values.length <= WIDGET.choices && unique(values) && values.includes(o.choice) && o.choices.every((c: any) => text(c.title)) && values.every((v: unknown) => typeof v === 'string' && !!v && v.length <= 40);
+};
+function widgetProblem(w: any): string | undefined {
+  if (!w || typeof w !== 'object') return 'widget is an object.';
+  if (!Array.isArray(w.slots) || !w.slots.length || !unique(w.slots) || !w.slots.every((s: string) => SLOTS.includes(s))) return `widget.slots: one or more of ${SLOTS.join(', ')}, each once.`;
+  const granted = w.permissions ?? [];
+  if (!Array.isArray(granted) || !unique(granted) || !granted.every((x: string) => PERMISSIONS.includes(x))) return 'widget.permissions: each once, from the list in the docs.';
+  if (typeof w.script !== 'string' || !w.script.trim() || new TextEncoder().encode(w.script).length > WIDGET.script) return `widget.script is needed, up to ${WIDGET.script / 1024} KB.`;
+  const [lo, hi] = WIDGET.refresh;
+  if (w.refreshMinutes !== undefined && !(Number.isInteger(w.refreshMinutes) && w.refreshMinutes >= lo && w.refreshMinutes <= hi)) return `widget.refreshMinutes: ${lo} to ${hi}.`;
+  if (w.refreshMinutes === undefined && granted.some((x: string) => x.startsWith('settings.'))) return 'widget.refreshMinutes is needed to change settings, so a change lets go when the plugin stops answering.';
+  const options = w.settings ?? [];
+  if (!Array.isArray(options) || options.length > WIDGET.options || !unique(options.map((o: any) => o?.key))) return `widget.settings: up to ${WIDGET.options}, each key once.`;
+  const o = options.findIndex((x: any) => !option(x));
+  if (o >= 0) return `widget.settings[${o}]: a key, a title, and either toggle (true or false) or choice with 2 to ${WIDGET.choices} choices.`;
+}
+const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]] };
+export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf)$/.exec(name)?.[1];
+function assetsProblem(p: any): string | undefined {
+  const entries = Object.entries(p.assets ?? {});
+  if (!entries.length) return;
+  if (!p.widget) return 'assets are for a widget: only a plugin with a view may bring them.';
+  if (!p.widget.slots?.includes('shareCard') && entries.some(([name]) => !['png', 'jpg'].includes(assetKind(name) ?? ''))) return 'fonts are for a share card: only a widget with the shareCard slot may bring them.';
+  if (entries.length > WIDGET.assets) return `Up to ${WIDGET.assets} assets.`;
+  let total = 0;
+  for (const [name, base64] of entries) {
+    const kind = assetKind(name);
+    let bytes: Uint8Array | undefined;
+    try { bytes = typeof base64 === 'string' && /^[A-Za-z0-9+/]*={0,2}$/.test(base64) ? Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)) : undefined; } catch { bytes = undefined; }
+    if (!kind || !bytes || bytes.length > WIDGET.asset || !MAGIC[kind].some((m) => m.every((b, i) => bytes![i] === b))) return `assets["${name}"]: a lowercase name ending .png, .jpg, .ttf or .otf, base64 of that kind of file, up to 1 MB.`;
+    total += bytes.length;
+  }
+  if (total > WIDGET.assetsTotal) return 'assets: up to 3 MB together.';
+}
+const text = (t: any): boolean => !!t && typeof t.en === 'string' && [t.en, t.id, t.ms].filter((s) => s !== undefined).every((s) => typeof s === 'string' && !!s.trim() && [...s].length <= LIMITS.text);
+export const isDate = (s: unknown): boolean => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && new Date(`${s as string}T00:00:00Z`).toISOString().startsWith(s);
+export const isID = (id: unknown): boolean => typeof id === 'string' && id.length <= LIMITS.id && /^[a-z0-9]+(\.[a-z0-9](-?[a-z0-9])*)+$/.test(id);
+const isSite = (s: unknown): boolean => typeof s === 'string' && /^(?!www\.)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(s) && !/(^|\.)localhost$|^[\d.]+$/.test(s);
+
+/** Why Masa would turn the package down, or undefined when it's fine. */
+export function packageProblem(p: any): string | undefined {
+  if (!p || typeof p !== 'object') return 'The file is not a JSON object.';
+  if (p.schemaVersion !== 1 && p.schemaVersion !== 2) return 'schemaVersion must be 1, or 2 for a widget or overrides.';
+  if (p.schemaVersion === 1 && (p.widget !== undefined || p.overrides !== undefined)) return 'A widget or overrides need schemaVersion 2.';
+  if (!isID(p.id)) return 'id must be reverse DNS in lowercase, like com.yourname.plugin-name.';
+  if (typeof p.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(p.version)) return 'version must look like 1.0.0.';
+  if (!text(p.name)) return 'name needs an English text (en), each text 1 to 300 characters.';
+  if (!text(p.summary)) return 'summary needs an English text (en), each text 1 to 300 characters.';
+  if (typeof p.author !== 'string' || !p.author.trim() || p.author.length > 100) return 'author is needed, up to 100 characters.';
+  if (typeof p.symbol !== 'string' || !p.symbol) return 'symbol is needed: an SF Symbol name, like quote.bubble.';
+  if (p.minMasaVersion !== undefined && !/^\d+(\.\d+)*$/.test(p.minMasaVersion)) return 'minMasaVersion must look like 1.0.0.';
+  const { quotes = [], blockedSites = [], days = [], templates = [], overrides = {} } = p;
+  if (![quotes, blockedSites, days, templates].every(Array.isArray)) return 'quotes, blockedSites, days and templates are lists.';
+  if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) return 'overrides is an object.';
+  if (!quotes.length && !blockedSites.length && !days.length && !templates.length && !p.widget && !Object.keys(overrides).length) return 'It adds nothing: give it quotes, blockedSites, days, templates, a widget or overrides.';
+  if ([quotes, blockedSites, days].some((l: any) => l.length > LIMITS.items)) return `A list holds up to ${LIMITS.items} items.`;
+  if (templates.length > LIMITS.templates) return `A plugin holds up to ${LIMITS.templates} templates.`;
+  const q = quotes.findIndex((x: any) => typeof x?.text !== 'string' || !x.text || [...x.text].length > LIMITS.quote || typeof x.author !== 'string' || [...x.author].length > LIMITS.author || (x.kind !== undefined && !['focus', 'rest'].includes(x.kind)));
+  if (q >= 0) return `quotes[${q}]: text up to ${LIMITS.quote} characters, author up to ${LIMITS.author}, kind focus or rest.`;
+  const s = blockedSites.findIndex((x: any) => !isSite(x));
+  if (s >= 0) return `blockedSites[${s}]: a domain in lowercase, without www., https:// or a path, like example.com.`;
+  const d = days.findIndex((x: any) => !isDate(x?.date) || !text(x.title));
+  if (d >= 0) return `days[${d}]: a real date as YYYY-MM-DD and a title.`;
+  const t = templates.findIndex((x: any) => !text(x?.title) || (x.notes !== undefined && !text(x.notes)) || !Number.isInteger(x.pomodoros ?? 0) || (x.pomodoros ?? 0) < 0 || (x.pomodoros ?? 0) > LIMITS.pomodoros || !(x.subtasks ?? []).every(text));
+  if (t >= 0) return `templates[${t}]: a title, optional notes and subtasks, pomodoros 0 to ${LIMITS.pomodoros}.`;
+  if (p.widget !== undefined) { const w = widgetProblem(p.widget); if (w) return w; }
+  const o = Object.entries(overrides).find(([k, v]) => !SETTINGS[k]?.(v));
+  if (o) return `overrides.${o[0]}: not a setting a plugin may change, or not a value it takes.`;
+  return assetsProblem(p);
+}
+
+/** Why the gallery would turn the listing down. */
+export function galleryProblem({ category, color, addedAt, updatedAt, package: p }: any): string | undefined {
+  if (!CATEGORIES.includes(category) || !/^#[0-9a-f]{6}$/.test(color ?? '') || !isDate(addedAt) || !isDate(updatedAt)) return 'bad gallery details';
+  return packageProblem(p);
+}
