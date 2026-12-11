@@ -1,0 +1,99 @@
+name: Review plugins
+
+# Runs main's checker and ledger on a pull request's files, read as data: nothing from the pull request runs here, so it
+# may comment and set the "Masa plugin review" status. Started by "Check plugins" on every pull request and push.
+on:
+  workflow_run:
+    workflows: [Check plugins]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Masa's rules and the gallery's review
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Find the pull request
+        id: pr
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq ".[] | select(.head.sha == \"$SHA\") | [.number, .user.login, .author_association, .head.repo.full_name] | @tsv" | head -1)
+          [ -z "$pr" ] && echo "No open pull request at $SHA." && exit 0
+          IFS=$'\t' read -r number author association repo <<< "$pr"
+          trusted=false; case "$association" in OWNER|MEMBER|COLLABORATOR) trusted=true ;; esac
+          { echo "number=$number"; echo "author=$author"; echo "repo=$repo"; echo "trusted=$trusted"; } >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=pending -f context='Masa plugin review' -f description='Checking…' -f target_url="$RUN" > /dev/null
+
+      - name: Checkout main (the checker and the ledger)
+        if: steps.pr.outputs.number
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+
+      - name: Checkout the pull request's files
+        if: steps.pr.outputs.number
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pr.outputs.repo }}
+          ref: ${{ github.event.workflow_run.head_sha }}
+          path: pr
+          persist-credentials: false
+
+      - if: steps.pr.outputs.number
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check
+        if: steps.pr.outputs.number
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          AUTHOR: ${{ steps.pr.outputs.author }}
+          TRUSTED: ${{ steps.pr.outputs.trusted }}
+        run: |
+          set +e
+          (
+            if [ "$TRUSTED" != true ]; then
+              files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+              other=$(printf '%s\n' "$files" | awk '!/^plugins\/[a-z0-9-]+\.json$/ || /^plugins\/(published|revoked)\.json$/')
+              [ -n "$other" ] && printf 'A plugin pull request changes only its own file in plugins/. Also changed:\n%s\n' "$other" && exit 1
+              for f in $files; do
+                # A plugin belongs to whoever first published it: only they (or a maintainer) may change or remove it.
+                if [ -f "base/$f" ]; then
+                  owner=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=$f&per_page=100" --paginate --jq '.[].author.login' | tail -1)
+                  [ "$owner" != "$AUTHOR" ] && echo "$f is @$owner's plugin: only they or a maintainer can change it. Choose another id for a plugin of your own." && exit 1
+                fi
+                # Ids under com.lazycatlabs are Masa's developers' own.
+                [ -f "pr/$f" ] && node -e 'const id=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package?.id ?? ""; if (/^com\.lazycatlabs\./.test(id)) { console.log(`${process.argv[1].slice(3)}: com.lazycatlabs.* ids are Masa developers’ own; use your own, like com.yourname.plugin-name`); process.exit(1) }' "pr/$f" || exit 1
+              done
+            fi
+            PLUGINS_DIR=pr/plugins LEDGER=base/plugins/published.json node base/scripts/build.mjs --check 2>&1 || exit 1
+            # Maintainers may change the rules too: run the pull request's own checker and tests on it.
+            if [ "$TRUSTED" = true ]; then (cd pr && node scripts/plugin-rules.test.mjs && node scripts/build.mjs --check) 2>&1 || exit 1; fi
+          ) > result.txt
+          status=$?
+          touch reviewed
+          set -e
+          if [ $status = 0 ]; then state=success; head="✅ **Masa would install it, and it passes the gallery's security review.** Merging publishes it: it shows in the gallery within about 15 minutes, no deploy needed."
+          else state=failure; head="❌ **Not ready yet.** Fix what's below and push again; this check runs on every push. The checker at https://masa.lazycatlabs.com/plugins#check gives the same answer as you edit."; fi
+          printf '%s\n\n```text\n%s\n```\n' "$head" "$(cat result.txt)" | tee -a "$GITHUB_STEP_SUMMARY" > comment.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md --edit-last --create-if-none || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=$state -f context='Masa plugin review' -f description="$([ $state = success ] && echo 'Ready to merge' || echo 'See the comment')" -f target_url="$RUN" > /dev/null
+          exit $status
+
+      - name: Mark an unexpected failure
+        if: failure() && steps.pr.outputs.number
+        run: |
+          [ -f reviewed ] || gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=error -f context='Masa plugin review' -f description='The review itself failed' -f target_url="$RUN" > /dev/null
