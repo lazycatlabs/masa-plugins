@@ -25,7 +25,7 @@ needs a deploy.
    `category` is one of Quotes, Blocklists, Days, Templates or Views; `color` is its card's colour. The easiest way
    is [Add file › Create new file](https://github.com/lazycatlabs/masa-plugins/new/main/plugins) on GitHub, which
    forks the repository for you.
-3. The **Check plugins** check runs Masa's rules and the gallery's security review on it and comments with the result.
+3. The **Masa plugin review** check runs Masa's rules and the gallery's security review on it and comments with the result.
    Push fixes until it's green. We review within a week.
 
 To update your plugin, raise `version` and `updatedAt` in the same file: a published version is never changed in place,
@@ -38,7 +38,7 @@ What the check holds a pull request from outside Masa's team to:
   maintainer) can update or remove it. A file name that's taken is someone else's plugin; pick another id.
 - **Your own id.** `com.lazycatlabs.*` is for Masa's developers; use something like `com.yourname.plugin-name`.
 
-The check runs straight away, also on your first pull request here, and again on every push. When it's merged, a comment
+The check runs on every push; on your first pull request here it waits until a maintainer presses **Approve and run** (GitHub's rule for new contributors). When it's merged, a comment
 on your pull request links to your plugin's page.
 
 No GitHub account? Email the file to help.me@lazycatlabs.com with the same details as the pull request template; we
@@ -55,7 +55,8 @@ open the pull request for you, with you as the author in the file. Updates then 
 - **A plugin someone emailed:** open the pull request yourself; you're its owner on GitHub from then on.
 - **Take one down:** add its id to `plugins/revoked.json` and delete its file. Masa switches it off at its next check.
 
-The check runs main's checker on a pull request's files as data, never the pull request's code, and a pull request from
+The review (`review.yml`, started by `check.yml` through `workflow_run`, since GitHub doesn't allow `pull_request_target`
+on public repositories by default) runs main's checker on a pull request's files as data, never the pull request's code, and a pull request from
 outside the team may change only its own file in `plugins/`. Never edit an entry in `published.json`.
 
 ## What's here
