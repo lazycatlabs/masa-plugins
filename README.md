@@ -1,31 +1,72 @@
 # Masa plugins
 
-The plugins Masa's developers made for the gallery at [masa.lazycatlabs.com/plugins](https://masa.lazycatlabs.com/plugins),
-apart from the plugins built into Masa. Plugins from other developers are approved and kept in the site's own `plugins/`
-folder. The site reads this repository as its `official/` folder (a git submodule) and lists both.
+Every plugin in the gallery at [masa.lazycatlabs.com/plugins](https://masa.lazycatlabs.com/plugins), from Masa's
+developers and from everyone else, and the checks they pass. A merge to `main` publishes the gallery: GitHub Actions
+checks every plugin again and puts `index.json` and the packages on GitHub Pages, where the site reads them. Nothing
+needs a deploy.
 
 ## Plugins
 
 | Plugin | Id | Version | What it shows |
 | --- | --- | --- | --- |
-| [Agent Activity](agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.4.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task, on Today or the floating timer; hidden when none is, and while one is, focus doesn't pause as idle |
+| [Agent Activity](plugins/agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.4.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task, on Today or the floating timer; hidden when none is, and while one is, focus doesn't pause as idle |
 
-## Add or update a plugin
+## Submit a plugin
 
-1. Write the package as [the docs](https://masa.lazycatlabs.com/docs) describe, in one file named after the last part of
-   its id (`com.lazycatlabs.deep-work` → `deep-work.json`): the gallery's details (`category`, `color`, `addedAt`,
-   `updatedAt`) around the `package` Masa installs. Add it to the list above.
-2. For an update, raise `version` and `updatedAt`: a published version is never changed in place, since Masa checks each
-   download against its SHA-256.
-3. Check it with the checker on the gallery page, then open a pull request.
+1. Write the package as [the docs](https://masa.lazycatlabs.com/docs) describe and check it with the
+   [checker](https://masa.lazycatlabs.com/plugins#check).
+2. Open a pull request that adds one file, `plugins/<last part of its id>.json` (`com.yourname.deep-work` →
+   `plugins/deep-work.json`): the gallery's details around the `package` Masa installs.
 
-## Publish
+   ```json
+   { "category": "Quotes", "color": "#6fe0a0", "addedAt": "2026-12-11", "updatedAt": "2026-12-11", "package": { "schemaVersion": 1, "id": "com.yourname.deep-work", "…": "…" } }
+   ```
 
-In the site's repository, move the submodule to the merged commit, check, commit and deploy. The build checks every
-plugin and records each new version in the site's `plugins/published.json`; commit that too.
+   `category` is one of Quotes, Blocklists, Days, Templates or Views; `color` is its card's colour. The easiest way
+   is [Add file › Create new file](https://github.com/lazycatlabs/masa-plugins/new/main/plugins) on GitHub, which
+   forks the repository for you.
+3. The **Check plugins** check runs Masa's rules and the gallery's security review on it and comments with the result.
+   Push fixes until it's green. We review within a week.
 
-    git -C official pull origin main
-    bun run check
-    git add official plugins/published.json && git commit -m "chore(plugins): publish <name> <version>"
+To update your plugin, raise `version` and `updatedAt` in the same file: a published version is never changed in place,
+since Masa checks each download against its SHA-256.
 
-To take one down, add its id to the site's `plugins/revoked.json` and delete its file here.
+What the check holds a pull request from outside Masa's team to:
+
+- **One file in `plugins/`**, nothing else: not the ledger, `revoked.json`, the rules or the workflows.
+- **Your plugin stays yours.** A plugin belongs to the GitHub account that first published it: only that account (or a
+  maintainer) can update or remove it. A file name that's taken is someone else's plugin; pick another id.
+- **Your own id.** `com.lazycatlabs.*` is for Masa's developers; use something like `com.yourname.plugin-name`.
+
+The check runs straight away, also on your first pull request here, and again on every push. When it's merged, a comment
+on your pull request links to your plugin's page.
+
+No GitHub account? Email the file to help.me@lazycatlabs.com with the same details as the pull request template; we
+open the pull request for you, with you as the author in the file. Updates then come the same way.
+
+## Review and approve (maintainers)
+
+- Read the file: the script, the permissions it asks for, credits and license, against
+  [/docs/publishing](https://masa.lazycatlabs.com/docs/publishing). Paste it in the checker to see its view.
+- **Approve = squash and merge.** The **Publish plugins** workflow checks again, records the new `id@version` and its
+  SHA-256 in `plugins/published.json` (a bot commit) and deploys to Pages. The gallery shows it within about 15 minutes
+  (Pages and the site each cache the index for a few minutes).
+- **Reject:** comment why and close the pull request. Asking for changes is the same: the check reruns on every push.
+- **A plugin someone emailed:** open the pull request yourself; you're its owner on GitHub from then on.
+- **Take one down:** add its id to `plugins/revoked.json` and delete its file. Masa switches it off at its next check.
+
+The check runs main's checker on a pull request's files as data, never the pull request's code, and a pull request from
+outside the team may change only its own file in `plugins/`. Never edit an entry in `published.json`.
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| `plugins/` | One file per plugin, `revoked.json`, and the ledger `published.json` |
+| `lib/plugin-rules.ts` | What Masa accepts: the same checks as its `PluginPackage.swift`. The site's checker and docs import it |
+| `lib/plugin-review.ts` | The gallery's security review, stricter than Masa |
+| `scripts/build.mjs` | Checks `plugins/` and writes `dist/index.json` and `dist/packages/<id>-<version>.json`; `--check` writes nothing |
+| `scripts/plugin-rules.test.mjs` | The rules against a few packages |
+
+    node scripts/plugin-rules.test.mjs
+    node scripts/build.mjs --check

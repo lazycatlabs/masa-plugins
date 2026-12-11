@@ -1,0 +1,72 @@
+name: Check plugins
+
+# Runs on every pull request, forks included. It runs main's checker and ledger on the pull request's files, read as
+# data: nothing from the pull request runs here, so it may comment with a token.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Masa's rules and the gallery's review
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+      TRUSTED: ${{ contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    steps:
+      - name: Checkout main (the checker and the ledger)
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+
+      - name: Checkout the pull request's files
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check
+        run: |
+          set +e
+          (
+            if [ "$TRUSTED" != true ]; then
+              other=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' | awk '!/^plugins\/[a-z0-9-]+\.json$/ || /^plugins\/(published|revoked)\.json$/')
+              [ -n "$other" ] && printf 'A plugin pull request changes only its own file in plugins/. Also changed:\n%s\n' "$other" && exit 1
+              for f in $(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename'); do
+                # A plugin belongs to whoever first published it: only they (or a maintainer) may change or remove it.
+                if [ -f "base/$f" ]; then
+                  owner=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=$f&per_page=100" --paginate --jq '.[].author.login' | tail -1)
+                  [ "$owner" != "$AUTHOR" ] && echo "$f is @$owner's plugin: only they or a maintainer can change it. Choose another id for a plugin of your own." && exit 1
+                fi
+                # Ids under com.lazycatlabs are Masa's developers' own.
+                [ -f "pr/$f" ] && node -e 'const id=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package?.id ?? ""; if (/^com\.lazycatlabs\./.test(id)) { console.log(`${process.argv[1].slice(3)}: com.lazycatlabs.* ids are Masa's developers' own; use your own, like com.yourname.plugin-name`); process.exit(1) }' "pr/$f" || exit 1
+              done
+            fi
+            PLUGINS_DIR=pr/plugins LEDGER=base/plugins/published.json node base/scripts/build.mjs --check 2>&1 || exit 1
+            # Maintainers may change the rules too: run the pull request's own checker and tests on it.
+            if [ "$TRUSTED" = true ]; then (cd pr && node scripts/plugin-rules.test.mjs && node scripts/build.mjs --check) 2>&1 || exit 1; fi
+          ) > result.txt
+          status=$?
+          set -e
+          if [ $status = 0 ]; then head="✅ **Masa would install it, and it passes the gallery's security review.** Merging publishes it: it shows in the gallery within about 15 minutes, no deploy needed."
+          else head="❌ **Not ready yet.** Fix what's below and push again; this check runs on every push. The checker at https://masa.lazycatlabs.com/plugins#check gives the same answer as you edit."; fi
+          printf '%s\n\n```text\n%s\n```\n' "$head" "$(cat result.txt)" | tee -a "$GITHUB_STEP_SUMMARY" > comment.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md --edit-last --create-if-none || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          exit $status

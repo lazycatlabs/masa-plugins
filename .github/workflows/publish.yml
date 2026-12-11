@@ -1,0 +1,64 @@
+name: Publish plugins
+
+# Every merge to main: check every plugin again, record new versions in the ledger, and publish index.json and the
+# packages to GitHub Pages. masa.lazycatlabs.com/plugins reads them from there, so approving needs no deploy.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check and build
+        run: node scripts/plugin-rules.test.mjs && node scripts/build.mjs
+
+      - name: Record new versions in the ledger
+        run: |
+          git diff --quiet plugins/published.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(plugins): record published versions' plugins/published.json
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Tell the pull request it's live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
+          [ -z "$pr" ] && exit 0
+          links=$(git diff --name-only --diff-filter=AM "$GITHUB_SHA~1" "$GITHUB_SHA" -- 'plugins/*.json' | grep -vE '/(published|revoked)\.json$' | while read -r f; do
+            node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package; console.log(`- ${p.name.en} ${p.version}: https://masa.lazycatlabs.com/plugins/${p.id}`)' "$f"; done)
+          [ -z "$links" ] && exit 0
+          printf '🎉 Published. It shows in the gallery within about 15 minutes, and Masa offers a new version to everyone who has an older one at its next daily check.\n\n%s\n' "$links" | gh pr comment "$pr" --body-file -
