@@ -1,0 +1,161 @@
+{
+  "category": "Views",
+  "color": "#4fb3d9",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.world-clock",
+    "version": "1.0.0",
+    "name": {
+      "en": "World Clock",
+      "id": "Jam Dunia",
+      "ms": "Jam Dunia"
+    },
+    "summary": {
+      "en": "The time now in up to eight cities you pick, with how far each is from yours, day or night, and yesterday or tomorrow. Worked out on your Mac with summer time, no network; 12- or 24-hour.",
+      "id": "Waktu sekarang di hingga delapan kota pilihanmu, selisihnya dari waktumu, siang atau malam, dan kemarin atau besok. Dihitung di Mac-mu termasuk waktu musim panas, tanpa internet; format 12 atau 24 jam.",
+      "ms": "Waktu sekarang di sehingga lapan bandar pilihan anda, bezanya daripada waktu anda, siang atau malam, dan semalam atau esok. Dikira di Mac anda termasuk waktu musim panas, tanpa internet; format 12 atau 24 jam."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "globe",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "refreshMinutes": 1,
+      "settings": [
+        {
+          "key": "clock",
+          "title": {
+            "en": "Clock",
+            "id": "Format jam",
+            "ms": "Format jam"
+          },
+          "choice": "24",
+          "choices": [
+            {
+              "value": "24",
+              "title": {
+                "en": "24-hour (14:05)",
+                "id": "24 jam (14:05)",
+                "ms": "24 jam (14:05)"
+              }
+            },
+            {
+              "value": "12",
+              "title": {
+                "en": "12-hour (2:05 PM)",
+                "id": "12 jam (2:05 PM)",
+                "ms": "12 jam (2:05 PTG)"
+              }
+            }
+          ]
+        },
+        {
+          "key": "city1",
+          "title": {
+            "en": "City 1",
+            "id": "Kota 1",
+            "ms": "Bandar 1"
+          },
+          "place": true,
+          "section": "cities",
+          "subtitle": {
+            "en": "Found with Apple Maps; shown first, also on the floating timer",
+            "id": "Dicari dengan Apple Maps; tampil paling atas, juga di timer melayang",
+            "ms": "Dicari dengan Apple Maps; dipaparkan dahulu, juga di pemasa terapung"
+          }
+        },
+        {
+          "key": "city2",
+          "title": {
+            "en": "City 2",
+            "id": "Kota 2",
+            "ms": "Bandar 2"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city3",
+          "title": {
+            "en": "City 3",
+            "id": "Kota 3",
+            "ms": "Bandar 3"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city4",
+          "title": {
+            "en": "City 4",
+            "id": "Kota 4",
+            "ms": "Bandar 4"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city5",
+          "title": {
+            "en": "City 5",
+            "id": "Kota 5",
+            "ms": "Bandar 5"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city6",
+          "title": {
+            "en": "City 6",
+            "id": "Kota 6",
+            "ms": "Bandar 6"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city7",
+          "title": {
+            "en": "City 7",
+            "id": "Kota 7",
+            "ms": "Bandar 7"
+          },
+          "place": true,
+          "section": "cities"
+        },
+        {
+          "key": "city8",
+          "title": {
+            "en": "City 8",
+            "id": "Kota 8",
+            "ms": "Bandar 8"
+          },
+          "place": true,
+          "section": "cities"
+        }
+      ],
+      "sections": [
+        {
+          "key": "cities",
+          "title": {
+            "en": "Cities",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "footer": {
+            "en": "Each city's time zone comes from its country (and, in a country with several, the nearest zone city), from the time zone database on your Mac.",
+            "id": "Zona waktu tiap kota diambil dari negaranya (dan, di negara dengan beberapa zona, kota zona terdekat), dari basis data zona waktu di Mac-mu.",
+            "ms": "Zon waktu setiap bandar diambil daripada negaranya (dan, di negara dengan beberapa zon, bandar zon terdekat), daripada pangkalan data zon waktu di Mac anda."
+          }
+        }
+      ],
+      "script": "// World Clock: the time now in the cities you pick, worked out on the Mac from its time zone database, summer time\n// included. No network.\n\n// Countries with more than one time zone: each zone with where its city is (the tz database's zone.tab), so a picked\n// city takes the zone of the nearest one in its country. A country with one zone needs none: Intl knows it.\nconst ANCHORS = [\n  \"AQ Antarctica/McMurdo -77.8 166.6;AQ Antarctica/Casey -66.3 110.5;AQ Antarctica/Davis -68.6 78\",\n  \"AQ Antarctica/DumontDUrville -66.7 140;AQ Antarctica/Mawson -67.6 62.9\",\n  \"AQ Antarctica/Palmer -64.8 -64.1;AQ Antarctica/Rothera -67.6 -68.1;AQ Antarctica/Syowa -69 39.6\",\n  \"AQ Antarctica/Troll -72 2.5;AQ Antarctica/Vostok -78.4 106.9\",\n  \"AR America/Argentina/Buenos_Aires -34.6 -58.5;AR America/Argentina/Cordoba -31.4 -64.2\",\n  \"AR America/Argentina/Salta -24.8 -65.4;AR America/Argentina/Jujuy -24.2 -65.3\",\n  \"AR America/Argentina/Tucuman -26.8 -65.2;AR America/Argentina/Catamarca -28.5 -65.8\",\n  \"AR America/Argentina/La_Rioja -29.4 -66.8;AR America/Argentina/San_Juan -31.5 -68.5\",\n  \"AR America/Argentina/Mendoza -32.9 -68.8;AR America/Argentina/San_Luis -33.3 -66.3\",\n  \"AR America/Argentina/Rio_Gallegos -51.6 -69.2;AR America/Argentina/Ushuaia -54.8 -68.3\",\n  \"AU Australia/Lord_Howe -31.6 159.1;AU Antarctica/Macquarie -54.5 158.9\",\n  \"AU Australia/Hobart -42.9 147.3;AU Australia/Melbourne -37.8 145;AU Australia/Sydney -33.9 151.2\",\n  \"AU Australia/Broken_Hill -31.9 141.4;AU Australia/Brisbane -27.5 153;AU Australia/Lindeman -20.3 149\",\n  \"AU Australia/Adelaide -34.9 138.6;AU Australia/Darwin -12.5 130.8;AU Australia/Perth -31.9 115.8\",\n  \"AU Australia/Eucla -31.7 128.9;BR America/Noronha -3.9 -32.4;BR America/Belem -1.4 -48.5\",\n  \"BR America/Fortaleza -3.7 -38.5;BR America/Recife -8.1 -34.9;BR America/Araguaina -7.2 -48.2\",\n  \"BR America/Maceio -9.7 -35.7;BR America/Bahia -13 -38.5;BR America/Sao_Paulo -23.5 -46.6\",\n  \"BR America/Campo_Grande -20.4 -54.6;BR America/Cuiaba -15.6 -56.1;BR America/Santarem -2.4 -54.9\",\n  \"BR America/Porto_Velho -8.8 -63.9;BR America/Boa_Vista 2.8 -60.7;BR America/Manaus -3.1 -60\",\n  \"BR America/Eirunepe -6.7 -69.9;BR America/Rio_Branco -10 -67.8;CA America/St_Johns 47.6 -52.7\",\n  \"CA America/Halifax 44.6 -63.6;CA America/Glace_Bay 46.2 -60;CA America/Moncton 46.1 -64.8\",\n  \"CA America/Goose_Bay 53.3 -60.4;CA America/Blanc-Sablon 51.4 -57.1;CA America/Toronto 43.6 -79.4\",\n  \"CA America/Iqaluit 63.7 -68.5;CA America/Atikokan 48.8 -91.6;CA America/Winnipeg 49.9 -97.2\",\n  \"CA America/Resolute 74.7 -94.8;CA America/Rankin_Inlet 62.8 -92.1;CA America/Regina 50.4 -104.7\",\n  \"CA America/Swift_Current 50.3 -107.8;CA America/Edmonton 53.5 -113.5\",\n  \"CA America/Cambridge_Bay 69.1 -105.1;CA America/Inuvik 68.3 -133.7;CA America/Vancouver 49.3 -123.1\",\n  \"CA America/Creston 49.1 -116.5;CA America/Dawson_Creek 55.8 -120.2\",\n  \"CA America/Fort_Nelson 58.8 -122.7;CA America/Whitehorse 60.7 -135.1;CA America/Dawson 64.1 -139.4\",\n  \"CD Africa/Kinshasa -4.3 15.3;CD Africa/Lubumbashi -11.7 27.5;CL America/Santiago -33.5 -70.7\",\n  \"CL America/Coyhaique -45.6 -72.1;CL America/Punta_Arenas -53.1 -70.9;CL Pacific/Easter -27.1 -109.4\",\n  \"CN Asia/Shanghai 31.2 121.5;CN Asia/Urumqi 43.8 87.6;CY Asia/Nicosia 35.2 33.4\",\n  \"CY Asia/Famagusta 35.1 34;DE Europe/Berlin 52.5 13.4;DE Europe/Busingen 47.7 8.7\",\n  \"EC America/Guayaquil -2.2 -79.8;EC Pacific/Galapagos -0.9 -89.6;ES Europe/Madrid 40.4 -3.7\",\n  \"ES Africa/Ceuta 35.9 -5.3;ES Atlantic/Canary 28.1 -15.4;FM Pacific/Chuuk 7.4 151.8\",\n  \"FM Pacific/Pohnpei 7 158.2;FM Pacific/Kosrae 5.3 163;GL America/Nuuk 64.2 -51.7\",\n  \"GL America/Danmarkshavn 76.8 -18.7;GL America/Scoresbysund 70.5 -22;GL America/Thule 76.6 -68.8\",\n  \"ID Asia/Jakarta -6.2 106.8;ID Asia/Pontianak -0 109.3;ID Asia/Makassar -5.1 119.4\",\n  \"ID Asia/Jayapura -2.5 140.7;KI Pacific/Tarawa 1.4 173;KI Pacific/Kanton -2.8 -171.7\",\n  \"KI Pacific/Kiritimati 1.9 -157.3;KZ Asia/Almaty 43.2 77;KZ Asia/Qyzylorda 44.8 65.5\",\n  \"KZ Asia/Qostanay 53.2 63.6;KZ Asia/Aqtobe 50.3 57.2;KZ Asia/Aqtau 44.5 50.3;KZ Asia/Atyrau 47.1 51.9\",\n  \"KZ Asia/Oral 51.2 51.4;MH Pacific/Majuro 7.2 171.2;MH Pacific/Kwajalein 9.1 167.3\",\n  \"MN Asia/Ulaanbaatar 47.9 106.9;MN Asia/Hovd 48 91.7;MX America/Mexico_City 19.4 -99.2\",\n  \"MX America/Cancun 21.1 -86.8;MX America/Merida 21 -89.6;MX America/Monterrey 25.7 -100.3\",\n  \"MX America/Matamoros 25.8 -97.5;MX America/Chihuahua 28.6 -106.1\",\n  \"MX America/Ciudad_Juarez 31.7 -106.5;MX America/Ojinaga 29.6 -104.4;MX America/Mazatlan 23.2 -106.4\",\n  \"MX America/Bahia_Banderas 20.8 -105.2;MX America/Hermosillo 29.1 -111;MX America/Tijuana 32.5 -117\",\n  \"MY Asia/Kuala_Lumpur 3.2 101.7;MY Asia/Kuching 1.6 110.3;NZ Pacific/Auckland -36.9 174.8\",\n  \"NZ Pacific/Chatham -44 -176.6;PF Pacific/Tahiti -17.5 -149.6;PF Pacific/Marquesas -9 -139.5\",\n  \"PF Pacific/Gambier -23.1 -134.9;PG Pacific/Port_Moresby -9.5 147.2\",\n  \"PG Pacific/Bougainville -6.2 155.6;PS Asia/Gaza 31.5 34.5;PS Asia/Hebron 31.5 35.1\",\n  \"PT Europe/Lisbon 38.7 -9.1;PT Atlantic/Madeira 32.6 -16.9;PT Atlantic/Azores 37.7 -25.7\",\n  \"RU Europe/Kaliningrad 54.7 20.5;RU Europe/Moscow 55.8 37.6;RU Europe/Kirov 58.6 49.6\",\n  \"RU Europe/Volgograd 48.7 44.4;RU Europe/Astrakhan 46.4 48;RU Europe/Saratov 51.6 46\",\n  \"RU Europe/Ulyanovsk 54.3 48.4;RU Europe/Samara 53.2 50.1;RU Asia/Yekaterinburg 56.9 60.6\",\n  \"RU Asia/Omsk 55 73.4;RU Asia/Novosibirsk 55 82.9;RU Asia/Barnaul 53.4 83.8;RU Asia/Tomsk 56.5 85\",\n  \"RU Asia/Novokuznetsk 53.8 87.1;RU Asia/Krasnoyarsk 56 92.8;RU Asia/Irkutsk 52.3 104.3\",\n  \"RU Asia/Chita 52 113.5;RU Asia/Yakutsk 62 129.7;RU Asia/Khandyga 62.7 135.6\",\n  \"RU Asia/Vladivostok 43.2 131.9;RU Asia/Ust-Nera 64.6 143.2;RU Asia/Magadan 59.6 150.8\",\n  \"RU Asia/Sakhalin 47 142.7;RU Asia/Srednekolymsk 67.5 153.7;RU Asia/Kamchatka 53 158.7\",\n  \"RU Asia/Anadyr 64.8 177.5;UA Europe/Simferopol 45 34.1;UA Europe/Kyiv 50.4 30.5\",\n  \"UM Pacific/Midway 28.2 -177.4;UM Pacific/Wake 19.3 166.6;US America/New_York 40.7 -74\",\n  \"US America/Detroit 42.3 -83;US America/Kentucky/Louisville 38.3 -85.8\",\n  \"US America/Kentucky/Monticello 36.8 -84.8;US America/Indiana/Indianapolis 39.8 -86.2\",\n  \"US America/Indiana/Vincennes 38.7 -87.5;US America/Indiana/Winamac 41.1 -86.6\",\n  \"US America/Indiana/Marengo 38.4 -86.3;US America/Indiana/Petersburg 38.5 -87.3\",\n  \"US America/Indiana/Vevay 38.7 -85.1;US America/Chicago 41.9 -87.7\",\n  \"US America/Indiana/Tell_City 38 -86.8;US America/Indiana/Knox 41.3 -86.6\",\n  \"US America/Menominee 45.1 -87.6;US America/North_Dakota/Center 47.1 -101.3\",\n  \"US America/North_Dakota/New_Salem 46.8 -101.4;US America/North_Dakota/Beulah 47.3 -101.8\",\n  \"US America/Denver 39.7 -105;US America/Boise 43.6 -116.2;US America/Phoenix 33.4 -112.1\",\n  \"US America/Los_Angeles 34.1 -118.2;US America/Anchorage 61.2 -149.9;US America/Juneau 58.3 -134.4\",\n  \"US America/Sitka 57.2 -135.3;US America/Metlakatla 55.1 -131.6;US America/Yakutat 59.5 -139.7\",\n  \"US America/Nome 64.5 -165.4;US America/Adak 51.9 -176.7;US Pacific/Honolulu 21.3 -157.9\",\n  \"UZ Asia/Samarkand 39.7 66.8;UZ Asia/Tashkent 41.3 69.3\"\n].join(';');\nconst CITY_KEYS = ['city1', 'city2', 'city3', 'city4', 'city5', 'city6', 'city7', 'city8'];\nconst MINUTE = 60000;\nconst DAY = 24 * 60 * MINUTE;\n\nconst WORDS = {\n  en: { title: 'World Clock', pick: 'Pick cities in Settings › Plugins › World Clock.', same: 'same time',\n    today: 'Today', yesterday: 'Yesterday', tomorrow: 'Tomorrow', am: 'AM', pm: 'PM' },\n  id: { title: 'Jam Dunia', pick: 'Pilih kota di Pengaturan › Plugin › Jam Dunia.', same: 'waktu sama',\n    today: 'Hari ini', yesterday: 'Kemarin', tomorrow: 'Besok', am: 'AM', pm: 'PM' },\n  ms: { title: 'Jam Dunia', pick: 'Pilih bandar di Tetapan › Pemalam › Jam Dunia.', same: 'masa sama',\n    today: 'Hari ini', yesterday: 'Semalam', tomorrow: 'Esok', am: 'PG', pm: 'PTG' }\n};\n\nconst two = (n) => (n < 10 ? '0' : '') + n;\n\nfunction knownZone(zone) {\n  try {\n    new Intl.DateTimeFormat('en-US', { timeZone: zone });\n    return true;\n  } catch (e) {\n    return false;\n  }\n}\n\n// The city's IANA zone: the one Masa gives with the place if it ever does, else its country's only zone, else the\n// zone of the nearest zone city in its country, else whole hours from the longitude (no summer time).\nfunction zoneOf(place) {\n  if (typeof place.timeZone === 'string' && knownZone(place.timeZone)) return place.timeZone;\n  const country = place.countryCode;\n  if (country) {\n    let zones = [];\n    try { zones = new Intl.Locale('und-' + country).getTimeZones() ?? []; } catch (e) { zones = []; }\n    if (zones.length === 1) return zones[0];\n    let best = null, bestDistance = Infinity;\n    const shrink = Math.cos((place.latitude * Math.PI) / 180);\n    for (const entry of ANCHORS.split(';')) {\n      const [code, zone, lat, lng] = entry.split(' ');\n      if (code !== country) continue;\n      let dLng = Math.abs(Number(lng) - place.longitude);\n      if (dLng > 180) dLng = 360 - dLng;\n      const distance = (Number(lat) - place.latitude) ** 2 + (dLng * shrink) ** 2;\n      if (distance < bestDistance && knownZone(zone)) { best = zone; bestDistance = distance; }\n    }\n    if (best) return best;\n    if (zones.length) return zones[0];\n  }\n  const hours = Math.round(place.longitude / 15);\n  return hours === 0 ? 'UTC' : 'Etc/GMT' + (hours > 0 ? '-' : '+') + Math.abs(hours);\n}\n\n// The wall clock in `zone` at `date`, as milliseconds of a UTC date with the same fields.\nfunction wall(date, zone) {\n  const parts = {};\n  const format = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric',\n    day: 'numeric', hour: 'numeric', minute: 'numeric' });\n  for (const part of format.formatToParts(date)) parts[part.type] = Number(part.value);\n  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute);\n}\n\nfunction clock(ms, twelve, words) {\n  const at = new Date(ms);\n  const h = at.getUTCHours(), m = two(at.getUTCMinutes());\n  if (!twelve) return two(h) + ':' + m;\n  return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? words.am : words.pm);\n}\n\nfunction offsetText(minutes, words) {\n  if (minutes === 0) return words.same;\n  const size = Math.abs(minutes), h = Math.floor(size / 60), m = size % 60;\n  return (minutes > 0 ? '+' : '−') + (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m ? m + 'm' : '');\n}\n\nfunction cities(input, now, words, language) {\n  const settings = input.settings;\n  const local = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes());\n  const weekday = new Intl.DateTimeFormat(language, { weekday: 'short', timeZone: 'UTC' });\n  const twelve = settings.clock === '12';\n  return CITY_KEYS.map((key) => settings[key]).filter(Boolean).map((place) => {\n    const at = wall(now, zoneOf(place));\n    const hour = new Date(at).getUTCHours();\n    const days = Math.floor(at / DAY) - Math.floor(local / DAY);\n    return {\n      name: place.name.split(',')[0].trim() || place.name,\n      time: clock(at, twelve, words),\n      offset: offsetText(Math.round((at - local) / MINUTE), words),\n      days,\n      day: days < 0 ? words.yesterday : days > 0 ? words.tomorrow : words.today,\n      weekday: weekday.format(new Date(at)),\n      daytime: hour >= 6 && hour < 18\n    };\n  });\n}\n\nconst sky = (city) => ui.symbol(city.daytime ? 'sun.max.fill' : 'moon.fill', { tint: city.daytime ? 'orange' : 'secondary' });\n\nfunction render(input) {\n  const language = WORDS[input.language] ? input.language : 'en';\n  const words = WORDS[language];\n  const now = new Date(input.now);\n  const list = cities(input, now, words, language);\n  if (!list.length) {\n    if (input.slot === 'timer') return null;\n    return ui.vstack([ui.hstack([ui.symbol('globe', { tint: 'accent' }), ui.text(words.title, { style: 'title' })]),\n      ui.text(words.pick, { style: 'secondary' })]);\n  }\n  const first = list[0];\n\n  if (input.slot === 'timer') {\n    const line = [ui.symbol('globe'), ui.text(first.name), ui.chip(first.time)];\n    if (first.days) line.push(ui.text(first.day, { style: 'secondary' }));\n    return ui.hstack(line);\n  }\n\n  // A quarter of Today: the first city large, a second one under it.\n  if (input.size === 'small') {\n    const rows = [ui.hstack([sky(first), ui.text(first.name, { style: 'secondary' })]), ui.text(first.time, { style: 'hero' }),\n      ui.text(first.days ? first.day + ' · ' + first.offset : first.offset, { style: 'caption' })];\n    if (list[1]) {\n      rows.push(ui.divider(), ui.hstack([sky(list[1]), ui.text(list[1].name, { style: 'secondary' }), ui.spacer(),\n        ui.text(list[1].time)]));\n    }\n    return ui.vstack(rows);\n  }\n\n  // Half of Today: up to four cities, each with how far it is from here, and day or night.\n  if (input.size === 'medium') {\n    return ui.vstack(list.slice(0, 4).map((city) => ui.hstack([sky(city), ui.text(city.name), ui.spacer(),\n      ui.text(city.days ? city.day + ' · ' + city.offset : city.offset, { style: 'caption' }),\n      ui.text(city.time, { style: 'title' })])));\n  }\n\n  // All of Today: every city with its day, in two columns past four.\n  const row = (city) => ui.hstack([sky(city), ui.vstack([ui.text(city.name),\n    ui.text(city.day + ', ' + city.weekday + ' · ' + city.offset, { style: 'caption' })]), ui.spacer(),\n  city.days ? ui.chip(city.time, { tint: city.days > 0 ? 'accent' : 'secondary' }) : ui.text(city.time, { style: 'title' })]);\n  const header = ui.hstack([ui.symbol('globe', { tint: 'accent' }), ui.text(words.title, { style: 'title' })]);\n  if (list.length <= 4) return ui.vstack([header, ...list.map(row)]);\n  const half = Math.ceil(list.length / 2);\n  return ui.vstack([header, ui.hstack([ui.vstack(list.slice(0, half).map(row)), ui.vstack(list.slice(half).map(row))])]);\n}\n"
+    }
+  }
+}
