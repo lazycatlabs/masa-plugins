@@ -66,7 +66,8 @@ jobs:
           set +e
           (
             if [ "$TRUSTED" != true ]; then
-              files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+              # A renamed file's old path too, so renaming someone else's plugin away goes through the ownership check.
+              files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' | sort -u)
               other=$(printf '%s\n' "$files" | awk '!/^plugins\/[a-z0-9-]+\.json$/ || /^plugins\/(published|revoked)\.json$/')
               [ -n "$other" ] && printf 'A plugin pull request changes only its own file in plugins/. Also changed:\n%s\n' "$other" && exit 1
               for f in $files; do
