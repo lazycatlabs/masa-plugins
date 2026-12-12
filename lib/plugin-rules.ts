@@ -11,12 +11,22 @@ const SETTINGS: Record<string, (v: unknown) => boolean> = {
   floatingStyle: (v) => ['standard', 'compact', 'ring', 'minimal'].includes(v as string)
 };
 export const SETTING_KEYS = Object.keys(SETTINGS);
-export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', ...SETTING_KEYS.map((k) => `settings.${k}`)];
+export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'notifications', ...SETTING_KEYS.map((k) => `settings.${k}`)];
 const unique = (a: unknown[]) => new Set(a).size === a.length;
+const NUMBER_LIMIT = 100_000;
+const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined);
+/** One kind each: a switch (toggle), a menu (choice + choices), a whole number (number, min, max) or a city (place: true). */
 const option = (o: any): boolean => {
   if (typeof o?.key !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(o.key) || !text(o.title)) return false;
-  if (typeof o.toggle === 'boolean' && o.choice === undefined) return o.choices === undefined;
-  if (o.toggle !== undefined || typeof o.choice !== 'string' || !Array.isArray(o.choices)) return false;
+  if (o.subtitle !== undefined && !text(o.subtitle)) return false;
+  if (typeof o.toggle === 'boolean') return noneOf(o, ['choice', 'choices', 'number', 'min', 'max', 'place']);
+  if (o.place === true) return noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max']);
+  if (o.number !== undefined) {
+    const ints = [o.number, o.min, o.max].every(Number.isInteger);
+    return ints && noneOf(o, ['toggle', 'choice', 'choices', 'place']) && -NUMBER_LIMIT <= o.min && o.min < o.max && o.max <= NUMBER_LIMIT
+      && o.min <= o.number && o.number <= o.max;
+  }
+  if (!noneOf(o, ['toggle', 'number', 'min', 'max', 'place']) || typeof o.choice !== 'string' || !Array.isArray(o.choices)) return false;
   const values = o.choices.map((c: any) => c?.value);
   return values.length >= 2 && values.length <= WIDGET.choices && unique(values) && values.includes(o.choice) && o.choices.every((c: any) => text(c.title)) && values.every((v: unknown) => typeof v === 'string' && !!v && v.length <= 40);
 };
@@ -32,7 +42,7 @@ function widgetProblem(w: any): string | undefined {
   const options = w.settings ?? [];
   if (!Array.isArray(options) || options.length > WIDGET.options || !unique(options.map((o: any) => o?.key))) return `widget.settings: up to ${WIDGET.options}, each key once.`;
   const o = options.findIndex((x: any) => !option(x));
-  if (o >= 0) return `widget.settings[${o}]: a key, a title, and either toggle (true or false) or choice with 2 to ${WIDGET.choices} choices.`;
+  if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, or place: true.`;
 }
 const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]] };
 export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf)$/.exec(name)?.[1];

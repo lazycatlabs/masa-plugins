@@ -8,6 +8,13 @@ const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]).toS
 assert.equal(packageProblem(widget({})), undefined);
 assert.equal(packageProblem(widget({ slots: ['timer', 'shareCard'], permissions: ['focus', 'insights'], refreshMinutes: 5, settings: [{ key: 'a', title: { en: 'A' }, toggle: true }, { key: 'b', title: { en: 'B' }, choice: 'x', choices: [{ value: 'x', title: { en: 'X' } }, { value: 'y', title: { en: 'Y' } }] }] })), undefined);
 assert.ok(packageProblem({ ...widget({}), schemaVersion: 1 }));
+const number = { key: 'n', title: { en: 'N' }, number: 10, min: 0, max: 60 };
+assert.equal(packageProblem(widget({ permissions: ['notifications'], settings: [number, { key: 'city', title: { en: 'City' }, subtitle: { en: 'S' }, place: true }] })), undefined);
+assert.ok(packageProblem(widget({ settings: [{ ...number, number: 61 }] })), 'a default outside its range');
+assert.ok(packageProblem(widget({ settings: [{ ...number, min: 60, max: 0 }] })));
+assert.ok(packageProblem(widget({ settings: [{ ...number, number: 1.5 }] })));
+assert.ok(packageProblem(widget({ settings: [{ ...number, toggle: true }] })), 'two kinds at once');
+assert.ok(packageProblem(widget({ settings: [{ key: 'c', title: { en: 'C' }, place: true, choices: [] }] })));
 assert.ok(packageProblem(widget({ slots: ['menu'] })));
 assert.ok(packageProblem(widget({ permissions: ['vault'] })));
 assert.ok(packageProblem(widget({ permissions: ['settings.idleDetection'] })), 'changing a setting needs refreshMinutes');
@@ -39,6 +46,7 @@ for (const bad of [
 ]) assert.ok(script(bad).length, bad);
 assert.ok(script('function render() { return null; }', ['agents']).some((p) => p.includes('agents')), 'an unused permission');
 assert.ok(script('function render() { return null; }', ['settings.idleDetection']).length, 'an unused settings permission');
+assert.ok(script('function render() { return null; }', ['notifications']).length, 'an unused notifications permission');
 assert.ok(reviewProblems({ ...base, name: { en: 'Safe\u202Eexe.txt' } }).length, 'bidi controls');
 assert.ok(reviewProblems({ ...base, blockedSites: ['masa.lazycatlabs.com'] }).length, 'blocks updates');
 assert.ok(reviewProblems({ ...base, blockedSites: ['apple.com'] }).length);
