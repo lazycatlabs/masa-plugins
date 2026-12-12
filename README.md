@@ -10,7 +10,7 @@ needs a deploy.
 | Plugin | Id | Version | What it shows |
 | --- | --- | --- | --- |
 | [Agent Activity](plugins/agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.5.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task in minutes and seconds, on Today or the floating timer; gone about two to three minutes after an agent's last step (it redraws once a minute), and focus doesn't pause as idle until agents have been quiet for five minutes |
-| [Prayer Times](plugins/prayer-times.json) | `com.lzyct.prayer-times` | 1.0.0 | Today's prayer times for a city you pick (or only the next one), worked out from the sun's position with the method of the city's country (Kemenag, JAKIM, MUIS, ISNA, Egypt, Umm al-Qura, Karachi, else MWL); a countdown on Today or the floating timer, or "Maghrib +9" for ten minutes after a prayer begins; a reminder before each prayer and a notification when it begins, with a macOS sound or your own adhan file |
+| [Prayer Times](plugins/prayer-times.json) | `com.lzyct.prayer-times` | 1.0.0 | Today's prayer times for a city you pick (or only the next one), official times from Kemenag RI, JAKIM or MUIS in Indonesia, Malaysia and Singapore (Masa asks them), else worked out from the sun's position with the method of the city's country (ISNA, Egypt, Umm al-Qura, Karachi, else MWL); a countdown on Today or the floating timer, or "Maghrib +9" for ten minutes after a prayer begins; a reminder before each prayer and a notification when it begins, with a macOS sound or your own adhan file |
 
 ## Submit a plugin
 
