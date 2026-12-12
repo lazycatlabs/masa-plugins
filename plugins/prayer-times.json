@@ -2,11 +2,11 @@
   "category": "Views",
   "color": "#5b8def",
   "addedAt": "2026-12-11",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "package": {
     "schemaVersion": 2,
     "id": "com.lzyct.prayer-times",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": {
       "en": "Prayer Times",
       "id": "Waktu Shalat",
