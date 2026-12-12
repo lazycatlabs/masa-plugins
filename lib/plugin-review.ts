@@ -2,7 +2,8 @@
 // already runs a script with no network or files and only the data it asks for; these rules make sure a reviewer can
 // read every script, that it asks for nothing it doesn't use, and that no file hides anything. The build refuses a
 // plugin with any of them (scripts/build.mjs) and the checker on /plugins lists them. Nothing here runs the script.
-import { assetKind } from './plugin-rules.ts';
+import { audioProblem } from './audio-review.ts';
+import { assetKind, isAudio } from './plugin-rules.ts';
 
 /** Words a plugin script has no use for: reaching outside the sandbox, building code from strings, or hiding it. */
 const FORBIDDEN: [RegExp, string][] = [
@@ -22,7 +23,8 @@ const INVISIBLE = /[​-‏‪-‮⁠-⁩﻿]/;
 /** Sites Masa needs to update and to be checked by macOS: a plugin that blocks them would keep a bad version in place. */
 const PROTECTED = /(^|\.)(lazycatlabs\.com|apple\.com|icloud\.com|github\.com)$/;
 /** Data each permission gives, and the word a script uses to read it. */
-const READS: Record<string, RegExp> = { agents: /\bagents\b/, focus: /\bfocus\b/, focusDetails: /\b(task|project)\b/, insights: /\binsights\b/ };
+const READS: Record<string, RegExp> = { agents: /\bagents\b/, focus: /\bfocus\b/, focusDetails: /\b(task|project)\b/, insights: /\binsights\b/, notifications: /\bnotifications\b/,
+  prayerTimes: /\bprayerTimes\b/ };
 
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings)
@@ -57,7 +59,13 @@ export function reviewProblems(p: any): string[] {
   if (blocked.length) found.push(`It blocks ${blocked.join(', ')}, which Masa or macOS need to stay up to date.`);
   if (typeof p.widget?.script === 'string') found.push(...scriptProblems(p.widget.script, p.widget.permissions ?? []));
   for (const [name, base64] of Object.entries(p.assets ?? {})) {
-    try { if (!endsClean(name, bytes(base64 as string))) found.push(`assets["${name}"] has data after the end of the picture.`); } catch { /* plugin-rules.ts reports it */ }
+    try {
+      const data = bytes(base64 as string);
+      if (isAudio(name)) {
+        const problem = audioProblem(name, data);
+        if (problem) found.push(problem);
+      } else if (!endsClean(name, data)) found.push(`assets["${name}"] has data after the end of the picture.`);
+    } catch { /* plugin-rules.ts reports it */ }
   }
   return found;
 }
