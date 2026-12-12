@@ -16,6 +16,27 @@ assert.ok(packageProblem(widget({ settings: [{ ...number, number: 1.5 }] })));
 assert.ok(packageProblem(widget({ settings: [{ ...number, toggle: true }] })), 'two kinds at once');
 assert.ok(packageProblem(widget({ settings: [{ key: 'c', title: { en: 'C' }, place: true, choices: [] }] })));
 assert.ok(packageProblem(widget({ slots: ['menu'] })));
+// The internet permission: addresses Masa reads, with a fixed https host and only the plugin's own settings.
+const city = { key: 'city', title: { en: 'City' }, place: true };
+const units = { key: 'units', title: { en: 'Units' }, choice: 'c', choices: [{ value: 'c', title: { en: 'C' } }, { value: 'f', title: { en: 'F' } }] };
+const tone = { key: 'tone', title: { en: 'Tone' }, audio: true };
+const web = (url, extra = {}) => widget({ permissions: ['internet'], settings: [city, units, tone], web: [{ key: 'now', url }], ...extra });
+assert.equal(packageProblem(web('https://api.example.com/v1?lat={city.latitude}&u={units}&q={city}')), undefined);
+for (const url of ['http://api.example.com/', 'https://{units}.example.com/', 'https://me@api.example.com/', 'https://api.example.com/{secret}',
+  'https://api.example.com/{tone}', 'https://api.example.com/{units.name}', 'https://api.example.com/{city.street}', 'https://api.example.com/#x']) {
+  assert.ok(packageProblem(web(url)), url);
+}
+assert.ok(packageProblem(web('https://api.example.com/', { permissions: [] })), 'web needs the internet permission');
+assert.ok(packageProblem(widget({ permissions: ['internet'] })), 'and the permission needs web');
+// Sections and showWhen.
+const sound = { key: 'sound', title: { en: 'Sound' }, section: 'alerts', choice: 'glass', choices: [{ value: 'glass', title: { en: 'G' } }, { value: 'file', title: { en: 'F' } }] };
+const file = { key: 'file', title: { en: 'File' }, section: 'alerts', audio: true, showWhen: { key: 'sound', equals: ['file'] } };
+const alerts = [{ key: 'alerts', title: { en: 'Alerts' }, footer: { en: 'F' } }];
+assert.equal(packageProblem(widget({ permissions: ['notifications'], settings: [sound, file], sections: alerts })), undefined);
+assert.ok(packageProblem(widget({ permissions: ['notifications'], settings: [sound, file], sections: [] })), 'a section that does not exist');
+assert.ok(packageProblem(widget({ permissions: ['notifications'], settings: [sound, file], sections: [...alerts, { key: 'empty', title: { en: 'E' } }] })), 'an empty section');
+assert.ok(packageProblem(widget({ permissions: ['notifications'], settings: [sound, { ...file, showWhen: { key: 'sound', equals: ['mp3'] } }], sections: alerts })), 'a value the menu lacks');
+assert.ok(packageProblem(widget({ settings: [{ ...units, showWhen: { key: 'units', equals: ['c'] } }] })), 'on itself');
 assert.ok(packageProblem(widget({ permissions: ['vault'] })));
 assert.ok(packageProblem(widget({ permissions: ['settings.idleDetection'] })), 'changing a setting needs refreshMinutes');
 assert.ok(packageProblem(widget({ refreshMinutes: 0 })));

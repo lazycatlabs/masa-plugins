@@ -24,7 +24,7 @@ const INVISIBLE = /[​-‏‪-‮⁠-⁩﻿]/;
 const PROTECTED = /(^|\.)(lazycatlabs\.com|apple\.com|icloud\.com|github\.com)$/;
 /** Data each permission gives, and the word a script uses to read it. */
 const READS: Record<string, RegExp> = { agents: /\bagents\b/, focus: /\bfocus\b/, focusDetails: /\b(task|project)\b/, insights: /\binsights\b/, notifications: /\bnotifications\b/,
-  prayerTimes: /\bprayerTimes\b/ };
+  prayerTimes: /\bprayerTimes\b/, internet: /\bweb\b/ };
 
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings)
