@@ -1,0 +1,94 @@
+{
+  "category": "Views",
+  "color": "#4fb3e8",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.healthy-breaks",
+    "version": "1.0.0",
+    "name": {
+      "en": "Water & Eye Breaks",
+      "id": "Jeda Minum & Mata",
+      "ms": "Rehat Minum & Mata"
+    },
+    "summary": {
+      "en": "Gentle reminders while you focus: a glass of water every so many minutes of focus, and the 20-20-20 rule for your eyes (every 20 minutes, look 6 m away for 20 seconds). Counted from focus time, not the clock: nothing while paused or on a break. Notifications optional.",
+      "id": "Pengingat lembut saat fokus: segelas air tiap sekian menit fokus, dan aturan 20-20-20 untuk mata (tiap 20 menit, lihat sejauh 6 m selama 20 detik). Dihitung dari waktu fokus, bukan jam: tidak ada saat dijeda atau istirahat. Notifikasi opsional.",
+      "ms": "Peringatan lembut semasa fokus: segelas air setiap beberapa minit fokus, dan peraturan 20-20-20 untuk mata (setiap 20 minit, pandang sejauh 6 m selama 20 saat). Dikira daripada masa fokus, bukan jam: tiada semasa dijeda atau rehat. Pemberitahuan pilihan."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "drop.fill",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "focus",
+        "insights",
+        "notifications"
+      ],
+      "refreshMinutes": 1,
+      "settings": [
+        {
+          "key": "waterEvery",
+          "title": {
+            "en": "A glass of water every",
+            "id": "Segelas air tiap",
+            "ms": "Segelas air setiap"
+          },
+          "subtitle": {
+            "en": "Minutes of focus, counted across the day",
+            "id": "Menit fokus, dihitung sepanjang hari",
+            "ms": "Minit fokus, dikira sepanjang hari"
+          },
+          "number": 45,
+          "min": 15,
+          "max": 180
+        },
+        {
+          "key": "waterGoal",
+          "title": {
+            "en": "Glasses a day",
+            "id": "Gelas per hari",
+            "ms": "Gelas sehari"
+          },
+          "number": 8,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "key": "eyes",
+          "title": {
+            "en": "20-20-20 eye breaks",
+            "id": "Jeda mata 20-20-20",
+            "ms": "Rehat mata 20-20-20"
+          },
+          "subtitle": {
+            "en": "Every 20 minutes of focus, look about 20 feet (6 m) away for 20 seconds. From the American Academy of Ophthalmology.",
+            "id": "Tiap 20 menit fokus, lihat sesuatu sejauh 20 kaki (6 m) selama 20 detik. Dari American Academy of Ophthalmology.",
+            "ms": "Setiap 20 minit fokus, pandang sesuatu sejauh 20 kaki (6 m) selama 20 saat. Daripada American Academy of Ophthalmology."
+          },
+          "toggle": true
+        },
+        {
+          "key": "notify",
+          "title": {
+            "en": "Notify me",
+            "id": "Beri tahu saya",
+            "ms": "Beritahu saya"
+          },
+          "subtitle": {
+            "en": "A quiet macOS notification at each reminder while focusing; none on a break, which already covers it",
+            "id": "Notifikasi macOS tanpa suara di tiap pengingat saat fokus; tidak saat istirahat, karena istirahat sudah mencakupnya",
+            "ms": "Pemberitahuan macOS tanpa bunyi pada setiap peringatan semasa fokus; tiada semasa rehat, kerana rehat sudah merangkuminya"
+          },
+          "toggle": false
+        }
+      ],
+      "script": "// Water & Eye Breaks: a glass of water every so many minutes of focus, and the 20-20-20 rule for the eyes (every 20\n// minutes of screen time, look about 20 feet, 6 metres, away for 20 seconds; American Academy of Ophthalmology).\n// Both count focus minutes, not the clock: nothing while paused or idle, and a break already covers them.\n\nconst MINUTE = 60000;\nconst EYE_EVERY = 20;\n// A count-up focus has no end: notifications go up to three hours ahead, and Masa renders again well before then.\nconst AHEAD_MINUTES = 180;\n\nconst WORDS = {\n  en: {\n    title: 'Water & Eye Breaks', water: 'Water', eyes: 'Eyes', drink: 'Drink some water', look: 'Look 6 m away for 20 s',\n    lookShort: 'Look away', in: 'in {t}', idle: 'Starts with your next focus', paused: 'Paused', breakShort: 'Break: drink, look away',\n    breakFirst: 'Break comes first', glasses: '{n} of {g} glasses', expected: 'Expected from {t} of focus today',\n    every: 'A glass every {m} min of focus', eyeRule: 'Every 20 min of focus: 20 s at 20 ft (6 m)',\n    tipWater: 'Keep a glass on your desk where you can see it.',\n    tipEyes: 'Blink fully, and keep the screen about an arm\\'s length away.',\n    source: '20-20-20 rule: American Academy of Ophthalmology',\n    drinkBody: '{n} glasses so far today, from your focus', lookBody: 'Something about 6 m (20 ft) away, for 20 seconds'\n  },\n  id: {\n    title: 'Jeda Minum & Mata', water: 'Air', eyes: 'Mata', drink: 'Minum air dulu', look: 'Lihat sejauh 6 m selama 20 detik',\n    lookShort: 'Alihkan pandangan', in: '{t} lagi', idle: 'Mulai saat fokus berikutnya',\n    paused: 'Dijeda', breakShort: 'Istirahat: minum, lihat jauh',\n    breakFirst: 'Istirahat lebih dulu', glasses: '{n} dari {g} gelas', expected: 'Perkiraan dari {t} fokus hari ini',\n    every: 'Segelas tiap {m} menit fokus', eyeRule: 'Tiap 20 menit fokus: 20 detik ke jarak 6 m',\n    tipWater: 'Taruh segelas air di meja, di tempat yang terlihat.',\n    tipEyes: 'Berkedip penuh, dan jaga layar sejauh satu lengan.',\n    source: 'Aturan 20-20-20: American Academy of Ophthalmology',\n    drinkBody: '{n} gelas sejauh ini hari ini, dari fokusmu', lookBody: 'Sesuatu sejauh 6 m, selama 20 detik'\n  },\n  ms: {\n    title: 'Rehat Minum & Mata', water: 'Air', eyes: 'Mata', drink: 'Minum air dahulu', look: 'Pandang sejauh 6 m selama 20 saat',\n    lookShort: 'Alihkan pandangan', in: '{t} lagi', idle: 'Bermula dengan fokus seterusnya',\n    paused: 'Dijeda', breakShort: 'Rehat: minum, pandang jauh',\n    breakFirst: 'Rehat dahulu', glasses: '{n} daripada {g} gelas', expected: 'Anggaran daripada {t} fokus hari ini',\n    every: 'Segelas setiap {m} minit fokus', eyeRule: 'Setiap 20 minit fokus: 20 saat ke jarak 6 m',\n    tipWater: 'Letak segelas air di meja, di tempat yang kelihatan.',\n    tipEyes: 'Berkelip sepenuhnya, dan jauhkan skrin sepanjang lengan.',\n    source: 'Peraturan 20-20-20: American Academy of Ophthalmology',\n    drinkBody: '{n} gelas setakat ini hari ini, daripada fokus anda', lookBody: 'Sesuatu sejauh 6 m, selama 20 saat'\n  }\n};\n\nconst fill = (text, values) => text.replace(/\\{(\\w)\\}/g, (_, k) => String(values[k]));\nconst span = (minutes) => {\n  const m = Math.max(0, Math.round(minutes));\n  const h = Math.floor(m / 60);\n  return h ? h + 'h ' + (m % 60 < 10 ? '0' : '') + (m % 60) + 'm' : m + 'm';\n};\n\n// The reminders still ahead in the focus running now, soonest first: each { kind, at (ms) }. None past the focus's end,\n// since the break after it covers them.\nfunction upcoming(input, settings, now) {\n  const focus = input.focus;\n  if (!focus || focus.state !== 'focusing' || !focus.startedAt) return [];\n  const start = Date.parse(focus.startedAt);\n  const so = focus.minutesSoFar ?? Math.floor((now - start) / MINUTE);\n  const end = focus.minutesLeft != null ? now + focus.minutesLeft * MINUTE - MINUTE : now + AHEAD_MINUTES * MINUTE;\n  const list = [];\n  if (settings.eyes) {\n    for (let k = Math.floor(so / EYE_EVERY) + 1; start + k * EYE_EVERY * MINUTE < end; k++) {\n      list.push({ kind: 'eyes', at: start + k * EYE_EVERY * MINUTE });\n    }\n  }\n  // Water counts today's focus, so it carries over from one focus to the next.\n  const every = settings.waterEvery;\n  const today = input.insights?.today.focusMinutes ?? so;\n  const before = Math.max(0, today - so);\n  for (let k = Math.floor(today / every) + 1; start + (k * every - before) * MINUTE < end; k++) {\n    list.push({ kind: 'water', at: start + (k * every - before) * MINUTE, glasses: k });\n  }\n  list.sort((a, b) => a.at - b.at);\n  // Two in the same minute make one: drink, then look away.\n  const merged = [];\n  for (const item of list) {\n    const last = merged[merged.length - 1];\n    if (last && Math.abs(last.at - item.at) < MINUTE) last.both = true;\n    else merged.push({ ...item });\n  }\n  return merged.filter((r) => r.at > now);\n}\n\nfunction notificationsFor(list, words) {\n  return list.slice(0, 20).map((r) => {\n    if (r.both) return { at: new Date(r.at).toISOString(), title: words.drink + ' · ' + words.lookShort, body: words.lookBody };\n    if (r.kind === 'water') return { at: new Date(r.at).toISOString(), title: words.drink, body: fill(words.drinkBody, { n: r.glasses }) };\n    return { at: new Date(r.at).toISOString(), title: words.lookShort, body: words.lookBody };\n  });\n}\n\nfunction render(input) {\n  const words = WORDS[input.language] ?? WORDS.en;\n  const settings = { waterEvery: 45, waterGoal: 8, eyes: true, notify: false, ...input.settings };\n  const now = Date.parse(input.now);\n  const focus = input.focus ?? { state: 'idle' };\n  const list = upcoming(input, settings, now);\n  const next = list[0];\n  const notifications = settings.notify ? notificationsFor(list, words) : [];\n  const onBreak = focus.state === 'break';\n  const nextSymbol = next && next.kind === 'water' && !next.both ? 'drop.fill' : 'eye';\n  const nextTitle = next ? (next.both ? words.drink + ' · ' + words.lookShort : next.kind === 'water' ? words.drink : words.lookShort) : '';\n  const nextIn = next ? fill(words.in, { t: span((next.at - now) / MINUTE) }) : '';\n  // What shows when nothing is due in the focus running now.\n  const status = onBreak ? words.breakShort : focus.state === 'paused' ? words.paused\n    : focus.state === 'focusing' ? words.breakFirst : words.idle;\n\n  if (input.slot === 'timer') {\n    if (onBreak) return { ui: ui.hstack([ui.symbol('drop.fill'), ui.chip(words.breakShort, { tint: 'green' })]), notifications };\n    if (!next) return { ui: null, notifications };\n    return { ui: ui.hstack([ui.symbol(nextSymbol), ui.text(nextTitle), ui.chip(nextIn, { tint: 'accent' })]), notifications };\n  }\n\n  const todayMinutes = input.insights?.today.focusMinutes ?? focus.minutesSoFar ?? 0;\n  const glasses = Math.floor(todayMinutes / settings.waterEvery);\n  const goal = settings.waterGoal;\n  const glassesLine = fill(words.glasses, { n: glasses, g: goal });\n  const waterTint = glasses >= goal ? 'green' : 'accent';\n\n  if (input.size === 'small') {\n    if (!next) {\n      return { ui: ui.vstack([\n        ui.hstack([ui.symbol(onBreak ? 'cup.and.saucer' : 'drop', { tint: 'accent' }), ui.text(words.title, { style: 'secondary' })]),\n        ui.text(status, { style: 'title' }), ui.chip(glassesLine, { tint: waterTint })]), notifications };\n    }\n    return { ui: ui.vstack([ui.hstack([ui.symbol(nextSymbol, { tint: 'accent' }), ui.text(words.title, { style: 'secondary' })]),\n      ui.text(span((next.at - now) / MINUTE), { style: 'hero' }), ui.text(nextTitle, { style: 'title' }),\n      ui.chip(glassesLine, { tint: waterTint })]), notifications };\n  }\n\n  const nextWater = list.find((r) => r.kind === 'water');\n  const waterNext = nextWater\n    ? ui.chip(fill(words.in, { t: span((nextWater.at - now) / MINUTE) }), { tint: 'accent' })\n    : ui.chip(status, { tint: onBreak ? 'green' : 'secondary' });\n  const waterBlock = [\n    ui.hstack([ui.symbol('drop.fill', { tint: 'accent' }), ui.text(words.water + ' · ' + glassesLine, { style: 'title' }), ui.spacer(), waterNext]),\n    ui.progress(Math.min(1, glasses / goal)),\n    ui.text(fill(words.expected, { t: span(todayMinutes) }) + ' · ' + fill(words.every, { m: settings.waterEvery }), { style: 'caption' })\n  ];\n  if (input.size === 'medium') return { ui: ui.vstack(waterBlock), notifications };\n\n  const nextEye = list.find((r) => r.kind === 'eyes' || r.both);\n  const eyeChip = !settings.eyes ? null : nextEye ? ui.chip(fill(words.in, { t: span((nextEye.at - now) / MINUTE) }), { tint: 'accent' })\n    : ui.chip(status, { tint: onBreak ? 'green' : 'secondary' });\n  const eyeBlock = settings.eyes ? [ui.divider(),\n    ui.hstack([ui.symbol('eye', { tint: 'accent' }), ui.text(words.eyes + ' · ' + words.look, { style: 'title' }), ui.spacer(), eyeChip]),\n    ui.text(words.eyeRule, { style: 'caption' })] : [];\n  return {\n    ui: ui.vstack([...waterBlock, ...eyeBlock, ui.divider(),\n      ui.hstack([ui.symbol('lightbulb', { tint: 'secondary' }), ui.text(words.tipWater, { style: 'secondary' })]),\n      ...(settings.eyes ? [ui.hstack([ui.symbol('lightbulb', { tint: 'secondary' }), ui.text(words.tipEyes, { style: 'secondary' })]),\n        ui.text(words.source, { style: 'caption' })] : [])]),\n    notifications\n  };\n}\n"
+    }
+  }
+}
