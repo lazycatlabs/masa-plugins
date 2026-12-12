@@ -1,3 +1,4 @@
+import { isMp3Frame } from './audio-review.ts';
 // What Masa accepts in a plugin: the same checks as PluginPackage.swift. Used by scripts/build.mjs, the site's docs and the
 // checker on /plugins, so a creator sees the same answer Masa would give.
 export const LIMITS = { bytes: 5_242_880, items: 1000, templates: 50, pomodoros: 20, text: 300, quote: 300, author: 80, id: 100 };
@@ -45,11 +46,12 @@ function widgetProblem(w: any): string | undefined {
   const o = options.findIndex((x: any) => !option(x));
   if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, place: true or audio: true.`;
 }
-const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]], wav: [[0x52, 0x49, 0x46, 0x46]], mp3: [[0x49, 0x44, 0x33], [0xff, 0xfb], [0xff, 0xf3], [0xff, 0xf2]] };
+const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]], wav: [[0x52, 0x49, 0x46, 0x46]], mp3: [[0x49, 0x44, 0x33]] };
 export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf|m4a|mp3|wav)$/.exec(name)?.[1];
 export const isAudio = (name: string) => ['m4a', 'mp3', 'wav'].includes(assetKind(name) ?? '');
-/** Whether the bytes start as the extension says: an M4A has "ftyp" at byte 4. */
-const looksRight = (kind: string, b: Uint8Array) => kind === 'm4a' ? [0x66, 0x74, 0x79, 0x70].every((x, i) => b[4 + i] === x) : MAGIC[kind].some((m) => m.every((x, i) => b[i] === x));
+/** Whether the bytes start as the extension says: an M4A has "ftyp" at byte 4, an MP3 an ID3 tag or a layer III frame. */
+const looksRight = (kind: string, b: Uint8Array) => kind === 'm4a' ? [0x66, 0x74, 0x79, 0x70].every((x, i) => b[4 + i] === x)
+  : (kind === 'mp3' && isMp3Frame(b)) || MAGIC[kind].some((m) => m.every((x, i) => b[i] === x));
 function assetsProblem(p: any): string | undefined {
   const entries = Object.entries(p.assets ?? {});
   if (!entries.length) return;
