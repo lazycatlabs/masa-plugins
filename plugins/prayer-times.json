@@ -1,0 +1,267 @@
+{
+  "category": "Views",
+  "color": "#5b8def",
+  "addedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lzyct.prayer-times",
+    "version": "1.0.0",
+    "name": {
+      "en": "Prayer Times",
+      "id": "Waktu Shalat",
+      "ms": "Waktu Solat"
+    },
+    "summary": {
+      "en": "Today's five prayer times for the city you pick and a countdown to the next one, on Today or the floating timer, with a reminder before each prayer and a notification with a sound when it begins. Worked out on your Mac from the sun's position; nothing is fetched.",
+      "id": "Lima waktu shalat hari ini untuk kota yang kamu pilih dan hitung mundur ke waktu berikutnya, di Today atau timer melayang, dengan pengingat sebelum setiap shalat dan notifikasi bersuara saat waktunya masuk. Dihitung di Mac-mu dari posisi matahari; tidak ada yang diunduh.",
+      "ms": "Lima waktu solat hari ini untuk bandar yang anda pilih dan kiraan detik ke waktu seterusnya, di Today atau pemasa terapung, dengan peringatan sebelum setiap solat dan pemberitahuan berbunyi apabila waktunya masuk. Dikira di Mac anda daripada kedudukan matahari; tiada apa-apa dimuat turun."
+    },
+    "author": "Lzyct",
+    "symbol": "moon.stars",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "notifications"
+      ],
+      "refreshMinutes": 1,
+      "settings": [
+        {
+          "key": "city",
+          "title": {
+            "en": "City",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "subtitle": {
+            "en": "Found with Apple Maps",
+            "id": "Dicari dengan Apple Maps",
+            "ms": "Dicari dengan Apple Maps"
+          },
+          "place": true
+        },
+        {
+          "key": "method",
+          "title": {
+            "en": "Calculation method",
+            "id": "Metode perhitungan",
+            "ms": "Kaedah pengiraan"
+          },
+          "choice": "mwl",
+          "choices": [
+            {
+              "value": "mwl",
+              "title": {
+                "en": "Muslim World League",
+                "id": "Liga Muslim Dunia (MWL)",
+                "ms": "Liga Muslim Sedunia (MWL)"
+              }
+            },
+            {
+              "value": "kemenag",
+              "title": {
+                "en": "Kemenag RI (Indonesia)",
+                "id": "Kemenag RI (Indonesia)",
+                "ms": "Kemenag RI (Indonesia)"
+              }
+            },
+            {
+              "value": "jakim",
+              "title": {
+                "en": "JAKIM (Malaysia)",
+                "id": "JAKIM (Malaysia)",
+                "ms": "JAKIM (Malaysia)"
+              }
+            },
+            {
+              "value": "muis",
+              "title": {
+                "en": "MUIS (Singapore)",
+                "id": "MUIS (Singapura)",
+                "ms": "MUIS (Singapura)"
+              }
+            },
+            {
+              "value": "isna",
+              "title": {
+                "en": "ISNA (North America)",
+                "id": "ISNA (Amerika Utara)",
+                "ms": "ISNA (Amerika Utara)"
+              }
+            },
+            {
+              "value": "egypt",
+              "title": {
+                "en": "Egyptian Authority",
+                "id": "Otoritas Mesir",
+                "ms": "Pihak Berkuasa Mesir"
+              }
+            },
+            {
+              "value": "makkah",
+              "title": {
+                "en": "Umm al-Qura (Makkah)",
+                "id": "Umm al-Qura (Makkah)",
+                "ms": "Umm al-Qura (Makkah)"
+              }
+            },
+            {
+              "value": "karachi",
+              "title": {
+                "en": "Karachi",
+                "id": "Karachi",
+                "ms": "Karachi"
+              }
+            }
+          ]
+        },
+        {
+          "key": "asr",
+          "title": {
+            "en": "Asr",
+            "id": "Ashar",
+            "ms": "Asar"
+          },
+          "choice": "standard",
+          "choices": [
+            {
+              "value": "standard",
+              "title": {
+                "en": "Standard (Shafi'i, Maliki, Hanbali)",
+                "id": "Standar (Syafi'i, Maliki, Hanbali)",
+                "ms": "Standard (Syafie, Maliki, Hanbali)"
+              }
+            },
+            {
+              "value": "hanafi",
+              "title": {
+                "en": "Hanafi",
+                "id": "Hanafi",
+                "ms": "Hanafi"
+              }
+            }
+          ]
+        },
+        {
+          "key": "reminder",
+          "title": {
+            "en": "Reminder before each prayer",
+            "id": "Pengingat sebelum setiap shalat",
+            "ms": "Peringatan sebelum setiap solat"
+          },
+          "subtitle": {
+            "en": "Minutes; 0 turns it off",
+            "id": "Menit; 0 mematikannya",
+            "ms": "Minit; 0 mematikannya"
+          },
+          "number": 10,
+          "min": 0,
+          "max": 60
+        },
+        {
+          "key": "alert",
+          "title": {
+            "en": "Notify when each prayer begins",
+            "id": "Beri tahu saat waktu shalat masuk",
+            "ms": "Beritahu apabila waktu solat masuk"
+          },
+          "subtitle": {
+            "en": "A macOS notification",
+            "id": "Notifikasi macOS",
+            "ms": "Pemberitahuan macOS"
+          },
+          "toggle": true
+        },
+        {
+          "key": "sound",
+          "title": {
+            "en": "Sound",
+            "id": "Suara",
+            "ms": "Bunyi"
+          },
+          "choice": "Glass",
+          "choices": [
+            {
+              "value": "Glass",
+              "title": {
+                "en": "Glass",
+                "id": "Glass",
+                "ms": "Glass"
+              }
+            },
+            {
+              "value": "Hero",
+              "title": {
+                "en": "Hero",
+                "id": "Hero",
+                "ms": "Hero"
+              }
+            },
+            {
+              "value": "Ping",
+              "title": {
+                "en": "Ping",
+                "id": "Ping",
+                "ms": "Ping"
+              }
+            },
+            {
+              "value": "Purr",
+              "title": {
+                "en": "Purr",
+                "id": "Purr",
+                "ms": "Purr"
+              }
+            },
+            {
+              "value": "Submarine",
+              "title": {
+                "en": "Submarine",
+                "id": "Submarine",
+                "ms": "Submarine"
+              }
+            },
+            {
+              "value": "Blow",
+              "title": {
+                "en": "Blow",
+                "id": "Blow",
+                "ms": "Blow"
+              }
+            },
+            {
+              "value": "default",
+              "title": {
+                "en": "macOS default",
+                "id": "Bawaan macOS",
+                "ms": "Lalai macOS"
+              }
+            },
+            {
+              "value": "none",
+              "title": {
+                "en": "None",
+                "id": "Tanpa suara",
+                "ms": "Tiada bunyi"
+              }
+            }
+          ]
+        },
+        {
+          "key": "fajrSound",
+          "title": {
+            "en": "Also play the sound at Fajr",
+            "id": "Bunyikan juga saat Subuh",
+            "ms": "Bunyikan juga ketika Subuh"
+          },
+          "toggle": true
+        }
+      ],
+      "script": "// Prayer Times: today's five prayers where the picked city is, a countdown to the next one, and notifications\n// before and when each begins. Worked out here from the sun's position; nothing is fetched.\n\n// Fajr and Isha angles below the horizon, or Isha as minutes after Maghrib.\nconst METHODS = {\n  mwl: { fajr: 18, isha: 17 },\n  kemenag: { fajr: 20, isha: 18 },\n  jakim: { fajr: 20, isha: 18 },\n  muis: { fajr: 20, isha: 18 },\n  isna: { fajr: 15, isha: 15 },\n  egypt: { fajr: 19.5, isha: 17.5 },\n  makkah: { fajr: 18.5, ishaMinutes: 90 },\n  karachi: { fajr: 18, isha: 18 }\n};\n\nconst NAMES = {\n  en: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },\n  id: { fajr: 'Subuh', sunrise: 'Terbit', dhuhr: 'Dzuhur', asr: 'Ashar', maghrib: 'Maghrib', isha: 'Isya' },\n  ms: { fajr: 'Subuh', sunrise: 'Syuruk', dhuhr: 'Zohor', asr: 'Asar', maghrib: 'Maghrib', isha: 'Isyak' }\n};\n\nconst WORDS = {\n  en: { title: 'Prayer Times', pick: 'Pick a city in Settings › Plugins › Prayer Times.', in: 'in', begins: 'begins now',\n    soon: 'in {m} minutes', at: 'at' },\n  id: { title: 'Waktu Shalat', pick: 'Pilih kota di Pengaturan › Plugin › Waktu Shalat.', in: 'lagi', begins: 'sudah masuk',\n    soon: '{m} menit lagi', at: 'pukul' },\n  ms: { title: 'Waktu Solat', pick: 'Pilih bandar di Tetapan › Pemalam › Waktu Solat.', in: 'lagi', begins: 'sudah masuk',\n    soon: '{m} minit lagi', at: 'pada' }\n};\n\nconst PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];\nconst MINUTE = 60000;\n\nconst rad = (d) => (d * Math.PI) / 180;\nconst deg = (r) => (r * 180) / Math.PI;\nconst wrap = (a, b) => a - b * Math.floor(a / b);\n\n// The sun's declination and the equation of time (in hours) on a Julian day, as the Astronomical Almanac gives them.\nfunction sun(jd) {\n  const d = jd - 2451545;\n  const g = wrap(357.529 + 0.98560028 * d, 360);\n  const q = wrap(280.459 + 0.98564736 * d, 360);\n  const l = wrap(q + 1.915 * Math.sin(rad(g)) + 0.02 * Math.sin(rad(2 * g)), 360);\n  const e = 23.439 - 0.00000036 * d;\n  const ra = wrap(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(l)), Math.cos(rad(l)))) / 15, 24);\n  return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(l)))), eqt: q / 15 - ra };\n}\n\nfunction julian(year, month, day) {\n  if (month <= 2) { year -= 1; month += 12; }\n  const a = Math.floor(year / 100);\n  return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + 2 - a + Math.floor(a / 4) - 1524.5;\n}\n\n// The day's times in hours of UTC from midnight UTC of that date, for a place.\nfunction times(year, month, day, lat, lng, method, asrFactor) {\n  const jd = julian(year, month, day) - lng / 360;\n  const noon = (hour) => 12 - sun(jd + hour / 24).eqt - lng / 15;\n  // When the sun is `angle` degrees below the horizon, before noon (morning) or after.\n  const angleTime = (angle, hour, morning) => {\n    const { decl } = sun(jd + hour / 24);\n    const cos = (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) / (Math.cos(rad(decl)) * Math.cos(rad(lat)));\n    const t = deg(Math.acos(Math.min(1, Math.max(-1, cos)))) / 15;\n    return noon(hour) + (morning ? -t : t);\n  };\n  const asr = (hour) => {\n    const { decl } = sun(jd + hour / 24);\n    return angleTime(-deg(Math.atan(1 / (asrFactor + Math.tan(rad(Math.abs(lat - decl)))))), hour, false);\n  };\n  // Twice: first from rough local hours, then from the first answer.\n  let t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, maghrib: 18, isha: 18 };\n  for (let pass = 0; pass < 2; pass++) {\n    const local = (h) => h + lng / 15;\n    t = {\n      fajr: angleTime(method.fajr, local(t.fajr), true),\n      sunrise: angleTime(0.833, local(t.sunrise), true),\n      dhuhr: noon(local(t.dhuhr)),\n      asr: asr(local(t.asr)),\n      maghrib: angleTime(0.833, local(t.maghrib), false),\n      isha: method.ishaMinutes ? 0 : angleTime(method.isha, local(t.isha), false)\n    };\n    if (method.ishaMinutes) t.isha = t.maghrib + method.ishaMinutes / 60;\n  }\n  const midnight = Date.UTC(year, month - 1, day);\n  const result = {};\n  for (const key of Object.keys(t)) result[key] = new Date(midnight + Math.round(t[key] * 60) * MINUTE);\n  return result;\n}\n\nconst two = (n) => (n < 10 ? '0' : '') + n;\nconst clock = (date) => two(date.getHours()) + ':' + two(date.getMinutes());\n\nfunction countdown(ms) {\n  const minutes = Math.max(1, Math.ceil(ms / MINUTE));\n  const h = Math.floor(minutes / 60);\n  return h ? h + 'h ' + two(minutes % 60) + 'm' : minutes + 'm';\n}\n\n// Today's and tomorrow's times, as the Mac's own calendar has the days.\nfunction days(now, place, settings) {\n  const method = METHODS[settings.method] ?? METHODS.mwl;\n  const factor = settings.asr === 'hanafi' ? 2 : 1;\n  return [0, 1].map((offset) => {\n    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);\n    return times(day.getFullYear(), day.getMonth() + 1, day.getDate(), place.latitude, place.longitude, method, factor);\n  });\n}\n\nfunction notificationsFor(list, now, names, words, settings) {\n  const result = [];\n  const reminder = settings.reminder ?? 0;\n  for (const day of list) {\n    for (const key of PRAYERS) {\n      const at = day[key];\n      if (reminder > 0) {\n        result.push({ at: new Date(at.getTime() - reminder * MINUTE).toISOString(), title: names[key],\n          body: words.soon.replace('{m}', reminder) + ' · ' + clock(at) });\n      }\n      if (settings.alert) {\n        const quiet = settings.sound === 'none' || (key === 'fajr' && !settings.fajrSound);\n        const item = { at: at.toISOString(), title: names[key], body: words.begins + ' · ' + clock(at) };\n        if (!quiet) item.sound = settings.sound;\n        result.push(item);\n      }\n    }\n  }\n  return result.filter((n) => Date.parse(n.at) > now.getTime()).slice(0, 20);\n}\n\nfunction render(input) {\n  const language = NAMES[input.language] ? input.language : 'en';\n  const names = NAMES[language];\n  const words = WORDS[language];\n  const settings = input.settings;\n  const place = settings.city;\n  if (!place) {\n    if (input.slot === 'timer') return null;\n    return { ui: ui.vstack([ui.text(words.title, { style: 'title' }), ui.text(words.pick, { style: 'secondary' })]), notifications: [] };\n  }\n  const now = new Date(input.now);\n  const list = days(now, place, settings);\n  const upcoming = [];\n  for (const day of list) for (const key of PRAYERS) if (day[key] > now) upcoming.push({ key, at: day[key] });\n  const next = upcoming[0];\n  const left = countdown(next.at - now);\n  const notifications = notificationsFor(list, now, names, words, settings);\n\n  if (input.slot === 'timer') {\n    return { ui: ui.hstack([ui.symbol('moon.stars'), ui.text(names[next.key] + ' ' + clock(next.at)), ui.chip(left)]), notifications };\n  }\n  const today = list[0];\n  const rows = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map((key) => {\n    const isNext = key === next.key && today[key] === next.at;\n    return ui.hstack([\n      ui.text(names[key], { style: isNext ? 'body' : 'secondary' }),\n      ui.spacer(),\n      isNext ? ui.chip(clock(today[key]), { tint: 'accent' }) : ui.text(clock(today[key]), { style: 'secondary' })\n    ]);\n  });\n  return {\n    ui: ui.vstack([\n      ui.hstack([ui.symbol('moon.stars', { tint: 'accent' }), ui.text(words.title + ' · ' + place.name, { style: 'title' }), ui.spacer(),\n        ui.chip(names[next.key] + ' ' + left, { tint: 'accent' })]),\n      ...rows\n    ]),\n    notifications\n  };\n}\n"
+    }
+  }
+}
