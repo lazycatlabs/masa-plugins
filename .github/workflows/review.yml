@@ -76,8 +76,10 @@ jobs:
                   owner=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=$f&per_page=100" --paginate --jq '.[].author.login' | tail -1)
                   [ "$owner" != "$AUTHOR" ] && echo "$f is @$owner's plugin: only they or a maintainer can change it. Choose another id for a plugin of your own." && exit 1
                 fi
+                # Only files still in the pull request have an id: a rename's old path or a removed plugin has none.
+                [ -f "pr/$f" ] || continue
                 # Ids under com.lazycatlabs are Masa's developers' own.
-                [ -f "pr/$f" ] && node -e 'const id=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package?.id ?? ""; if (/^com\.lazycatlabs\./.test(id)) { console.log(`${process.argv[1].slice(3)}: com.lazycatlabs.* ids are Masa developers’ own; use your own, like com.yourname.plugin-name`); process.exit(1) }' "pr/$f" || exit 1
+                node -e 'const id=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).package?.id ?? ""; if (/^com\.lazycatlabs\./.test(id)) { console.log(`${process.argv[1].slice(3)}: com.lazycatlabs.* ids are Masa developers’ own; use your own, like com.yourname.plugin-name`); process.exit(1) }' "pr/$f" || exit 1
               done
             fi
             PLUGINS_DIR=pr/plugins LEDGER=base/plugins/published.json node base/scripts/build.mjs --check 2>&1 || exit 1
