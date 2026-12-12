@@ -1,0 +1,349 @@
+{
+  "category": "Views",
+  "color": "#3fae7a",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.tilawah",
+    "version": "1.0.0",
+    "name": {
+      "en": "Tilawah & Khatam Target",
+      "id": "Tilawah & Target Khatam",
+      "ms": "Tilawah & Sasaran Khatam"
+    },
+    "summary": {
+      "en": "Today's pages of a plan to finish the Quran (Madinah mushaf) in 30, 60 or more days, or a number of pages a day: the pages, juz, days left and progress over the plan. An optional reminder after a prayer or at a time.",
+      "id": "Halaman hari ini dari rencana khatam Al-Qur'an (mushaf Madinah) dalam 30, 60 hari atau lebih, atau sejumlah halaman per hari: halaman, juz, sisa hari dan kemajuan rencana. Pengingat opsional setelah shalat atau pada jam tertentu.",
+      "ms": "Halaman hari ini daripada rancangan khatam al-Quran (mushaf Madinah) dalam 30, 60 hari atau lebih, atau sejumlah halaman sehari: halaman, juzuk, baki hari dan kemajuan rancangan. Peringatan pilihan selepas solat atau pada masa tertentu."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "book",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "notifications",
+        "prayerTimes"
+      ],
+      "refreshMinutes": 30,
+      "sections": [
+        {
+          "key": "plan",
+          "title": {
+            "en": "Reading plan",
+            "id": "Rencana bacaan",
+            "ms": "Rancangan bacaan"
+          },
+          "footer": {
+            "en": "The Madinah mushaf, 604 pages. Masa doesn't keep what you've read, so the plan counts from its start date; once it's done it starts again.",
+            "id": "Mushaf Madinah, 604 halaman. Masa tidak menyimpan yang sudah kamu baca, jadi rencana dihitung dari tanggal mulainya; setelah selesai, mulai lagi.",
+            "ms": "Mushaf Madinah, 604 halaman. Masa tidak menyimpan bacaan anda, jadi rancangan dikira dari tarikh mulanya; selepas tamat, ia bermula semula."
+          }
+        },
+        {
+          "key": "reminder",
+          "title": {
+            "en": "Reminder",
+            "id": "Pengingat",
+            "ms": "Peringatan"
+          },
+          "footer": {
+            "en": "Official prayer times from Kemenag RI, JAKIM or MUIS where Masa has them, else worked out on your Mac.",
+            "id": "Jadwal shalat resmi dari Kemenag RI, JAKIM atau MUIS bila ada, selain itu dihitung di Mac-mu.",
+            "ms": "Waktu solat rasmi daripada Kemenag RI, JAKIM atau MUIS jika ada, selain itu dikira di Mac anda."
+          }
+        }
+      ],
+      "settings": [
+        {
+          "key": "plan",
+          "title": {
+            "en": "Target",
+            "id": "Target",
+            "ms": "Sasaran"
+          },
+          "choice": "30",
+          "choices": [
+            {
+              "value": "30",
+              "title": {
+                "en": "Khatam in 30 days",
+                "id": "Khatam dalam 30 hari",
+                "ms": "Khatam dalam 30 hari"
+              }
+            },
+            {
+              "value": "60",
+              "title": {
+                "en": "Khatam in 60 days",
+                "id": "Khatam dalam 60 hari",
+                "ms": "Khatam dalam 60 hari"
+              }
+            },
+            {
+              "value": "90",
+              "title": {
+                "en": "Khatam in 90 days",
+                "id": "Khatam dalam 90 hari",
+                "ms": "Khatam dalam 90 hari"
+              }
+            },
+            {
+              "value": "120",
+              "title": {
+                "en": "Khatam in 120 days",
+                "id": "Khatam dalam 120 hari",
+                "ms": "Khatam dalam 120 hari"
+              }
+            },
+            {
+              "value": "180",
+              "title": {
+                "en": "Khatam in 180 days",
+                "id": "Khatam dalam 180 hari",
+                "ms": "Khatam dalam 180 hari"
+              }
+            },
+            {
+              "value": "365",
+              "title": {
+                "en": "Khatam in 365 days",
+                "id": "Khatam dalam 365 hari",
+                "ms": "Khatam dalam 365 hari"
+              }
+            },
+            {
+              "value": "pages",
+              "title": {
+                "en": "A number of pages a day",
+                "id": "Sejumlah halaman per hari",
+                "ms": "Sejumlah halaman sehari"
+              }
+            }
+          ],
+          "subtitle": {
+            "en": "30 days is a juz a day",
+            "id": "30 hari berarti satu juz sehari",
+            "ms": "30 hari bermakna satu juzuk sehari"
+          },
+          "section": "plan"
+        },
+        {
+          "key": "pagesPerDay",
+          "title": {
+            "en": "Pages a day",
+            "id": "Halaman per hari",
+            "ms": "Halaman sehari"
+          },
+          "number": 20,
+          "min": 1,
+          "max": 604,
+          "section": "plan",
+          "showWhen": {
+            "key": "plan",
+            "equals": [
+              "pages"
+            ]
+          }
+        },
+        {
+          "key": "startYear",
+          "title": {
+            "en": "Start year",
+            "id": "Tahun mulai",
+            "ms": "Tahun mula"
+          },
+          "number": 2026,
+          "min": 2020,
+          "max": 2100,
+          "section": "plan"
+        },
+        {
+          "key": "startMonth",
+          "title": {
+            "en": "Start month",
+            "id": "Bulan mulai",
+            "ms": "Bulan mula"
+          },
+          "number": 12,
+          "min": 1,
+          "max": 12,
+          "section": "plan"
+        },
+        {
+          "key": "startDay",
+          "title": {
+            "en": "Start day",
+            "id": "Tanggal mulai",
+            "ms": "Hari bulan mula"
+          },
+          "number": 1,
+          "min": 1,
+          "max": 31,
+          "section": "plan"
+        },
+        {
+          "key": "reminder",
+          "title": {
+            "en": "Remind me",
+            "id": "Ingatkan",
+            "ms": "Ingatkan saya"
+          },
+          "choice": "off",
+          "choices": [
+            {
+              "value": "off",
+              "title": {
+                "en": "Off",
+                "id": "Mati",
+                "ms": "Tutup"
+              }
+            },
+            {
+              "value": "fajr",
+              "title": {
+                "en": "After Fajr",
+                "id": "Setelah Subuh",
+                "ms": "Selepas Subuh"
+              }
+            },
+            {
+              "value": "dhuhr",
+              "title": {
+                "en": "After Dhuhr",
+                "id": "Setelah Dzuhur",
+                "ms": "Selepas Zohor"
+              }
+            },
+            {
+              "value": "asr",
+              "title": {
+                "en": "After Asr",
+                "id": "Setelah Ashar",
+                "ms": "Selepas Asar"
+              }
+            },
+            {
+              "value": "maghrib",
+              "title": {
+                "en": "After Maghrib",
+                "id": "Setelah Maghrib",
+                "ms": "Selepas Maghrib"
+              }
+            },
+            {
+              "value": "isha",
+              "title": {
+                "en": "After Isha",
+                "id": "Setelah Isya",
+                "ms": "Selepas Isyak"
+              }
+            },
+            {
+              "value": "time",
+              "title": {
+                "en": "At a time",
+                "id": "Pada jam tertentu",
+                "ms": "Pada masa tertentu"
+              }
+            }
+          ],
+          "subtitle": {
+            "en": "A notification with that day's pages",
+            "id": "Notifikasi berisi halaman hari itu",
+            "ms": "Pemberitahuan dengan halaman hari itu"
+          },
+          "section": "reminder"
+        },
+        {
+          "key": "city",
+          "title": {
+            "en": "City",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "subtitle": {
+            "en": "For the prayer times, found with Apple Maps",
+            "id": "Untuk waktu shalat, dicari dengan Apple Maps",
+            "ms": "Untuk waktu solat, dicari dengan Apple Maps"
+          },
+          "place": true,
+          "section": "reminder",
+          "showWhen": {
+            "key": "reminder",
+            "equals": [
+              "fajr",
+              "dhuhr",
+              "asr",
+              "maghrib",
+              "isha"
+            ]
+          }
+        },
+        {
+          "key": "reminderAfter",
+          "title": {
+            "en": "Minutes after the prayer",
+            "id": "Menit setelah shalat",
+            "ms": "Minit selepas solat"
+          },
+          "number": 15,
+          "min": 0,
+          "max": 180,
+          "section": "reminder",
+          "showWhen": {
+            "key": "reminder",
+            "equals": [
+              "fajr",
+              "dhuhr",
+              "asr",
+              "maghrib",
+              "isha"
+            ]
+          }
+        },
+        {
+          "key": "reminderHour",
+          "title": {
+            "en": "Hour",
+            "id": "Jam",
+            "ms": "Jam"
+          },
+          "number": 20,
+          "min": 0,
+          "max": 23,
+          "section": "reminder",
+          "showWhen": {
+            "key": "reminder",
+            "equals": [
+              "time"
+            ]
+          }
+        },
+        {
+          "key": "reminderMinute",
+          "title": {
+            "en": "Minute",
+            "id": "Menit",
+            "ms": "Minit"
+          },
+          "number": 0,
+          "min": 0,
+          "max": 59,
+          "section": "reminder",
+          "showWhen": {
+            "key": "reminder",
+            "equals": [
+              "time"
+            ]
+          }
+        }
+      ],
+      "script": "// Tilawah & Khatam Target: today's portion of a plan to read the whole Quran (the Madinah mushaf, 604 pages) in a\n// number of days, worked out from the plan's start date. Masa keeps no state for a plugin, so the plan assumes each\n// day's portion was read; what's shown is where the plan says you should be. A reminder after a prayer or at a time.\n\nconst PAGES = 604;\n// The page each juz begins on in the Madinah mushaf (King Fahd Complex, 604 pages).\nconst JUZ_START = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402,\n  422, 442, 462, 482, 502, 522, 542, 562, 582];\nconst DAY = 86400000;\nconst MINUTE = 60000;\n\nconst WORDS = {\n  en: { title: 'Tilawah', pages: 'Pages', page: 'Page', juz: 'Juz', daysLeft: 'Days left', day: 'Day {d} of {n}',\n    count: '{p} pages', startsIn: 'Starts in {d} days', khatam: 'Khatam', of: 'of', done: 'Khatam today',\n    started: 'Started {date}', finish: 'Khatam on {date}', remind: 'Time for tilawah', next: 'Tomorrow',\n    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },\n  id: { title: 'Tilawah', pages: 'Halaman', page: 'Halaman', juz: 'Juz', daysLeft: 'Sisa hari', day: 'Hari {d} dari {n}',\n    count: '{p} halaman', startsIn: 'Mulai {d} hari lagi', khatam: 'Khatam', of: 'dari', done: 'Khatam hari ini',\n    started: 'Mulai {date}', finish: 'Khatam {date}', remind: 'Waktunya tilawah', next: 'Besok',\n    months: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'] },\n  ms: { title: 'Tilawah', pages: 'Halaman', page: 'Halaman', juz: 'Juzuk', daysLeft: 'Baki hari', day: 'Hari {d} daripada {n}',\n    count: '{p} halaman', startsIn: 'Bermula {d} hari lagi', khatam: 'Khatam', of: 'daripada', done: 'Khatam hari ini',\n    started: 'Bermula {date}', finish: 'Khatam {date}', remind: 'Masa untuk tilawah', next: 'Esok',\n    months: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'] }\n};\nconst PRAYER_NAMES = {\n  en: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },\n  id: { fajr: 'Subuh', dhuhr: 'Dzuhur', asr: 'Ashar', maghrib: 'Maghrib', isha: 'Isya' },\n  ms: { fajr: 'Subuh', dhuhr: 'Zohor', asr: 'Asar', maghrib: 'Maghrib', isha: 'Isyak' }\n};\n\nconst fill = (text, values) => text.replace(/\\{(\\w+)\\}/g, (_, key) => values[key]);\nconst two = (n) => (n < 10 ? '0' : '') + n;\nconst juzOf = (page) => JUZ_START.filter((start) => start <= page).length;\nconst range = (a, b) => (a === b ? String(a) : a + '–' + b);\n\n// The plan: how many days, and the pages of day i (0 first). By days, the 604 pages spread evenly; by pages a day,\n// the last day takes what's left.\nfunction plan(settings) {\n  const perDay = settings.pagesPerDay ?? 20;\n  const days = settings.plan === 'pages' ? Math.ceil(PAGES / perDay) : Number(settings.plan) || 30;\n  const pages = (i) => settings.plan === 'pages'\n    ? [i * perDay + 1, Math.min((i + 1) * perDay, PAGES)]\n    : [Math.floor((i * PAGES) / days) + 1, Math.floor(((i + 1) * PAGES) / days)];\n  return { days, pages };\n}\n\n// Where the plan is on `now`'s day: the day of the plan (0 first), which khatam (a plan starts again once it's done),\n// or how many days until it starts.\nfunction position(now, settings, days) {\n  const start = new Date(settings.startYear ?? 2026, (settings.startMonth ?? 12) - 1, settings.startDay ?? 1);\n  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());\n  // Rounded: a day across a clock change is 23 or 25 hours.\n  const since = Math.round((today - start) / DAY);\n  if (since < 0) return { start, waiting: -since, day: 0, round: 1 };\n  return { start, waiting: 0, day: since % days, round: Math.floor(since / days) + 1 };\n}\n\n// Prayer times, for a reminder after one: the official day when Masa has it (Kemenag RI, JAKIM, MUIS), else worked\n// out from the sun's position with the method of the city's country, as the Prayer Times plugin does.\nconst METHODS = {\n  mwl: { fajr: 18, isha: 17 }, kemenag: { fajr: 20, isha: 18 }, isna: { fajr: 15, isha: 15 },\n  egypt: { fajr: 19.5, isha: 17.5 }, makkah: { fajr: 18.5, ishaMinutes: 90 }, karachi: { fajr: 18, isha: 18 }\n};\nconst BY_COUNTRY = {\n  ID: 'kemenag', MY: 'kemenag', BN: 'kemenag', SG: 'kemenag', US: 'isna', CA: 'isna', EG: 'egypt', SA: 'makkah',\n  PK: 'karachi', IN: 'karachi', BD: 'karachi', AF: 'karachi'\n};\nconst rad = (d) => (d * Math.PI) / 180;\nconst deg = (r) => (r * 180) / Math.PI;\nconst wrap = (a, b) => a - b * Math.floor(a / b);\n\nfunction sun(jd) {\n  const d = jd - 2451545;\n  const g = wrap(357.529 + 0.98560028 * d, 360);\n  const q = wrap(280.459 + 0.98564736 * d, 360);\n  const l = wrap(q + 1.915 * Math.sin(rad(g)) + 0.02 * Math.sin(rad(2 * g)), 360);\n  const e = 23.439 - 0.00000036 * d;\n  const ra = wrap(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(l)), Math.cos(rad(l)))) / 15, 24);\n  return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(l)))), eqt: wrap(q / 15 - ra + 12, 24) - 12 };\n}\n\n// One prayer's time on a date, as a Date, or null where it doesn't happen (polar days and nights).\nfunction prayerTime(key, year, month, day, place) {\n  const method = METHODS[BY_COUNTRY[place.countryCode] ?? 'mwl'];\n  const lat = place.latitude, lng = place.longitude;\n  let y = year, m = month;\n  if (m <= 2) { y -= 1; m += 12; }\n  const a = Math.floor(y / 100);\n  const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + 2 - a + Math.floor(a / 4) - 1524.5 - lng / 360;\n  const noon = (hour) => 12 - sun(jd + hour / 24).eqt - lng / 15;\n  const angleTime = (angle, hour, morning) => {\n    const { decl } = sun(jd + hour / 24);\n    const cos = (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) / (Math.cos(rad(decl)) * Math.cos(rad(lat)));\n    if (!(Math.abs(cos) <= 1)) return NaN;\n    return noon(hour) + (morning ? -1 : 1) * (deg(Math.acos(cos)) / 15);\n  };\n  const at = {\n    fajr: (h) => angleTime(method.fajr, h, true),\n    dhuhr: (h) => noon(h),\n    asr: (h) => {\n      const { decl } = sun(jd + h / 24);\n      return angleTime(-deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - decl)))))), h, false);\n    },\n    maghrib: (h) => angleTime(0.833, h, false),\n    isha: (h) => (method.ishaMinutes ? angleTime(0.833, h, false) + method.ishaMinutes / 60 : angleTime(method.isha, h, false))\n  }[key];\n  const rough = { fajr: 5, dhuhr: 12, asr: 15, maghrib: 18, isha: 19 }[key];\n  let t = at(rough + lng / 15);\n  if (Number.isFinite(t)) t = at(t + lng / 15);\n  if (!Number.isFinite(t)) return null;\n  return new Date(Date.UTC(year, month - 1, day) + Math.round(t * 60) * MINUTE);\n}\n\nfunction prayerOn(key, day, place, official) {\n  const date = day.getFullYear() + '-' + two(day.getMonth() + 1) + '-' + two(day.getDate());\n  const found = official && official.days.find((d) => d.date === date);\n  if (found) return new Date(found[key]);\n  return prayerTime(key, day.getFullYear(), day.getMonth() + 1, day.getDate(), place);\n}\n\n// Today's and tomorrow's reminders still ahead, each naming that day's pages.\nfunction reminders(input, now, words, names, portionOn) {\n  const settings = input.settings;\n  const when = settings.reminder ?? 'off';\n  if (when === 'off') return [];\n  const result = [];\n  for (const offset of [0, 1]) {\n    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);\n    let at = null;\n    let title = words.remind;\n    if (when === 'time') {\n      at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), settings.reminderHour ?? 20, settings.reminderMinute ?? 0);\n    } else if (settings.city) {\n      const prayer = prayerOn(when, day, settings.city, input.prayerTimes);\n      if (prayer) at = new Date(prayer.getTime() + (settings.reminderAfter ?? 15) * MINUTE);\n      title = words.remind + ' · ' + names[when];\n    }\n    if (!at || at <= now) continue;\n    const portion = portionOn(day);\n    result.push({ at: at.toISOString(), title, body: words.pages + ' ' + range(portion[0], portion[1]) + ' · ' + juzText(portion, words) });\n  }\n  return result;\n}\n\nconst juzText = (pages, words) => words.juz + ' ' + range(juzOf(pages[0]), juzOf(pages[1]));\nconst shortDate = (date, words) => date.getDate() + ' ' + words.months[date.getMonth()];\n\nfunction render(input) {\n  const language = WORDS[input.language] ? input.language : 'en';\n  const words = WORDS[language];\n  const names = PRAYER_NAMES[language];\n  const now = new Date(input.now);\n  const { days, pages } = plan(input.settings);\n  const at = position(now, input.settings, days);\n  const portionOn = (day) => pages(position(day, input.settings, days).day);\n  const today = pages(at.day);\n  const notifications = reminders(input, now, words, names, portionOn);\n\n  const pagesText = range(today[0], today[1]);\n  const juz = juzText(today, words);\n  const left = at.waiting ? days : days - at.day - 1;\n  const status = at.waiting ? fill(words.startsIn, { d: at.waiting }) : left === 0 ? words.done : fill(words.day, { d: at.day + 1, n: days });\n  // Pages read once today's are: the plan's progress.\n  const read = at.waiting ? 0 : today[1];\n\n  if (input.slot === 'timer') {\n    return { ui: ui.hstack([ui.symbol('book'), ui.text(words.pages + ' ' + pagesText), ui.chip(juz)]), notifications };\n  }\n  const tint = left === 0 && !at.waiting ? 'green' : 'accent';\n  if (input.size === 'small') {\n    return {\n      ui: ui.vstack([ui.hstack([ui.symbol('book', { tint: 'accent' }), ui.text(words.title, { style: 'secondary' })]),\n        ui.text(pagesText, { style: 'hero' }), ui.text(fill(words.count, { p: today[1] - today[0] + 1 }) + ' · ' + juz, { style: 'secondary' }),\n        ui.chip(status, { tint })]),\n      notifications\n    };\n  }\n  const header = ui.hstack([ui.symbol('book', { tint: 'accent' }), ui.text(words.title, { style: 'title' }), ui.spacer(),\n    ...(at.round > 1 ? [ui.chip(words.khatam + ' ' + at.round, { tint: 'secondary' })] : []), ui.chip(status, { tint })]);\n  const column = (label, value) => ui.vstack([ui.text(label, { style: 'secondary' }), ui.text(value, { style: 'title' })]);\n  const columns = ui.hstack([column(words.pages, pagesText), ui.spacer(), column(words.juz, range(juzOf(today[0]), juzOf(today[1]))),\n    ui.spacer(), column(words.daysLeft, String(left))]);\n  if (input.size === 'medium') {\n    return { ui: ui.vstack([header, columns, ui.progress(read / PAGES)]), notifications };\n  }\n  // Large: the plan's progress over the 30 juz, each bar how much of it is read once today's pages are.\n  const bars = JUZ_START.map((start, i) => {\n    const end = (JUZ_START[i + 1] ?? PAGES + 1) - 1;\n    return Math.max(0, Math.min(read, end) - start + 1) / (end - start + 1);\n  });\n  const labels = JUZ_START.map((_, i) => ((i + 1) % 5 === 0 || i === 0 ? String(i + 1) : ''));\n  const from = (n) => new Date(at.start.getFullYear(), at.start.getMonth(), at.start.getDate() + n);\n  const begun = from((at.round - 1) * days);\n  const finish = from(at.round * days - 1);\n  return {\n    ui: ui.vstack([header, columns, ui.divider(),\n      ui.hstack([ui.text(words.page + ' ' + read + ' ' + words.of + ' ' + PAGES, { style: 'secondary' }), ui.spacer(),\n        ui.text(Math.round((read / PAGES) * 100) + '%', { style: 'secondary' })]),\n      ui.progress(read / PAGES),\n      ui.bars(bars, { labels }),\n      ui.hstack([ui.text(fill(words.started, { date: shortDate(begun, words) }), { style: 'caption' }), ui.spacer(),\n        ui.text(fill(words.finish, { date: shortDate(finish, words) }), { style: 'caption' })])]),\n    notifications\n  };\n}\n"
+    }
+  }
+}
