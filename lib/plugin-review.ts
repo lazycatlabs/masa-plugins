@@ -23,7 +23,8 @@ const INVISIBLE = /[​-‏‪-‮⁠-⁩﻿]/;
 /** Sites Masa needs to update and to be checked by macOS: a plugin that blocks them would keep a bad version in place. */
 const PROTECTED = /(^|\.)(lazycatlabs\.com|apple\.com|icloud\.com|github\.com)$/;
 /** Data each permission gives, and the word a script uses to read it. */
-const READS: Record<string, RegExp> = { agents: /\bagents\b/, focus: /\bfocus\b/, focusDetails: /\b(task|project)\b/, insights: /\binsights\b/, notifications: /\bnotifications\b/ };
+const READS: Record<string, RegExp> = { agents: /\bagents\b/, focus: /\bfocus\b/, focusDetails: /\b(task|project)\b/, insights: /\binsights\b/, notifications: /\bnotifications\b/,
+  prayerTimes: /\bprayerTimes\b/ };
 
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings)

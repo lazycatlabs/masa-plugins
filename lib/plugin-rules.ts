@@ -11,7 +11,7 @@ const SETTINGS: Record<string, (v: unknown) => boolean> = {
   floatingStyle: (v) => ['standard', 'compact', 'ring', 'minimal'].includes(v as string)
 };
 export const SETTING_KEYS = Object.keys(SETTINGS);
-export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'notifications', ...SETTING_KEYS.map((k) => `settings.${k}`)];
+export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'notifications', 'prayerTimes', ...SETTING_KEYS.map((k) => `settings.${k}`)];
 const unique = (a: unknown[]) => new Set(a).size === a.length;
 const NUMBER_LIMIT = 100_000;
 const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined);
