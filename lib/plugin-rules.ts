@@ -4,7 +4,7 @@ import { isMp3Frame } from './audio-review.ts';
 export const LIMITS = { bytes: 5_242_880, items: 1000, templates: 50, pomodoros: 20, text: 300, quote: 300, author: 80, id: 100 };
 export const CATEGORIES = ['Quotes', 'Blocklists', 'Days', 'Templates', 'Views'];
 /** Schema 2: a widget (a script Masa runs sandboxed), settings it changes, and assets: pictures for its views and a share card, fonts for a share card. PluginWidget.swift. */
-export const WIDGET = { script: 65_536, options: 10, choices: 10, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, audio: 2_097_152, assetsTotal: 3_145_728 };
+export const WIDGET = { script: 65_536, options: 10, choices: 10, sections: 6, web: 4, url: 500, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, audio: 2_097_152, assetsTotal: 3_145_728 };
 export const SLOTS = ['today', 'timer', 'shareCard'];
 const SETTINGS: Record<string, (v: unknown) => boolean> = {
   ...Object.fromEntries(['idleDetection', 'breathBeforeFocus', 'autoStartNextFocus', 'builtInQuotes', 'suggestBreakIdeas', 'celebrateCompletions', 'glowOnFocusChange', 'cursorCountdown'].map((k) => [k, (v: unknown) => typeof v === 'boolean'])),
@@ -12,7 +12,7 @@ const SETTINGS: Record<string, (v: unknown) => boolean> = {
   floatingStyle: (v) => ['standard', 'compact', 'ring', 'minimal'].includes(v as string)
 };
 export const SETTING_KEYS = Object.keys(SETTINGS);
-export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'notifications', 'prayerTimes', ...SETTING_KEYS.map((k) => `settings.${k}`)];
+export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'notifications', 'prayerTimes', 'internet', ...SETTING_KEYS.map((k) => `settings.${k}`)];
 const unique = (a: unknown[]) => new Set(a).size === a.length;
 const NUMBER_LIMIT = 100_000;
 const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined);
@@ -20,6 +20,7 @@ const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined)
 const option = (o: any): boolean => {
   if (typeof o?.key !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(o.key) || !text(o.title)) return false;
   if (o.subtitle !== undefined && !text(o.subtitle)) return false;
+  if (o.section !== undefined && typeof o.section !== 'string') return false;
   if (o.audio !== undefined) return o.audio === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max', 'place']);
   if (typeof o.toggle === 'boolean') return noneOf(o, ['choice', 'choices', 'number', 'min', 'max', 'place']);
   if (o.place !== undefined) return o.place === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max']);
@@ -45,6 +46,52 @@ function widgetProblem(w: any): string | undefined {
   if (!Array.isArray(options) || options.length > WIDGET.options || !unique(options.map((o: any) => o?.key))) return `widget.settings: up to ${WIDGET.options}, each key once.`;
   const o = options.findIndex((x: any) => !option(x));
   if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, place: true or audio: true.`;
+  return layoutProblem(w, options) ?? webProblem(w, granted, options);
+}
+const KEY = /^[a-zA-Z][a-zA-Z0-9]{0,31}$/;
+/** What a showWhen value may be for `o`: one of its choices, a whole number in its range, or true or false. */
+const accepts = (o: any, v: unknown) => o.toggle !== undefined ? typeof v === 'boolean'
+  : o.number !== undefined ? Number.isInteger(v) && o.min <= (v as number) && (v as number) <= o.max
+    : Array.isArray(o.choices) && o.choices.some((c: any) => c.value === v);
+/** Sections each used at least once, settings naming only those, and showWhen on another switch, menu or number. */
+function layoutProblem(w: any, options: any[]): string | undefined {
+  const sections = w.sections ?? [];
+  if (!Array.isArray(sections) || sections.length > WIDGET.sections || !unique(sections.map((s: any) => s?.key))
+    || !sections.every((s: any) => KEY.test(s?.key ?? '') && text(s.title) && (s.footer === undefined || text(s.footer)))) {
+    return `widget.sections: up to ${WIDGET.sections}, each with a key, a title and maybe a footer.`;
+  }
+  const keys = new Set(sections.map((s: any) => s.key));
+  const used = new Set(options.map((o) => o.section).filter((s) => s !== undefined));
+  if (used.size !== keys.size || [...used].some((k) => !keys.has(k))) return 'widget.sections: every setting\'s section is one of them, and every section has a setting.';
+  for (const [i, o] of options.entries()) {
+    const when = o.showWhen;
+    if (when === undefined) continue;
+    const other = options.find((x) => x.key === when?.key);
+    if (!other || other === o || other.place !== undefined || other.audio !== undefined || !Array.isArray(when.equals)
+      || when.equals.length < 1 || when.equals.length > WIDGET.choices || !when.equals.every((v: unknown) => accepts(other, v))) {
+      return `widget.settings[${i}].showWhen: the key of another switch, menu or number, and equals with 1 to ${WIDGET.choices} of its values.`;
+    }
+  }
+}
+const PLACE_FIELDS = ['name', 'latitude', 'longitude', 'countryCode'];
+const PLACEHOLDER = /\{([a-zA-Z][a-zA-Z0-9]{0,31})(?:\.([a-zA-Z]+))?\}/g;
+/** Addresses Masa reads for it: https, a fixed host, and only its own settings (not a sound) after the host. PluginWeb.swift. */
+function webProblem(w: any, granted: string[], options: any[]): string | undefined {
+  const web = w.web ?? [];
+  if (!Array.isArray(web) || granted.includes('internet') !== web.length > 0) return 'widget.web and the internet permission come together.';
+  if (web.length > WIDGET.web || !unique(web.map((r: any) => r?.key))) return `widget.web: up to ${WIDGET.web}, each key once.`;
+  for (const [i, r] of web.entries()) {
+    const url = r?.url;
+    const bad = `widget.web[${i}]: a key and an https url up to ${WIDGET.url} characters, with no user, no #, and only its settings in braces after the host.`;
+    if (!KEY.test(r?.key ?? '') || typeof url !== 'string' || url.length > WIDGET.url || !url.startsWith('https://')) return bad;
+    const authority = url.slice('https://'.length).split(/[/?]/)[0];
+    if (!authority || /[{}@]/.test(authority) || url.includes('#')) return bad;
+    try { if (!new URL(url.replace(/\{[^}]*\}/g, 'x')).hostname) return bad; } catch { return bad; }
+    for (const [, key, field] of url.matchAll(PLACEHOLDER)) {
+      const o = options.find((x) => x.key === key);
+      if (!o || o.audio !== undefined || (o.place !== undefined ? field !== undefined && !PLACE_FIELDS.includes(field) : field !== undefined)) return bad;
+    }
+  }
 }
 const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]], wav: [[0x52, 0x49, 0x46, 0x46]], mp3: [[0x49, 0x44, 0x33]] };
 export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf|m4a|mp3|wav)$/.exec(name)?.[1];
