@@ -56,4 +56,50 @@ const clean = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...pn
 const card = (asset) => reviewProblems({ ...base, widget: { slots: ['shareCard'], script: 'function render() {\n  return null;\n}' }, assets: { 'sky.png': asset } });
 assert.deepEqual(card(clean), []);
 assert.ok(card(Buffer.concat([Buffer.from(clean, 'base64'), Buffer.from('<?php evil ?>')]).toString('base64')).length, 'data after IEND');
+
+// Sounds: only with notifications, and walked to their last byte by the review.
+import { audioProblem } from '../lib/audio-review.ts';
+const le32 = (n) => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255];
+const wav = (seconds) => {
+  const samples = 8000 * seconds;
+  return Buffer.from([...Buffer.from('RIFF'), ...le32(36 + samples), ...Buffer.from('WAVEfmt '), ...le32(16), 1, 0, 1, 0, ...le32(8000), ...le32(8000), 1, 0, 8, 0,
+    ...Buffer.from('data'), ...le32(samples), ...new Array(samples).fill(0x80)]);
+};
+const frame = [0xff, 0xfb, 0x90, 0x64, ...new Array(413).fill(0)];
+const mp3 = (frames) => Buffer.from(Array.from({ length: frames }, () => frame).flat());
+const be32 = (n) => [(n >>> 24) & 255, (n >> 16) & 255, (n >> 8) & 255, n & 255];
+const box = (type, body) => [...be32(8 + body.length), ...Buffer.from(type), ...body];
+const m4a = (seconds) => Buffer.from([...box('ftyp', [...Buffer.from('M4A '), 0, 0, 0, 0]),
+  ...box('moov', box('mvhd', [0, 0, 0, 0, ...be32(0), ...be32(0), ...be32(1000), ...be32(seconds * 1000), ...new Array(80).fill(0)])), ...box('mdat', [1, 2, 3])]);
+assert.equal(audioProblem('a.wav', wav(2)), undefined);
+assert.equal(audioProblem('a.mp3', mp3(10)), undefined);
+assert.equal(audioProblem('a.mp3', Buffer.concat([mp3(10), Buffer.from('TAG'), Buffer.alloc(125)])), undefined, 'an ID3v1 tag at the end');
+assert.equal(audioProblem('a.m4a', m4a(180)), undefined);
+assert.ok(audioProblem('a.wav', Buffer.concat([wav(1), Buffer.from('<?php evil ?>')])), 'data after the end');
+assert.ok(audioProblem('a.mp3', Buffer.concat([mp3(3), Buffer.from('PK\x03\x04 zip')])), 'a zip after the frames');
+assert.ok(audioProblem('a.mp3', mp3(3).subarray(0, 900)), 'cut short');
+assert.ok(audioProblem('a.m4a', Buffer.concat([m4a(10), Buffer.from(box('evil', [1]))])), 'an unknown box');
+assert.ok(audioProblem('a.m4a', m4a(601))?.includes('minutes'), 'over ten minutes');
+assert.ok(audioProblem('a.wav', wav(601))?.includes('minutes'));
+const withSound = (permissions, sound = wav(1)) => ({ ...base, widget: { slots: ['today'], permissions, script: 'function render(input) {\n  return { notifications: [] };\n}' }, assets: { 'adhan.wav': sound.toString('base64') } });
+assert.equal(packageProblem(withSound(['notifications'])), undefined);
+assert.ok(packageProblem(withSound([]))?.includes('notifications'), 'a sound needs the notifications permission');
+assert.ok(packageProblem(withSound(['notifications'], Buffer.concat([mp3(1)]))), 'bytes must match the extension');
+assert.deepEqual(reviewProblems(withSound(['notifications'])), []);
+assert.ok(reviewProblems(withSound(['notifications'], Buffer.concat([wav(1), Buffer.from('MZ')]))).length);
+assert.equal(packageProblem(widget({ settings: [{ key: 'adhan', title: { en: 'Adhan' }, audio: true }] })), undefined);
+assert.ok(packageProblem(widget({ settings: [{ key: 'adhan', title: { en: 'Adhan' }, audio: true, toggle: true }] })));
+
+// Real files, where macOS can make them.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+try {
+  const dir = mkdtempSync(tmpdir() + '/sound-');
+  writeFileSync(dir + '/a.wav', wav(3));
+  execFileSync('afconvert', ['-f', 'm4af', '-d', 'aac', dir + '/a.wav', dir + '/a.m4a']);
+  assert.equal(audioProblem('a.m4a', readFileSync(dir + '/a.m4a')), undefined, 'an M4A from afconvert');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 console.log('plugin rules agree');

@@ -3,7 +3,7 @@
 export const LIMITS = { bytes: 5_242_880, items: 1000, templates: 50, pomodoros: 20, text: 300, quote: 300, author: 80, id: 100 };
 export const CATEGORIES = ['Quotes', 'Blocklists', 'Days', 'Templates', 'Views'];
 /** Schema 2: a widget (a script Masa runs sandboxed), settings it changes, and assets: pictures for its views and a share card, fonts for a share card. PluginWidget.swift. */
-export const WIDGET = { script: 65_536, options: 10, choices: 10, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, assetsTotal: 3_145_728 };
+export const WIDGET = { script: 65_536, options: 10, choices: 10, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, audio: 2_097_152, assetsTotal: 3_145_728 };
 export const SLOTS = ['today', 'timer', 'shareCard'];
 const SETTINGS: Record<string, (v: unknown) => boolean> = {
   ...Object.fromEntries(['idleDetection', 'breathBeforeFocus', 'autoStartNextFocus', 'builtInQuotes', 'suggestBreakIdeas', 'celebrateCompletions', 'glowOnFocusChange', 'cursorCountdown'].map((k) => [k, (v: unknown) => typeof v === 'boolean'])),
@@ -15,12 +15,13 @@ export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'noti
 const unique = (a: unknown[]) => new Set(a).size === a.length;
 const NUMBER_LIMIT = 100_000;
 const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined);
-/** One kind each: a switch (toggle), a menu (choice + choices), a whole number (number, min, max) or a city (place: true). */
+/** One kind each: a switch (toggle), a menu (choice + choices), a whole number (number, min, max), a city (place: true) or a sound of your own (audio: true). */
 const option = (o: any): boolean => {
   if (typeof o?.key !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(o.key) || !text(o.title)) return false;
   if (o.subtitle !== undefined && !text(o.subtitle)) return false;
+  if (o.audio !== undefined) return o.audio === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max', 'place']);
   if (typeof o.toggle === 'boolean') return noneOf(o, ['choice', 'choices', 'number', 'min', 'max', 'place']);
-  if (o.place === true) return noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max']);
+  if (o.place !== undefined) return o.place === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max']);
   if (o.number !== undefined) {
     const ints = [o.number, o.min, o.max].every(Number.isInteger);
     return ints && noneOf(o, ['toggle', 'choice', 'choices', 'place']) && -NUMBER_LIMIT <= o.min && o.min < o.max && o.max <= NUMBER_LIMIT
@@ -42,22 +43,26 @@ function widgetProblem(w: any): string | undefined {
   const options = w.settings ?? [];
   if (!Array.isArray(options) || options.length > WIDGET.options || !unique(options.map((o: any) => o?.key))) return `widget.settings: up to ${WIDGET.options}, each key once.`;
   const o = options.findIndex((x: any) => !option(x));
-  if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, or place: true.`;
+  if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, place: true or audio: true.`;
 }
-const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]] };
-export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf)$/.exec(name)?.[1];
+const MAGIC: Record<string, number[][]> = { png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]], jpg: [[0xff, 0xd8, 0xff]], ttf: [[0, 1, 0, 0], [0x74, 0x72, 0x75, 0x65]], otf: [[0x4f, 0x54, 0x54, 0x4f]], wav: [[0x52, 0x49, 0x46, 0x46]], mp3: [[0x49, 0x44, 0x33], [0xff, 0xfb], [0xff, 0xf3], [0xff, 0xf2]] };
+export const assetKind = (name: string) => /^[a-z0-9][a-z0-9-]{0,39}\.(png|jpg|ttf|otf|m4a|mp3|wav)$/.exec(name)?.[1];
+export const isAudio = (name: string) => ['m4a', 'mp3', 'wav'].includes(assetKind(name) ?? '');
+/** Whether the bytes start as the extension says: an M4A has "ftyp" at byte 4. */
+const looksRight = (kind: string, b: Uint8Array) => kind === 'm4a' ? [0x66, 0x74, 0x79, 0x70].every((x, i) => b[4 + i] === x) : MAGIC[kind].some((m) => m.every((x, i) => b[i] === x));
 function assetsProblem(p: any): string | undefined {
   const entries = Object.entries(p.assets ?? {});
   if (!entries.length) return;
   if (!p.widget) return 'assets are for a widget: only a plugin with a view may bring them.';
-  if (!p.widget.slots?.includes('shareCard') && entries.some(([name]) => !['png', 'jpg'].includes(assetKind(name) ?? ''))) return 'fonts are for a share card: only a widget with the shareCard slot may bring them.';
+  if (!p.widget.slots?.includes('shareCard') && entries.some(([name]) => ['ttf', 'otf'].includes(assetKind(name) ?? ''))) return 'fonts are for a share card: only a widget with the shareCard slot may bring them.';
+  if (!(p.widget.permissions ?? []).includes('notifications') && entries.some(([name]) => isAudio(name))) return 'sounds play with a notification: only a widget with the notifications permission may bring them.';
   if (entries.length > WIDGET.assets) return `Up to ${WIDGET.assets} assets.`;
   let total = 0;
   for (const [name, base64] of entries) {
     const kind = assetKind(name);
     let bytes: Uint8Array | undefined;
     try { bytes = typeof base64 === 'string' && /^[A-Za-z0-9+/]*={0,2}$/.test(base64) ? Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)) : undefined; } catch { bytes = undefined; }
-    if (!kind || !bytes || bytes.length > WIDGET.asset || !MAGIC[kind].some((m) => m.every((b, i) => bytes![i] === b))) return `assets["${name}"]: a lowercase name ending .png, .jpg, .ttf or .otf, base64 of that kind of file, up to 1 MB.`;
+    if (!kind || !bytes || bytes.length > (isAudio(name) ? WIDGET.audio : WIDGET.asset) || !looksRight(kind, bytes)) return `assets["${name}"]: a lowercase name ending .png, .jpg, .ttf, .otf, .m4a, .mp3 or .wav, base64 of that kind of file, up to 1 MB (2 MB for a sound).`;
     total += bytes.length;
   }
   if (total > WIDGET.assetsTotal) return 'assets: up to 3 MB together.';
