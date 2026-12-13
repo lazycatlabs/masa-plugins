@@ -1,0 +1,231 @@
+{
+  "category": "Views",
+  "color": "#e0b25b",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.dzikir-pagi-petang",
+    "version": "1.0.0",
+    "name": {
+      "en": "Dzikir Pagi & Petang",
+      "id": "Dzikir Pagi & Petang",
+      "ms": "Zikir Pagi & Petang"
+    },
+    "summary": {
+      "en": "The morning dzikir from Subuh until sunrise and the evening dzikir from Asr until Maghrib, only from sahih hadith, each with its source, grade, count and stated virtue. Times from your city's prayer times or fixed hours; an optional reminder.",
+      "id": "Dzikir pagi dari Subuh sampai terbit dan dzikir petang dari Ashar sampai Maghrib, hanya dari hadits shahih, masing-masing dengan riwayat, derajat, jumlah dan keutamaannya. Waktu dari jadwal shalat kotamu atau jam tetap; pengingat opsional.",
+      "ms": "Zikir pagi dari Subuh hingga syuruk dan zikir petang dari Asar hingga Maghrib, hanya daripada hadis sahih, setiap satu dengan riwayat, darjat, bilangan dan kelebihannya. Waktu daripada waktu solat bandar anda atau jam tetap; peringatan pilihan."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "sun.horizon",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "notifications",
+        "prayerTimes"
+      ],
+      "refreshMinutes": 1,
+      "settings": [
+        {
+          "key": "timing",
+          "title": {
+            "en": "Times from",
+            "id": "Waktu dari",
+            "ms": "Waktu daripada"
+          },
+          "choice": "prayer",
+          "section": "times",
+          "choices": [
+            {
+              "value": "prayer",
+              "title": {
+                "en": "Prayer times for a city (Subuh–sunrise, Asr–Maghrib)",
+                "id": "Waktu shalat kota (Subuh–terbit, Ashar–Maghrib)",
+                "ms": "Waktu solat bandar (Subuh–syuruk, Asar–Maghrib)"
+              }
+            },
+            {
+              "value": "fixed",
+              "title": {
+                "en": "Fixed hours",
+                "id": "Jam tetap",
+                "ms": "Jam tetap"
+              }
+            }
+          ]
+        },
+        {
+          "key": "city",
+          "title": {
+            "en": "City",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "subtitle": {
+            "en": "Found with Apple Maps",
+            "id": "Dicari dengan Apple Maps",
+            "ms": "Dicari dengan Apple Maps"
+          },
+          "place": true,
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "prayer"
+            ]
+          }
+        },
+        {
+          "key": "asr",
+          "title": {
+            "en": "Asr",
+            "id": "Ashar",
+            "ms": "Asar"
+          },
+          "choice": "standard",
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "prayer"
+            ]
+          },
+          "choices": [
+            {
+              "value": "standard",
+              "title": {
+                "en": "Standard (Shafi'i, Maliki, Hanbali)",
+                "id": "Standar (Syafi'i, Maliki, Hanbali)",
+                "ms": "Standard (Syafie, Maliki, Hanbali)"
+              }
+            },
+            {
+              "value": "hanafi",
+              "title": {
+                "en": "Hanafi",
+                "id": "Hanafi",
+                "ms": "Hanafi"
+              }
+            }
+          ]
+        },
+        {
+          "key": "morningStart",
+          "title": {
+            "en": "Morning from (hour)",
+            "id": "Pagi mulai (jam)",
+            "ms": "Pagi mulai (jam)"
+          },
+          "number": 5,
+          "min": 0,
+          "max": 23,
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "fixed"
+            ]
+          }
+        },
+        {
+          "key": "morningEnd",
+          "title": {
+            "en": "Morning until (hour)",
+            "id": "Pagi sampai (jam)",
+            "ms": "Pagi hingga (jam)"
+          },
+          "number": 7,
+          "min": 0,
+          "max": 23,
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "fixed"
+            ]
+          }
+        },
+        {
+          "key": "eveningStart",
+          "title": {
+            "en": "Evening from (hour)",
+            "id": "Petang mulai (jam)",
+            "ms": "Petang mulai (jam)"
+          },
+          "number": 15,
+          "min": 0,
+          "max": 23,
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "fixed"
+            ]
+          }
+        },
+        {
+          "key": "eveningEnd",
+          "title": {
+            "en": "Evening until (hour)",
+            "id": "Petang sampai (jam)",
+            "ms": "Petang hingga (jam)"
+          },
+          "number": 18,
+          "min": 0,
+          "max": 23,
+          "section": "times",
+          "showWhen": {
+            "key": "timing",
+            "equals": [
+              "fixed"
+            ]
+          }
+        },
+        {
+          "key": "reminder",
+          "title": {
+            "en": "Remind me when each set begins",
+            "id": "Ingatkan saat waktu dzikir masuk",
+            "ms": "Peringatkan apabila waktu zikir masuk"
+          },
+          "subtitle": {
+            "en": "A macOS notification at Subuh and Asr",
+            "id": "Notifikasi macOS saat Subuh dan Ashar",
+            "ms": "Pemberitahuan macOS ketika Subuh dan Asar"
+          },
+          "toggle": false,
+          "section": "alerts"
+        }
+      ],
+      "sections": [
+        {
+          "key": "times",
+          "title": {
+            "en": "Times",
+            "id": "Waktu",
+            "ms": "Waktu"
+          },
+          "footer": {
+            "en": "Without a city, the fixed hours are used. Official times come from Kemenag RI, JAKIM or MUIS through Masa; elsewhere they're worked out on your Mac.",
+            "id": "Tanpa kota, dipakai jam tetap. Jadwal resmi diambil Masa dari Kemenag RI, JAKIM atau MUIS; di tempat lain dihitung di Mac kamu.",
+            "ms": "Tanpa bandar, jam tetap digunakan. Waktu rasmi diambil Masa daripada Kemenag RI, JAKIM atau MUIS; di tempat lain dikira di Mac anda."
+          }
+        },
+        {
+          "key": "alerts",
+          "title": {
+            "en": "Reminders",
+            "id": "Pengingat",
+            "ms": "Peringatan"
+          }
+        }
+      ],
+      "script": "// Dzikir Pagi & Petang: the morning dzikir from Subuh until sunrise and the evening dzikir from Asr until Maghrib,\n// each one from a sahih hadith, with its source, grade, count and the virtue the hadith itself states.\n\n// Every dzikir: its Arabic in parts (each part copied as the hadith gives it), the sets it belongs to, how many\n// times (only when the hadith says), and its source. `ar` is for both sets; `arM`/`arE` when the wording differs.\nconst DZIKIR = [\n  {\n    key: 'mulk', sets: ['m', 'e'], count: 1, ref: 'Muslim 2723', by: 'Muslim',\n    // The hadith gives the evening wording and says he said the same in the morning: \"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ\".\n    // The morning text puts day for night (هَذَا الْيَوْمِ … بَعْدَهُ), as the hadith's morning words imply.\n    arE: ['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ',\n      'لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ' +\n        'هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ ' +\n        'وَشَرِّ مَا بَعْدَهَا',\n      'رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'],\n    arM: ['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ',\n      'لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ' +\n        'هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا ' +\n        'بَعْدَهُ',\n      'رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ']\n  },\n  {\n    key: 'bika', sets: ['m', 'e'], count: 1, ref: 'Abu Dawud 5068', by: 'al-Albani',\n    arM: ['اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ'],\n    arE: ['اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ']\n  },\n  {\n    key: 'istighfar', sets: ['m', 'e'], count: 1, ref: 'Bukhari 6306', by: 'al-Bukhari',\n    ar: ['اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ،',\n      'أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، ' +\n        'فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ']\n  },\n  {\n    key: 'fatir', sets: ['m', 'e'], count: 1, ref: 'Abu Dawud 5067', by: 'al-Albani',\n    ar: ['اللَّهُمَّ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ رَبَّ كُلِّ شَىْءٍ ' +\n      'وَمَلِيكَهُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ ' +\n      'الشَّيْطَانِ وَشِرْكِهِ']\n  },\n  {\n    key: 'afiyah', sets: ['m', 'e'], count: 1, ref: 'Abu Dawud 5074', by: 'al-Albani',\n    ar: ['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ اللَّهُمَّ إِنِّي أَسْأَلُكَ ' +\n      'الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَاىَ وَأَهْلِي وَمَالِي اللَّهُمَّ اسْتُرْ',\n      'عَوْرَاتِي وَآمِنْ رَوْعَاتِي اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ ' +\n        'يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي']\n  },\n  {\n    key: 'bismillah', sets: ['m', 'e'], count: 3, ref: 'Abu Dawud 5088', by: 'al-Albani',\n    ar: ['بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ']\n  },\n  {\n    key: 'kalimat', sets: ['e'], count: 1, ref: 'Muslim 2709', by: 'Muslim',\n    ar: ['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ']\n  },\n  {\n    key: 'tahlil', sets: ['m', 'e'], count: 1, ref: 'Abu Dawud 5077', by: 'al-Albani',\n    ar: ['لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ']\n  },\n  {\n    key: 'adada', sets: ['m'], count: 3, ref: 'Muslim 2726', by: 'Muslim',\n    ar: ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ']\n  },\n  {\n    key: 'tasbih', sets: ['m', 'e'], count: 100, ref: 'Muslim 2692', by: 'Muslim',\n    ar: ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ']\n  }\n];\n\n// Name, meaning and (only where the hadith states one) virtue, by language. A `m`/`e` pair differs by set.\nconst TEXT = {\n  en: {\n    mulk: { name: 'Amsaynā / Aṣbaḥnā', m: 'We have entered the morning and the dominion belongs to Allah. Praise is to Allah; none has the ' +\n      'right to be worshipped but Allah alone, with no partner. His is the dominion and His the praise, and ' +\n      'He is able to do all things. My Lord, I ask You for the good of today and of what follows it, and ' +\n      'seek refuge in You from the evil of today and of what follows it. My Lord, I seek refuge in You from ' +\n      'laziness and the misery of old age; my Lord, from a punishment in the Fire and a punishment in the ' +\n      'grave.',\n      e: 'We have entered the evening and the dominion belongs to Allah. Praise is to Allah; none has the ' +\n        'right to be worshipped but Allah alone, with no partner. His is the dominion and His the praise, and ' +\n        'He is able to do all things. My Lord, I ask You for the good of tonight and of what follows it, and ' +\n        'seek refuge in You from the evil of tonight and of what follows it. My Lord, I seek refuge in You ' +\n        'from laziness and the misery of old age; my Lord, from a punishment in the Fire and a punishment in ' +\n        'the grave.' },\n    bika: { name: 'Allāhumma bika', m: 'O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we ' +\n      'die, and to You is the resurrection.',\n      e: 'O Allah, by You we enter the evening, by You we live and by You we die, and to You is the resurrection.' },\n    istighfar: { name: 'Sayyid al-Istighfār', mean: 'O Allah, You are my Lord; none has the right to be worshipped but You. You created me and I am Your ' +\n      'servant, and I keep Your covenant and promise as far as I can. I seek refuge in You from the evil I ' +\n      'have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none ' +\n      'forgives sins but You.',\n      virtue: 'Whoever says it in the day with certainty and dies that day before evening is of the people of ' +\n        'Paradise; and whoever says it at night with certainty and dies before morning is of the people of ' +\n        'Paradise.' },\n    fatir: { name: 'Allāhumma fāṭir', mean: 'O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, Lord and ' +\n      'Sovereign of all things: I bear witness that none has the right to be worshipped but You. I seek ' +\n      'refuge in You from the evil of my soul and from the evil of Shayṭān and his shirk.' },\n    afiyah: { name: 'Al-ʿĀfiyah', mean: 'O Allah, I ask You for well-being in the world and the next. O Allah, I ask You for pardon and ' +\n      'well-being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and ' +\n      'calm my fears. O Allah, guard me from in front of me and behind me, from my right and my left and ' +\n      'from above me, and I seek refuge in Your greatness from being taken unawares from beneath me.' },\n    bismillah: { name: 'Bismillāh alladhī', mean: 'In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the ' +\n      'All-Hearing, the All-Knowing.',\n      virtue: 'Said three times in the evening, no sudden affliction strikes him until morning; said three times in ' +\n        'the morning, none until evening.' },\n    kalimat: { name: 'Aʿūdhu bi-kalimātillāh', mean: 'I seek refuge in the perfect words of Allah from the evil of what He has created.',\n      virtue: 'To the man stung by a scorpion: had you said it when evening came, it would not have harmed you.' },\n    tahlil: { name: 'Lā ilāha illallāh', mean: 'None has the right to be worshipped but Allah alone, with no partner. His is the dominion and His ' +\n      'the praise, and He is able to do all things.',\n      virtue: 'Said in the morning: like freeing a slave of Ismāʿīl’s descendants, ten good deeds written, ten sins ' +\n        'removed, ten ranks raised, and kept safe from Shayṭān until evening; said in the evening, the same ' +\n        'until morning.' },\n    adada: { name: 'Subḥānallāh ʿadada khalqih', mean: 'Glory and praise be to Allah, as many as His creation, as He is pleased, as heavy as His Throne, and ' +\n      'as much as the ink of His words.',\n      virtue: 'Said three times after Subuh, these four phrases would outweigh all she had said since the morning.' },\n    tasbih: { name: 'Subḥānallāhi wa biḥamdih', mean: 'Glory and praise be to Allah.',\n      virtue: 'Said a hundred times in the morning and the evening: no one brings anything better on the Day of ' +\n        'Resurrection except one who said as much or more.' }\n  },\n  id: {\n    mulk: { name: 'Amsainā / Ashbahnā', m: 'Kami memasuki pagi dan kerajaan milik Allah. Segala puji bagi Allah; tidak ada sesembahan yang ' +\n      'berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia ' +\n      'Mahakuasa atas segala sesuatu. Wahai Rabbku, aku memohon kebaikan hari ini dan sesudahnya, dan ' +\n      'berlindung kepada-Mu dari keburukan hari ini dan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu ' +\n      'dari kemalasan dan buruknya masa tua; wahai Rabbku, dari azab di neraka dan azab di kubur.',\n      e: 'Kami memasuki sore dan kerajaan milik Allah. Segala puji bagi Allah; tidak ada sesembahan yang ' +\n        'berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia ' +\n        'Mahakuasa atas segala sesuatu. Wahai Rabbku, aku memohon kebaikan malam ini dan sesudahnya, dan ' +\n        'berlindung kepada-Mu dari keburukan malam ini dan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu ' +\n        'dari kemalasan dan buruknya masa tua; wahai Rabbku, dari azab di neraka dan azab di kubur.' },\n    bika: { name: 'Allāhumma bika', m: 'Ya Allah, dengan-Mu kami memasuki pagi dan dengan-Mu kami memasuki sore, dengan-Mu kami hidup dan ' +\n      'dengan-Mu kami mati, dan kepada-Mu kebangkitan.',\n      e: 'Ya Allah, dengan-Mu kami memasuki sore, dengan-Mu kami hidup dan dengan-Mu kami mati, dan kepada-Mu kebangkitan.' },\n    istighfar: { name: 'Sayyidul Istighfar', mean: 'Ya Allah, Engkau Rabbku; tidak ada sesembahan yang berhak disembah selain Engkau. Engkau ' +\n      'menciptakanku dan aku hamba-Mu, dan aku di atas perjanjian dan janji-Mu semampuku. Aku berlindung ' +\n      'kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu atasku dan mengakui dosaku, maka ' +\n      'ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.',\n      virtue: 'Siapa membacanya di siang hari dengan yakin lalu wafat hari itu sebelum sore, ia termasuk penghuni ' +\n        'surga; dan siapa membacanya di malam hari dengan yakin lalu wafat sebelum pagi, ia termasuk penghuni ' +\n        'surga.' },\n    fatir: { name: 'Allāhumma fāthir', mean: 'Ya Allah, Pencipta langit dan bumi, Yang Mengetahui yang gaib dan yang nyata, Rabb dan Pemilik ' +\n      'segala sesuatu: aku bersaksi tidak ada sesembahan yang berhak disembah selain Engkau. Aku berlindung ' +\n      'kepada-Mu dari keburukan diriku dan dari keburukan setan serta syiriknya.' },\n    afiyah: { name: 'Al-‘Āfiyah', mean: 'Ya Allah, aku memohon keselamatan di dunia dan akhirat. Ya Allah, aku memohon ampunan dan ' +\n      'keselamatan dalam agamaku, duniaku, keluargaku dan hartaku. Ya Allah, tutuplah auratku dan ' +\n      'tenteramkan ketakutanku. Ya Allah, jagalah aku dari depan dan belakangku, dari kanan dan kiriku dan ' +\n      'dari atasku, dan aku berlindung dengan keagungan-Mu dari dibinasakan dari bawahku.' },\n    bismillah: { name: 'Bismillāhilladzī', mean: 'Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang dapat ' +\n      'membahayakan, dan Dia Maha Mendengar lagi Maha Mengetahui.',\n      virtue: 'Dibaca tiga kali di sore hari, ia tidak ditimpa musibah mendadak sampai pagi; dibaca tiga kali di pagi hari, tidak sampai sore.' },\n    kalimat: { name: 'A‘ūdzu bikalimātillāh', mean: 'Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.',\n      virtue: 'Kepada orang yang disengat kalajengking: seandainya engkau membacanya ketika sore, ia tidak akan membahayakanmu.' },\n    tahlil: { name: 'Lā ilāha illallāh', mean: 'Tidak ada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya ' +\n      'kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.',\n      virtue: 'Dibaca di pagi hari: seperti memerdekakan budak dari keturunan Isma‘il, ditulis sepuluh kebaikan, ' +\n        'dihapus sepuluh keburukan, diangkat sepuluh derajat, dan terjaga dari setan sampai sore; dibaca di ' +\n        'sore hari, begitu pula sampai pagi.' },\n    adada: { name: 'Subhānallāh ‘adada khalqih', mean: 'Mahasuci Allah dan dengan memuji-Nya, sebanyak makhluk-Nya, sesuai rida-Nya, seberat ‘Arsy-Nya, dan ' +\n      'sebanyak tinta kalimat-Nya.',\n      virtue: 'Dibaca tiga kali setelah Subuh, empat kalimat ini lebih berat daripada semua yang ia baca sejak pagi.' },\n    tasbih: { name: 'Subhānallāhi wa bihamdih', mean: 'Mahasuci Allah dan dengan memuji-Nya.',\n      virtue: 'Dibaca seratus kali di pagi dan sore hari: tidak ada yang datang pada hari kiamat dengan yang lebih ' +\n        'utama, kecuali orang yang membaca sebanyak itu atau lebih.' }\n  },\n  ms: {\n    mulk: { name: 'Amsainā / Asbahnā', m: 'Kami memasuki pagi dan kerajaan milik Allah. Segala puji bagi Allah; tiada yang berhak disembah ' +\n      'melainkan Allah semata-mata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha ' +\n      'Berkuasa atas segala sesuatu. Wahai Tuhanku, aku memohon kebaikan hari ini dan selepasnya, dan ' +\n      'berlindung kepada-Mu daripada keburukan hari ini dan selepasnya. Wahai Tuhanku, aku berlindung ' +\n      'kepada-Mu daripada kemalasan dan buruknya usia tua; wahai Tuhanku, daripada azab di neraka dan azab ' +\n      'di kubur.',\n      e: 'Kami memasuki petang dan kerajaan milik Allah. Segala puji bagi Allah; tiada yang berhak disembah ' +\n        'melainkan Allah semata-mata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha ' +\n        'Berkuasa atas segala sesuatu. Wahai Tuhanku, aku memohon kebaikan malam ini dan selepasnya, dan ' +\n        'berlindung kepada-Mu daripada keburukan malam ini dan selepasnya. Wahai Tuhanku, aku berlindung ' +\n        'kepada-Mu daripada kemalasan dan buruknya usia tua; wahai Tuhanku, daripada azab di neraka dan azab ' +\n        'di kubur.' },\n    bika: { name: 'Allāhumma bika', m: 'Ya Allah, dengan-Mu kami memasuki pagi dan dengan-Mu kami memasuki petang, dengan-Mu kami hidup dan ' +\n      'dengan-Mu kami mati, dan kepada-Mu kebangkitan.',\n      e: 'Ya Allah, dengan-Mu kami memasuki petang, dengan-Mu kami hidup dan dengan-Mu kami mati, dan kepada-Mu kebangkitan.' },\n    istighfar: { name: 'Sayyidul Istighfar', mean: 'Ya Allah, Engkau Tuhanku; tiada yang berhak disembah melainkan Engkau. Engkau menciptakanku dan aku ' +\n      'hamba-Mu, dan aku di atas perjanjian dan janji-Mu sedaya upayaku. Aku berlindung kepada-Mu daripada ' +\n      'keburukan perbuatanku. Aku mengakui nikmat-Mu ke atasku dan mengakui dosaku, maka ampunilah aku, ' +\n      'kerana tiada yang mengampunkan dosa melainkan Engkau.',\n      virtue: 'Sesiapa membacanya pada siang hari dengan yakin lalu meninggal hari itu sebelum petang, dia termasuk ' +\n        'ahli syurga; dan sesiapa membacanya pada malam hari dengan yakin lalu meninggal sebelum pagi, dia ' +\n        'termasuk ahli syurga.' },\n    fatir: { name: 'Allāhumma fātir', mean: 'Ya Allah, Pencipta langit dan bumi, Yang Mengetahui yang ghaib dan yang nyata, Tuhan dan Pemilik ' +\n      'segala sesuatu: aku bersaksi tiada yang berhak disembah melainkan Engkau. Aku berlindung kepada-Mu ' +\n      'daripada keburukan diriku dan daripada keburukan syaitan serta syiriknya.' },\n    afiyah: { name: 'Al-‘Āfiyah', mean: 'Ya Allah, aku memohon kesejahteraan di dunia dan akhirat. Ya Allah, aku memohon keampunan dan ' +\n      'kesejahteraan dalam agamaku, duniaku, keluargaku dan hartaku. Ya Allah, tutuplah keaibanku dan ' +\n      'tenteramkan ketakutanku. Ya Allah, peliharalah aku dari hadapan dan belakangku, dari kanan dan ' +\n      'kiriku dan dari atasku, dan aku berlindung dengan keagungan-Mu daripada dibinasakan dari bawahku.' },\n    bismillah: { name: 'Bismillāhilladzī', mean: 'Dengan nama Allah yang bersama nama-Nya tiada sesuatu pun di bumi dan di langit yang dapat ' +\n      'memudaratkan, dan Dia Maha Mendengar lagi Maha Mengetahui.',\n      virtue: 'Dibaca tiga kali pada waktu petang, dia tidak ditimpa bala mengejut hingga pagi; dibaca tiga kali ' +\n        'pada waktu pagi, tidak hingga petang.' },\n    kalimat: { name: 'A‘ūdzu bikalimātillāh', mean: 'Aku berlindung dengan kalimah-kalimah Allah yang sempurna daripada keburukan makhluk yang Dia ' +\n      'ciptakan.',\n      virtue: 'Kepada lelaki yang disengat kala jengking: sekiranya engkau membacanya ketika petang, ia tidak akan memudaratkanmu.' },\n    tahlil: { name: 'Lā ilāha illallāh', mean: 'Tiada yang berhak disembah melainkan Allah semata-mata, tiada sekutu bagi-Nya. Milik-Nya kerajaan ' +\n      'dan pujian, dan Dia Maha Berkuasa atas segala sesuatu.',\n      virtue: 'Dibaca pada waktu pagi: seperti membebaskan hamba daripada keturunan Ismail, ditulis sepuluh ' +\n        'kebaikan, dihapus sepuluh keburukan, diangkat sepuluh darjat, dan terpelihara daripada syaitan ' +\n        'hingga petang; dibaca pada waktu petang, begitu juga hingga pagi.' },\n    adada: { name: 'Subhānallāh ‘adada khalqih', mean: 'Maha Suci Allah dan dengan memuji-Nya, sebanyak makhluk-Nya, sebagaimana reda-Nya, seberat ' +\n      '‘Arasy-Nya, dan sebanyak dakwat kalimah-Nya.',\n      virtue: 'Dibaca tiga kali selepas Subuh, empat kalimah ini lebih berat daripada semua yang dia baca sejak pagi.' },\n    tasbih: { name: 'Subhānallāhi wa bihamdih', mean: 'Maha Suci Allah dan dengan memuji-Nya.',\n      virtue: 'Dibaca seratus kali pada waktu pagi dan petang: tiada yang datang pada hari kiamat dengan yang lebih ' +\n        'utama, kecuali orang yang membaca sebanyak itu atau lebih.' }\n  }\n};\n\nconst WORDS = {\n  en: { m: 'Morning dzikir', e: 'Evening dzikir', title: 'Dzikir', until: 'until', from: 'from', next: 'Next', sahih: 'Sahih',\n    pickCity: 'Pick a city in Settings › Plugins › Dzikir for prayer times; fixed times meanwhile.',\n    remindM: 'Subuh has come: time for the morning dzikir, until sunrise', remindE: 'Asr has come: time for the evening dzikir, until Maghrib' },\n  id: { m: 'Dzikir pagi', e: 'Dzikir petang', title: 'Dzikir', until: 'sampai', from: 'mulai', next: 'Berikutnya', sahih: 'Shahih',\n    pickCity: 'Pilih kota di Pengaturan › Plugin › Dzikir untuk waktu shalat; sementara pakai jam tetap.',\n    remindM: 'Sudah Subuh: waktunya dzikir pagi, sampai matahari terbit', remindE: 'Sudah Ashar: waktunya dzikir petang, sampai Maghrib' },\n  ms: { m: 'Zikir pagi', e: 'Zikir petang', title: 'Zikir', until: 'hingga', from: 'mulai', next: 'Seterusnya', sahih: 'Sahih',\n    pickCity: 'Pilih bandar di Tetapan › Pemalam › Zikir untuk waktu solat; sementara guna jam tetap.',\n    remindM: 'Sudah Subuh: masa untuk zikir pagi, hingga matahari terbit', remindE: 'Sudah Asar: masa untuk zikir petang, hingga Maghrib' }\n};\n\n// How long each dzikir shows on the medium card before the next, as Masa has no taps: the card steps through them.\nconst STEP_MINUTES = 3;\nconst MINUTE = 60000;\n\n// Fajr's angle below the horizon: 20° where Kemenag RI, JAKIM and MUIS use it, else the Muslim World League's 18°.\nconst FAJR_20 = ['ID', 'MY', 'BN', 'SG'];\n\n// The sun's position and the day's times, as in Prayer Times (com.lzyct.prayer-times).\nconst rad = (d) => (d * Math.PI) / 180;\nconst deg = (r) => (r * 180) / Math.PI;\nconst wrap = (a, b) => a - b * Math.floor(a / b);\n\nfunction sun(jd) {\n  const d = jd - 2451545;\n  const g = wrap(357.529 + 0.98560028 * d, 360);\n  const q = wrap(280.459 + 0.98564736 * d, 360);\n  const l = wrap(q + 1.915 * Math.sin(rad(g)) + 0.02 * Math.sin(rad(2 * g)), 360);\n  const e = 23.439 - 0.00000036 * d;\n  const ra = wrap(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(l)), Math.cos(rad(l)))) / 15, 24);\n  return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(l)))), eqt: wrap(q / 15 - ra + 12, 24) - 12 };\n}\n\nfunction julian(year, month, day) {\n  if (month <= 2) { year -= 1; month += 12; }\n  const a = Math.floor(year / 100);\n  return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + 2 - a + Math.floor(a / 4) - 1524.5;\n}\n\n// Fajr, sunrise, Asr and Maghrib on a date at a place, as Dates; one that doesn't happen (polar days) is null.\nfunction times(year, month, day, lat, lng, fajrAngle, asrFactor) {\n  const jd = julian(year, month, day) - lng / 360;\n  const noon = (hour) => 12 - sun(jd + hour / 24).eqt - lng / 15;\n  const angleTime = (angle, hour, morning) => {\n    const { decl } = sun(jd + hour / 24);\n    const cos = (-Math.sin(rad(angle)) - Math.sin(rad(decl)) * Math.sin(rad(lat))) / (Math.cos(rad(decl)) * Math.cos(rad(lat)));\n    if (!(Math.abs(cos) <= 1)) return NaN;\n    const t = deg(Math.acos(cos)) / 15;\n    return noon(hour) + (morning ? -t : t);\n  };\n  const asr = (hour) => {\n    const { decl } = sun(jd + hour / 24);\n    return angleTime(-deg(Math.atan(1 / (asrFactor + Math.tan(rad(Math.abs(lat - decl)))))), hour, false);\n  };\n  const rough = { fajr: 5, sunrise: 6, asr: 13, maghrib: 18 };\n  let t = rough;\n  for (let pass = 0; pass < 2; pass++) {\n    const last = t;\n    const local = (key) => (Number.isFinite(last[key]) ? last[key] : rough[key]) + lng / 15;\n    t = {\n      fajr: angleTime(fajrAngle, local('fajr'), true),\n      sunrise: angleTime(0.833, local('sunrise'), true),\n      asr: asr(local('asr')),\n      maghrib: angleTime(0.833, local('maghrib'), false)\n    };\n  }\n  // Far north or south, where the sun doesn't reach Fajr's angle: that angle's sixtieth of the night before sunrise.\n  if (Number.isFinite(t.sunrise) && Number.isFinite(t.maghrib)) {\n    const before = (fajrAngle / 60) * (24 - (t.maghrib - t.sunrise));\n    if (!Number.isFinite(t.fajr) || t.sunrise - t.fajr > before) t.fajr = t.sunrise - before;\n  }\n  const midnight = Date.UTC(year, month - 1, day);\n  const result = {};\n  for (const key of Object.keys(t)) result[key] = Number.isFinite(t[key]) ? new Date(midnight + Math.round(t[key] * 60) * MINUTE) : null;\n  return result;\n}\n\nconst two = (n) => (n < 10 ? '0' : '') + n;\nconst clock = (date) => two(date.getHours()) + ':' + two(date.getMinutes());\n\n// The morning and evening windows of yesterday, today and tomorrow, soonest first: from prayer times for the city\n// (official ones when Masa has them), else the fixed hours in the settings.\nfunction windows(now, settings, official) {\n  const place = settings.timing === 'prayer' ? settings.city : null;\n  const list = [];\n  for (const offset of [-1, 0, 1]) {\n    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);\n    const at = (hour) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour);\n    if (!place) {\n      list.push({ set: 'm', from: at(settings.morningStart), to: at(settings.morningEnd) });\n      list.push({ set: 'e', from: at(settings.eveningStart), to: at(settings.eveningEnd) });\n      continue;\n    }\n    const factor = settings.asr === 'hanafi' ? 2 : 1;\n    let t = times(day.getFullYear(), day.getMonth() + 1, day.getDate(), place.latitude, place.longitude,\n      FAJR_20.includes(place.countryCode) ? 20 : 18, factor);\n    const date = day.getFullYear() + '-' + two(day.getMonth() + 1) + '-' + two(day.getDate());\n    const found = official ? official.days.find((d) => d.date === date) : null;\n    if (found) {\n      // Official sources give the standard Asr; Hanafi's stays the one worked out here.\n      t = { fajr: new Date(found.fajr), sunrise: new Date(found.sunrise), maghrib: new Date(found.maghrib),\n        asr: factor === 2 ? t.asr : new Date(found.asr) };\n    }\n    if (t.fajr && t.sunrise) list.push({ set: 'm', from: t.fajr, to: t.sunrise });\n    if (t.asr && t.maghrib) list.push({ set: 'e', from: t.asr, to: t.maghrib });\n  }\n  return list.filter((w) => w.to > w.from).sort((a, b) => a.from - b.from);\n}\n\nconst itemsOf = (set) => DZIKIR.filter((d) => d.sets.includes(set));\nconst arabic = (d, set) => d.ar ?? (set === 'm' ? d.arM : d.arE);\nconst meaning = (text, set) => text.mean ?? text[set];\nconst countText = (count) => count + '×';\n// Masa draws at most 300 characters in one text: a longer one goes in pieces, broken after a sentence where it can.\nfunction lines(text, style) {\n  const pieces = [];\n  let rest = text;\n  while (rest.length > 280) {\n    const head = rest.slice(0, 280);\n    const cut = Math.max(head.lastIndexOf('. '), head.lastIndexOf('; '), head.lastIndexOf(': '));\n    const at = cut > 100 ? cut + 1 : head.lastIndexOf(' ');\n    pieces.push(rest.slice(0, at).trim());\n    rest = rest.slice(at).trim();\n  }\n  pieces.push(rest);\n  return pieces.map((piece) => ui.text(piece, { style }));\n}\nconst reference = (d, words) => d.ref + ' · ' + words.sahih + ' (' + d.by + ')';\n\nfunction notificationsFor(list, now, words) {\n  return list.filter((w) => w.from > now).slice(0, 4).map((w) => ({\n    at: w.from.toISOString(), title: words[w.set], body: words[w.set === 'm' ? 'remindM' : 'remindE'] + ' · ' + clock(w.to)\n  }));\n}\n\nfunction render(input) {\n  const language = WORDS[input.language] ? input.language : String(input.language || 'en').slice(0, 2);\n  const words = WORDS[language] ?? WORDS.en;\n  const texts = TEXT[language] ?? TEXT.en;\n  const settings = input.settings;\n  const now = new Date(input.now);\n  const list = windows(now, settings, input.prayerTimes);\n  const current = list.find((w) => w.from <= now && now < w.to);\n  const upcoming = list.find((w) => w.from > now);\n  const notifications = settings.reminder ? notificationsFor(list, now, words) : [];\n  const shown = current ?? upcoming;\n  if (!shown) return input.slot === 'timer' ? null : { ui: ui.text(words.title, { style: 'secondary' }), notifications };\n  const set = shown.set;\n  const items = itemsOf(set);\n  const symbol = set === 'm' ? 'sunrise' : 'sunset';\n  // Inside a window the cards step through its dzikir; before one, they show its first.\n  const index = current ? Math.floor((now - current.from) / (STEP_MINUTES * MINUTE)) % items.length : 0;\n  const item = items[index];\n  const text = texts[item.key];\n  const when = current ? words.until + ' ' + clock(current.to) : words.from + ' ' + clock(upcoming.from);\n  const noCity = settings.timing === 'prayer' && !settings.city;\n\n  if (input.slot === 'timer') {\n    if (!current) return { ui: null, notifications };\n    return { ui: ui.hstack([ui.symbol(symbol), ui.text(text.name), ui.chip(countText(item.count))]), notifications };\n  }\n  const tint = current ? 'accent' : 'secondary';\n  const header = ui.hstack([ui.symbol(symbol, { tint: 'accent' }), ui.text(words[set], { style: 'title' }), ui.spacer(),\n    ui.chip(when, { tint })]);\n\n  // A quarter of Today: the dzikir now (or the first of the next set) and how many times.\n  if (input.size === 'small') {\n    return {\n      ui: ui.vstack([ui.hstack([ui.symbol(symbol, { tint: 'accent' }), ui.text(words[set], { style: 'secondary' })]),\n        ui.text(text.name, { style: 'title' }), ui.chip(countText(item.count), { tint: 'accent' }),\n        ui.text(current ? (index + 1) + '/' + items.length + ' · ' + when : when, { style: 'caption' })]),\n      notifications\n    };\n  }\n  // Half of Today: the dzikir now in full, its meaning, source and virtue, and how far through the set.\n  if (input.size === 'medium') {\n    const parts = [header,\n      ui.hstack([ui.text(text.name, { style: 'body' }), ui.spacer(), ui.chip(countText(item.count), { tint: 'accent' }),\n        ui.text((index + 1) + '/' + items.length, { style: 'secondary' })]),\n      ui.progress((index + 1) / items.length),\n      ...arabic(item, set).flatMap((part) => lines(part, 'title')),\n      ...lines(meaning(text, set), 'secondary'),\n      ui.text(reference(item, words), { style: 'caption' })];\n    if (text.virtue) parts.push(...lines(text.virtue, 'caption'));\n    return { ui: ui.vstack(parts), notifications };\n  }\n  // All of Today: the whole set with each one's count and source, the one now marked.\n  const rows = items.map((d, i) => ui.hstack([\n    ui.text((i + 1) + '. ' + texts[d.key].name, { style: current && i === index ? 'body' : 'secondary' }),\n    ui.spacer(),\n    ui.text(reference(d, words), { style: 'caption' }),\n    ui.chip(countText(d.count), { tint: current && i === index ? 'accent' : 'secondary' })\n  ]));\n  const footer = noCity ? [ui.text(words.pickCity, { style: 'caption' })] : [];\n  return { ui: ui.vstack([header, ui.divider(), ...rows, ...footer]), notifications };\n}\n"
+    }
+  }
+}
