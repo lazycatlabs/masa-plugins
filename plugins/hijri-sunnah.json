@@ -1,0 +1,89 @@
+{
+  "category": "Days",
+  "color": "#3fae8c",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.hijri-sunnah",
+    "version": "1.0.0",
+    "name": {
+      "en": "Hijri & Sunnah",
+      "id": "Hijriah & Sunnah",
+      "ms": "Hijrah & Sunnah"
+    },
+    "summary": {
+      "en": "Today's Hijri date (Umm al-Qura, adjustable a day or two for local rukyat) and the day's sunnah: Monday and Thursday, Ayyamul Bidh, Ashura, Arafah, Shawwal, Friday, and the days fasting is forbidden, each with its hadith. A month grid, and an optional evening reminder.",
+      "id": "Tanggal Hijriah hari ini (Umm al-Qura, bisa digeser sehari-dua sesuai rukyat) dan sunnah hari itu: Senin-Kamis, Ayyamul Bidh, Asyura, Arafah, Syawal, Jumat, serta hari haram puasa, dengan dalilnya. Kalender sebulan, dan pengingat malam opsional.",
+      "ms": "Tarikh Hijrah hari ini (Umm al-Qura, boleh dianjak sehari-dua ikut rukyah) dan sunnah hari itu: Isnin-Khamis, Ayyamul Bidh, Asyura, Arafah, Syawal, Jumaat, serta hari haram berpuasa, dengan dalilnya. Kalendar sebulan, dan peringatan malam pilihan."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "moon.stars",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "notifications"
+      ],
+      "refreshMinutes": 30,
+      "settings": [
+        {
+          "key": "adjust",
+          "title": {
+            "en": "Adjust the Hijri date",
+            "id": "Koreksi tanggal Hijriah",
+            "ms": "Pelarasan tarikh Hijrah"
+          },
+          "subtitle": {
+            "en": "Days added to Umm al-Qura, for where rukyat starts a month a day earlier or later (−2 to +2)",
+            "id": "Hari yang ditambahkan ke Umm al-Qura, bila rukyat setempat memulai bulan sehari lebih awal atau lambat (−2 sampai +2)",
+            "ms": "Hari ditambah kepada Umm al-Qura, jika rukyah tempatan memulakan bulan sehari lebih awal atau lewat (−2 hingga +2)"
+          },
+          "number": 0,
+          "min": -2,
+          "max": 2
+        },
+        {
+          "key": "notify",
+          "title": {
+            "en": "Remind me the evening before a sunnah fast",
+            "id": "Ingatkan malam sebelum puasa sunnah",
+            "ms": "Ingatkan malam sebelum puasa sunat"
+          },
+          "subtitle": {
+            "en": "A macOS notification to intend the fast and set suhoor",
+            "id": "Notifikasi macOS untuk berniat puasa dan menyiapkan sahur",
+            "ms": "Pemberitahuan macOS untuk berniat puasa dan menyediakan sahur"
+          },
+          "toggle": false
+        },
+        {
+          "key": "notifyHour",
+          "title": {
+            "en": "At",
+            "id": "Pukul",
+            "ms": "Pada jam"
+          },
+          "subtitle": {
+            "en": "Hour of the evening, 24-hour clock",
+            "id": "Jam malam, format 24 jam",
+            "ms": "Jam malam, format 24 jam"
+          },
+          "number": 20,
+          "min": 15,
+          "max": 23,
+          "showWhen": {
+            "key": "notify",
+            "equals": [
+              true
+            ]
+          }
+        }
+      ],
+      "script": "// Hijri & Sunnah: today's Hijri date (Umm al-Qura, worked out on the Mac, moved a day or two by the setting where the\n// local rukyat differs) and the sunnah of the day, each with its hadith or verse. Optionally a notification in the\n// evening before a sunnah fast.\n\nconst MONTHS = {\n  en: ['Muharram', 'Safar', \"Rabi' al-Awwal\", \"Rabi' al-Akhir\", 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', \"Sha'ban\",\n    'Ramadan', 'Shawwal', \"Dhu al-Qa'dah\", 'Dhu al-Hijjah'],\n  id: ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', \"Sya'ban\", 'Ramadan',\n    'Syawal', \"Dzulqa'dah\", 'Dzulhijjah'],\n  ms: ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban', 'Ramadan',\n    'Syawal', 'Zulkaedah', 'Zulhijah']\n};\n// Sunday first, as Hijri calendars in Indonesia and Malaysia print the week.\nconst WEEKDAYS = {\n  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],\n  id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],\n  ms: ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab']\n};\n\nconst WORDS = {\n  en: { title: 'Hijri & Sunnah', today: 'Today', tomorrow: 'Tomorrow', none: 'No particular sunnah', ref: '',\n    tonight: \"Tonight: intend tomorrow's fast\", fast: 'Sunnah fast', forbidden: 'No fasting', unsupported: 'The Umm al-Qura calendar is missing on the Mac',\n    remind: 'Tomorrow: {t}', remindBody: 'Intend the fast tonight and have suhoor before Fajr.' },\n  id: { title: 'Hijriah & Sunnah', today: 'Hari ini', tomorrow: 'Besok', none: 'Tidak ada sunnah khusus', ref: 'HR. ',\n    tonight: 'Malam ini: niat puasa besok', fast: 'Puasa sunnah', forbidden: 'Haram puasa', unsupported: 'Kalender Umm al-Qura tidak ada di Mac',\n    remind: 'Besok: {t}', remindBody: 'Niatkan puasa malam ini dan sahur sebelum Subuh.' },\n  ms: { title: 'Hijrah & Sunnah', today: 'Hari ini', tomorrow: 'Esok', none: 'Tiada sunnah khusus', ref: 'HR. ',\n    tonight: 'Malam ini: niat puasa esok', fast: 'Puasa sunat', forbidden: 'Haram berpuasa', unsupported: 'Kalendar Umm al-Qura tiada di Mac',\n    remind: 'Esok: {t}', remindBody: 'Niatkan puasa malam ini dan bersahur sebelum Subuh.' }\n};\n\n// Each sunnah with its source. kind: fast (sunnah fast), wajib (Ramadan), forbidden (no fasting), deed (not a fast).\n// A ref starting with \"QS\" is a verse and gets no \"HR.\" in front.\nconst ITEMS = {\n  ramadan: { kind: 'wajib', ref: 'QS Al-Baqarah 2:183',\n    en: ['Ramadan fast', 'Obligatory for every Muslim who is able'],\n    id: ['Puasa Ramadan', 'Wajib bagi setiap Muslim yang mampu'],\n    ms: ['Puasa Ramadan', 'Wajib bagi setiap Muslim yang mampu'] },\n  fitr: { kind: 'forbidden', ref: 'Bukhari 1990, Muslim 1137',\n    en: ['Eid al-Fitr', 'Fasting on the two Eids is forbidden'],\n    id: ['Idul Fitri', 'Haram berpuasa pada dua hari raya'],\n    ms: ['Aidilfitri', 'Haram berpuasa pada dua hari raya'] },\n  adha: { kind: 'forbidden', ref: 'Bukhari 1990, Muslim 1137',\n    en: ['Eid al-Adha', 'Fasting on the two Eids is forbidden'],\n    id: ['Idul Adha', 'Haram berpuasa pada dua hari raya'],\n    ms: ['Aidiladha', 'Haram berpuasa pada dua hari raya'] },\n  tasyrik: { kind: 'forbidden', ref: 'Muslim 1141',\n    en: ['Day of Tashriq', 'Days of eating, drinking and remembering Allah: no fasting'],\n    id: ['Hari Tasyrik', 'Hari makan, minum dan berzikir: haram berpuasa'],\n    ms: ['Hari Tasyrik', 'Hari makan, minum dan berzikir: haram berpuasa'] },\n  arafah: { kind: 'fast', ref: 'Muslim 1162',\n    en: ['Arafah fast', 'Expiates the sins of the year before and the year after'],\n    id: ['Puasa Arafah', 'Menghapus dosa setahun lalu dan setahun berikutnya'],\n    ms: ['Puasa Arafah', 'Menghapuskan dosa setahun lalu dan setahun akan datang'] },\n  tasua: { kind: 'fast', ref: 'Muslim 1134',\n    en: [\"Tasu'a fast\", 'The Prophet ﷺ meant to fast the ninth with the tenth'],\n    id: [\"Puasa Tasu'a\", 'Nabi ﷺ berniat puasa tanggal 9 bersama tanggal 10'],\n    ms: [\"Puasa Tasu'a\", 'Nabi ﷺ berniat berpuasa 9 bersama 10 Muharam'] },\n  ashura: { kind: 'fast', ref: 'Muslim 1162',\n    en: ['Ashura fast', 'Expiates the sins of the year before'],\n    id: ['Puasa Asyura', 'Menghapus dosa setahun yang lalu'],\n    ms: ['Puasa Asyura', 'Menghapuskan dosa setahun yang lalu'] },\n  bidh: { kind: 'fast', ref: \"Tirmidzi 761, Nasa'i 2424 (hasan sahih)\",\n    en: ['Ayyamul Bidh fast', 'The 13th, 14th and 15th: three days each month'],\n    id: ['Puasa Ayyamul Bidh', 'Tanggal 13, 14 dan 15: tiga hari setiap bulan'],\n    ms: ['Puasa Ayyamul Bidh', '13, 14 dan 15 haribulan: tiga hari setiap bulan'] },\n  syawal: { kind: 'fast', ref: 'Muslim 1164',\n    en: ['Six days of Shawwal', 'With Ramadan, like fasting the whole year'],\n    id: ['Puasa enam hari Syawal', 'Bersama Ramadan, seperti puasa setahun penuh'],\n    ms: ['Puasa enam hari Syawal', 'Bersama Ramadan, seperti berpuasa setahun'] },\n  monday: { kind: 'fast', ref: 'Muslim 1162',\n    en: ['Monday fast', 'The day the Prophet ﷺ was born and revelation came to him'],\n    id: ['Puasa Senin', 'Hari Nabi ﷺ dilahirkan dan wahyu diturunkan'],\n    ms: ['Puasa Isnin', 'Hari Nabi ﷺ dilahirkan dan wahyu diturunkan'] },\n  thursday: { kind: 'fast', ref: 'Tirmidzi 747 (sahih)',\n    en: ['Thursday fast', 'Deeds are presented on Monday and Thursday'],\n    id: ['Puasa Kamis', 'Amal dihadapkan kepada Allah setiap Senin dan Kamis'],\n    ms: ['Puasa Khamis', 'Amalan diangkat kepada Allah setiap Isnin dan Khamis'] },\n  kahf: { kind: 'deed', ref: \"Al-Hakim 2/399, Al-Baihaqi 3/249; sahih (Shahih al-Jami' 6470)\",\n    en: ['Read Al-Kahf', 'A light for the reader from one Friday to the next'],\n    id: ['Membaca Al-Kahfi', 'Cahaya baginya di antara dua Jumat'],\n    ms: ['Membaca Al-Kahfi', 'Cahaya baginya antara dua Jumaat'] },\n  salawat: { kind: 'deed', ref: 'Abu Dawud 1047 (sahih)',\n    en: ['Salawat on the Prophet ﷺ', 'Send many blessings on him on Friday'],\n    id: ['Perbanyak shalawat', 'Perbanyak shalawat kepada Nabi ﷺ di hari Jumat'],\n    ms: ['Perbanyak selawat', 'Perbanyakkan selawat ke atas Nabi ﷺ pada hari Jumaat'] }\n};\nconst TINTS = { fast: 'green', wajib: 'accent', forbidden: 'red', deed: 'orange' };\n\nconst DAY = 86400000;\nconst FORMAT = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });\nconst supported = FORMAT.resolvedOptions().calendar === 'islamic-umalqura';\n\n// The Hijri date of a local day, `adjust` days later or earlier than Umm al-Qura has it.\nfunction hijri(day, adjust) {\n  const parts = {};\n  for (const p of FORMAT.formatToParts(new Date(day.getFullYear(), day.getMonth(), day.getDate() + adjust, 12))) parts[p.type] = Number(p.value);\n  return { y: parts.year, m: parts.month, d: parts.day };\n}\n\n// The sunnah (and the forbidden fasts) of a day, most important first.\nfunction itemsFor(day, h) {\n  const { m, d } = h;\n  const weekday = day.getDay();\n  const list = [];\n  if (m === 10 && d === 1) list.push('fitr');\n  else if (m === 12 && d === 10) list.push('adha');\n  else if (m === 12 && d >= 11 && d <= 13) list.push('tasyrik');\n  else if (m === 9) list.push('ramadan');\n  else {\n    if (m === 12 && d === 9) list.push('arafah');\n    if (m === 1 && d === 9) list.push('tasua');\n    if (m === 1 && d === 10) list.push('ashura');\n    if (d >= 13 && d <= 15) list.push('bidh');\n    if (m === 10) list.push('syawal');\n    if (weekday === 1) list.push('monday');\n    if (weekday === 4) list.push('thursday');\n  }\n  if (weekday === 5) list.push('kahf', 'salawat');\n  return list;\n}\n\nconst isFast = (key) => ITEMS[key].kind === 'fast';\n\nfunction render(input) {\n  const language = WORDS[input.language] ? input.language : 'en';\n  const words = WORDS[language];\n  const settings = input.settings;\n  if (!supported) return { ui: ui.text(words.unsupported, { style: 'secondary' }), notifications: [] };\n  const adjust = settings.adjust ?? 0;\n  const now = new Date(input.now);\n  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());\n  const dayAt = (offset) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);\n  const info = (offset) => {\n    const day = dayAt(offset);\n    const h = hijri(day, adjust);\n    return { day, h, items: itemsFor(day, h) };\n  };\n  const t0 = info(0);\n  const t1 = info(1);\n  const date = (h) => h.d + ' ' + MONTHS[language][h.m - 1] + ' ' + h.y + ' H';\n  const title = (key) => ITEMS[key][language][0];\n  const ref = (key) => (ITEMS[key].ref.startsWith('QS') ? '' : words.ref) + ITEMS[key].ref;\n  const chip = (key) => ui.chip(title(key), { tint: TINTS[ITEMS[key].kind] });\n  const gregorian = (day) => day.toLocaleDateString(language, { weekday: 'long', day: 'numeric', month: 'long' });\n\n  // The evening before each sunnah fast in the next two days, at the hour picked.\n  const notifications = [];\n  if (settings.notify) {\n    for (const offset of [1, 2]) {\n      const next = offset === 1 ? t1 : info(2);\n      const fasts = next.items.filter(isFast);\n      if (!fasts.length) continue;\n      const before = dayAt(offset - 1);\n      const at = new Date(before.getFullYear(), before.getMonth(), before.getDate(), settings.notifyHour ?? 20);\n      if (at > now) {\n        notifications.push({ at: at.toISOString(), title: words.remind.replace('{t}', fasts.map(title).join(', ')),\n          body: words.remindBody });\n      }\n    }\n  }\n\n  if (input.slot === 'timer') {\n    const first = t0.items[0];\n    return { ui: ui.hstack([ui.symbol('moon.stars'), ui.text(date(t0.h)), ...(first ? [chip(first)] : [])]), notifications };\n  }\n\n  if (input.size === 'small') {\n    const lines = t0.items.slice(0, 2).flatMap((key) => [chip(key), ui.text(ref(key), { style: 'caption' })]);\n    return {\n      ui: ui.vstack([\n        ui.hstack([ui.symbol('moon.stars', { tint: 'accent' }), ui.text(MONTHS[language][t0.h.m - 1] + ' ' + t0.h.y, { style: 'secondary' })]),\n        ui.text(String(t0.h.d), { style: 'hero' }),\n        ...(lines.length ? lines : [ui.text(words.none, { style: 'secondary' })])\n      ]),\n      notifications\n    };\n  }\n\n  const header = ui.hstack([ui.symbol('moon.stars', { tint: 'accent' }), ui.text(date(t0.h), { style: 'title' }), ui.spacer(),\n    ui.text(gregorian(t0.day), { style: 'secondary' })]);\n  const tonight = t1.items.some(isFast) ? [ui.chip(words.tonight, { tint: 'green' })] : [];\n\n  if (input.size === 'medium') {\n    const column = (label, t) => ui.vstack([\n      ui.text(label + ' · ' + t.h.d + ' ' + MONTHS[language][t.h.m - 1], { style: 'secondary' }),\n      ...(t.items.length ? t.items.slice(0, 3).map((key) => ui.hstack([chip(key), ui.text(ref(key), { style: 'caption' })]))\n        : [ui.text(words.none, { style: 'caption' })])\n    ]);\n    return { ui: ui.vstack([header, ui.hstack([column(words.today, t0), ui.spacer(), column(words.tomorrow, t1)]), ...tonight]), notifications };\n  }\n\n  // Large: the Hijri month as a grid, a column per weekday, every cell a chip so the rows line up.\n  const first = -(t0.h.d - 1);\n  const month = [];\n  for (let offset = first; offset < first + 30; offset++) {\n    const t = offset === 0 ? t0 : info(offset);\n    if (t.h.m !== t0.h.m) break;\n    month.push(t);\n  }\n  const lead = month[0].day.getDay();\n  const rows = Math.ceil((lead + month.length) / 7);\n  const columns = WEEKDAYS[language].map((name, weekday) => {\n    const cells = [ui.chip(name, { tint: weekday === 1 || weekday === 4 ? 'green' : 'secondary' })];\n    for (let row = 0; row < rows; row++) {\n      const t = month[row * 7 + weekday - lead];\n      if (!t) { cells.push(ui.chip('··', { tint: 'secondary' })); continue; }\n      const marked = t.items.find((key) => ['fitr', 'adha', 'tasyrik', 'arafah', 'tasua', 'ashura', 'bidh'].includes(key));\n      const tint = t.h.d === t0.h.d ? 'accent' : marked ? TINTS[ITEMS[marked].kind] : 'secondary';\n      cells.push(ui.chip((t.h.d < 10 ? '0' : '') + t.h.d, { tint }));\n    }\n    return ui.vstack(cells);\n  });\n  const grid = ui.hstack(columns.flatMap((c, i) => (i ? [ui.spacer(), c] : [c])));\n  const details = t0.items.map((key) => ui.vstack([ui.hstack([chip(key), ui.text(ITEMS[key][language][1], { style: 'secondary' })]),\n    ui.text(ref(key), { style: 'caption' })]));\n  const next = t1.items.filter(isFast).map(title);\n  return {\n    ui: ui.vstack([\n      header, grid, ui.divider(),\n      ...(details.length ? details : [ui.text(words.none, { style: 'secondary' })]),\n      ...(next.length ? [ui.hstack([ui.text(words.tomorrow + ': ' + next.join(', '), { style: 'secondary' }), ui.spacer(), ...tonight])] : [])\n    ]),\n    notifications\n  };\n}\n"
+    }
+  }
+}
