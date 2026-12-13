@@ -13,9 +13,9 @@
       "ms": "Kosa Kata Harian"
     },
     "summary": {
-      "en": "A word a day in the language you learn: Quranic Arabic (its most frequent words, with an ayah where each appears), English or Japanese, explained in English, Indonesian or Malay. With its pronunciation and an example on larger cards.",
-      "id": "Satu kata sehari dalam bahasa yang kamu pelajari: Arab Al-Qur'an (kata yang paling sering muncul, dengan ayat tempatnya), Inggris atau Jepang, dijelaskan dalam bahasa Inggris, Indonesia atau Melayu. Dengan pelafalan dan contoh di kartu yang lebih besar.",
-      "ms": "Satu perkataan sehari dalam bahasa yang anda pelajari: Arab al-Quran (perkataan paling kerap, dengan ayat tempat ia muncul), Inggeris atau Jepun, diterangkan dalam bahasa Inggeris, Indonesia atau Melayu. Dengan sebutan dan contoh pada kad yang lebih besar."
+      "en": "A word a day in the language you learn: Quranic Arabic (its most frequent words, with an ayah where each appears), English or Japanese, explained in English, Indonesian or Malay. With its pronunciation and an example on larger cards. Also on break screens.",
+      "id": "Satu kata sehari dalam bahasa yang kamu pelajari: Arab Al-Qur'an (kata yang paling sering muncul, dengan ayat tempatnya), Inggris atau Jepang, dijelaskan dalam bahasa Inggris, Indonesia atau Melayu. Dengan pelafalan dan contoh di kartu yang lebih besar. Juga di layar istirahat.",
+      "ms": "Satu perkataan sehari dalam bahasa yang anda pelajari: Arab al-Quran (perkataan paling kerap, dengan ayat tempat ia muncul), Inggeris atau Jepun, diterangkan dalam bahasa Inggeris, Indonesia atau Melayu. Dengan sebutan dan contoh pada kad yang lebih besar. Juga pada skrin rehat."
     },
     "author": "Lazycatlabs",
     "symbol": "character.book.closed",
@@ -23,7 +23,8 @@
     "widget": {
       "slots": [
         "today",
-        "timer"
+        "timer",
+        "break"
       ],
       "permissions": [],
       "refreshMinutes": 60,
