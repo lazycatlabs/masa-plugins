@@ -13,9 +13,9 @@
       "ms": "Hadis Rawak"
     },
     "summary": {
-      "en": "A sahih hadith from Sahih al-Bukhari or Sahih Muslim on Today or the floating timer, new each hour, with its reference every time: collection, number, book, narrator and grade. Arabic with an English or Indonesian translation, picked apart from Masa's language.",
-      "id": "Hadits shahih dari Shahih Bukhari atau Shahih Muslim di Today atau timer melayang, berganti tiap jam, selalu dengan rujukannya: kitab, nomor, bab, perawi dan derajatnya. Arab dengan terjemahan Inggris atau Indonesia, dipilih terpisah dari bahasa Masa.",
-      "ms": "Hadis sahih daripada Sahih Bukhari atau Sahih Muslim di Today atau pemasa terapung, bertukar setiap jam, sentiasa dengan rujukannya: kitab, nombor, bab, perawi dan tarafnya. Arab dengan terjemahan Inggeris atau Indonesia, dipilih berasingan daripada bahasa Masa."
+      "en": "A sahih hadith from Sahih al-Bukhari or Sahih Muslim on every break screen, and on Today or the floating timer (new each hour), with its reference every time: collection, number, book, narrator and grade. Arabic with an English or Indonesian translation, picked apart from Masa's language.",
+      "id": "Hadits shahih dari Shahih Bukhari atau Shahih Muslim di setiap layar istirahat, serta di Today atau timer melayang (berganti tiap jam), selalu dengan rujukannya: kitab, nomor, bab, perawi dan derajatnya. Arab dengan terjemahan Inggris atau Indonesia, dipilih terpisah dari bahasa Masa.",
+      "ms": "Hadis sahih daripada Sahih Bukhari atau Sahih Muslim di setiap skrin rehat, serta di Today atau pemasa terapung (bertukar setiap jam), sentiasa dengan rujukannya: kitab, nombor, bab, perawi dan tarafnya. Arab dengan terjemahan Inggeris atau Indonesia, dipilih berasingan daripada bahasa Masa."
     },
     "author": "Lazycatlabs",
     "symbol": "text.book.closed",
@@ -23,7 +23,8 @@
     "widget": {
       "slots": [
         "today",
-        "timer"
+        "timer",
+        "break"
       ],
       "refreshMinutes": 15,
       "settings": [
