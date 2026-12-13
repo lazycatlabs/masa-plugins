@@ -50,6 +50,10 @@ assert.equal(packageProblem({ ...widget({}), assets: { 'logo.png': png } }), und
 const ttf = Buffer.from([0, 1, 0, 0, 0, 0, 0, 0]).toString('base64');
 assert.ok(packageProblem({ ...widget({}), assets: { 'brand.ttf': ttf } })?.includes('fonts'), 'fonts need a share card');
 assert.equal(packageProblem({ ...widget({ slots: ['shareCard'] }), assets: { 'brand.ttf': ttf } }), undefined);
+assert.equal(packageProblem(widget({ slots: ['today', 'break'] })), undefined, 'a quote for break screens');
+assert.ok(packageProblem(widget({ slots: ['breaks'] })));
+assert.equal(packageProblem({ ...base, quotes: [{ text: 'إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا', author: 'Ash-Sharh 94:6', translation: 'With hardship comes ease.', language: 'ar' }] }), undefined);
+assert.ok(packageProblem({ ...base, quotes: [{ text: 'Hi', author: 'A', language: 'Arabic' }] }));
 assert.equal(packageProblem({ ...widget({ slots: ['shareCard'] }), assets: { 'sky.png': png } }), undefined);
 assert.ok(packageProblem({ ...widget({ slots: ['shareCard'] }), assets: { 'sky.jpg': png } }), 'bytes must match the extension');
 assert.ok(packageProblem({ ...widget({ slots: ['shareCard'] }), assets: { 'Sky.png': png } }));
