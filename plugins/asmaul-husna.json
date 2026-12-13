@@ -13,16 +13,17 @@
       "ms": "Asmaul Husna"
     },
     "summary": {
-      "en": "One of Allah's names each day: the Arabic, its transliteration and meaning, and the ayah or sahih hadith it comes from, with a translation. 97 names, each from the Quran or a sahih hadith.",
-      "id": "Satu nama Allah setiap hari: tulisan Arab, transliterasi dan maknanya, serta ayat atau hadits sahih sumbernya, dengan terjemahan. 97 nama, masing-masing dari Al-Quran atau hadits sahih.",
-      "ms": "Satu nama Allah setiap hari: tulisan Arab, transliterasi dan maknanya, serta ayat atau hadis sahih sumbernya, dengan terjemahan. 97 nama, setiap satu daripada Al-Quran atau hadis sahih."
+      "en": "One of Allah's names each day: the Arabic, its transliteration and meaning, and the ayah or sahih hadith it comes from, with a translation, and another on each break screen. 97 names, each from the Quran or a sahih hadith.",
+      "id": "Satu nama Allah setiap hari: tulisan Arab, transliterasi dan maknanya, serta ayat atau hadits sahih sumbernya, dengan terjemahan, dan satu lagi di setiap layar istirahat. 97 nama, masing-masing dari Al-Quran atau hadits sahih.",
+      "ms": "Satu nama Allah setiap hari: tulisan Arab, transliterasi dan maknanya, serta ayat atau hadis sahih sumbernya, dengan terjemahan, dan satu lagi pada setiap skrin rehat. 97 nama, setiap satu daripada Al-Quran atau hadis sahih."
     },
     "author": "Lazycatlabs",
     "symbol": "sparkles",
     "minMasaVersion": "1.0.0",
     "widget": {
       "slots": [
-        "today"
+        "today",
+        "break"
       ],
       "permissions": [],
       "refreshMinutes": 60,
