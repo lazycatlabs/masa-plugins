@@ -1,0 +1,89 @@
+{
+  "category": "Views",
+  "color": "#4fb7a0",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.air-quality",
+    "version": "1.0.0",
+    "name": {
+      "en": "Air Quality",
+      "id": "Kualitas Udara",
+      "ms": "Kualiti Udara"
+    },
+    "summary": {
+      "en": "The air index for your city (US AQI or European EAQI) with its level, the main pollutant and what to do, every pollutant and the next twelve hours. From Open-Meteo's forecast of Copernicus CAMS data, read at most once an hour.",
+      "id": "Indeks udara untuk kotamu (US AQI atau EAQI Eropa) dengan tingkatnya, polutan utama dan sarannya, semua polutan dan 12 jam ke depan. Dari prakiraan Open-Meteo atas data Copernicus CAMS, dibaca paling sering sejam sekali.",
+      "ms": "Indeks udara untuk bandar anda (US AQI atau EAQI Eropah) dengan tahapnya, bahan pencemar utama dan nasihat, semua bahan pencemar dan 12 jam akan datang. Daripada ramalan Open-Meteo atas data Copernicus CAMS, dibaca paling kerap sejam sekali."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "aqi.medium",
+    "minMasaVersion": "1.0.2",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "internet"
+      ],
+      "refreshMinutes": 60,
+      "settings": [
+        {
+          "key": "city",
+          "title": {
+            "en": "City",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "subtitle": {
+            "en": "Found with Apple Maps",
+            "id": "Dicari dengan Apple Maps",
+            "ms": "Dicari dengan Apple Maps"
+          },
+          "place": true
+        },
+        {
+          "key": "scale",
+          "title": {
+            "en": "Index",
+            "id": "Indeks",
+            "ms": "Indeks"
+          },
+          "choice": "us",
+          "choices": [
+            {
+              "value": "us",
+              "title": {
+                "en": "US AQI (0–500)",
+                "id": "US AQI (0–500)",
+                "ms": "US AQI (0–500)"
+              }
+            },
+            {
+              "value": "eu",
+              "title": {
+                "en": "European EAQI (0–100+)",
+                "id": "EAQI Eropa (0–100+)",
+                "ms": "EAQI Eropah (0–100+)"
+              }
+            }
+          ],
+          "subtitle": {
+            "en": "Data from Open-Meteo (CC BY 4.0), modelled by Copernicus CAMS",
+            "id": "Data dari Open-Meteo (CC BY 4.0), dimodelkan oleh Copernicus CAMS",
+            "ms": "Data daripada Open-Meteo (CC BY 4.0), dimodelkan oleh Copernicus CAMS"
+          }
+        }
+      ],
+      "web": [
+        {
+          "key": "air",
+          "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={city.latitude}&longitude={city.longitude}&current=us_aqi,european_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,us_aqi_pm2_5,us_aqi_pm10,us_aqi_ozone,us_aqi_nitrogen_dioxide,us_aqi_sulphur_dioxide,us_aqi_carbon_monoxide,european_aqi_pm2_5,european_aqi_pm10,european_aqi_ozone,european_aqi_nitrogen_dioxide,european_aqi_sulphur_dioxide&hourly=us_aqi,european_aqi&timezone=auto&forecast_hours=24"
+        }
+      ],
+      "script": "// Air Quality: the air index where the picked city is, from Open-Meteo's air quality forecast (CAMS data), which\n// Masa fetches once an hour at most. Small: the index and its level. Medium: also the main pollutant and what to do.\n// Large: every pollutant and the next twelve hours.\nconst T = {\n  title: { en: 'Air quality', id: 'Kualitas udara', ms: 'Kualiti udara' },\n  pick: { en: 'Pick a city in the plugin\\'s settings', id: 'Pilih kota di pengaturan plugin', ms: 'Pilih bandar dalam tetapan plugin' },\n  offline: { en: 'No air data right now', id: 'Data udara belum tersedia', ms: 'Data udara belum tersedia' },\n  main: { en: 'Mostly', id: 'Terutama', ms: 'Terutamanya' },\n  next: { en: 'Next 12 hours', id: '12 jam ke depan', ms: '12 jam akan datang' },\n  credit: { en: 'Open-Meteo · CAMS', id: 'Open-Meteo · CAMS', ms: 'Open-Meteo · CAMS' }\n};\n// Six levels on each scale, worst last; the same advice for the same step.\nconst SCALES = {\n  us: {\n    name: 'US AQI', field: 'us_aqi', tops: [50, 100, 150, 200, 300],\n    levels: {\n      en: ['Good', 'Moderate', 'Unhealthy (sensitive)', 'Unhealthy', 'Very unhealthy', 'Hazardous'],\n      id: ['Baik', 'Sedang', 'Tidak sehat (sensitif)', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'],\n      ms: ['Baik', 'Sederhana', 'Tidak sihat (sensitif)', 'Tidak sihat', 'Sangat tidak sihat', 'Berbahaya']\n    }\n  },\n  eu: {\n    name: 'EAQI', field: 'european_aqi', tops: [20, 40, 60, 80, 100],\n    levels: {\n      en: ['Good', 'Fair', 'Moderate', 'Poor', 'Very poor', 'Extremely poor'],\n      id: ['Baik', 'Cukup', 'Sedang', 'Buruk', 'Sangat buruk', 'Amat sangat buruk'],\n      ms: ['Baik', 'Memuaskan', 'Sederhana', 'Teruk', 'Sangat teruk', 'Amat teruk']\n    }\n  }\n};\nconst TINTS = ['green', 'green', 'orange', 'orange', 'red', 'red'];\nconst ADVICE = {\n  en: ['Good air: open a window.', 'Fine for most people.', 'Sensitive people: go easy outdoors.',\n    'Cut down long hours outside.', 'Stay in and keep windows shut.', 'Avoid going outside.'],\n  id: ['Udara bagus: buka jendela.', 'Aman untuk kebanyakan orang.', 'Yang sensitif: kurangi aktivitas di luar.',\n    'Kurangi lama di luar ruangan.', 'Tetap di dalam, tutup jendela.', 'Hindari keluar rumah.'],\n  ms: ['Udara baik: buka tingkap.', 'Selamat untuk kebanyakan orang.', 'Yang sensitif: kurangkan aktiviti di luar.',\n    'Kurangkan masa di luar.', 'Kekal di dalam, tutup tingkap.', 'Elakkan keluar rumah.']\n};\n// What each index is mostly made of; the EAQI has no carbon monoxide part.\nconst POLLUTANTS = [\n  ['pm2_5', 'PM2.5'], ['pm10', 'PM10'], ['ozone', 'O₃'], ['nitrogen_dioxide', 'NO₂'],\n  ['sulphur_dioxide', 'SO₂'], ['carbon_monoxide', 'CO']\n];\n\nfunction level(scale, value) {\n  const i = scale.tops.findIndex((top) => value <= top);\n  return i < 0 ? scale.tops.length : i;\n}\n\n// The hour in the city's own time, as Open-Meteo writes it: 2026-12-13T04.\nfunction localHour(now, offsetSeconds) {\n  return new Date(Date.parse(now) + offsetSeconds * 1000).toISOString().slice(0, 13);\n}\n\nfunction render(input) {\n  const lang = T.title[input.language] ? input.language : 'en';\n  const say = (text) => text[lang];\n  const city = input.settings.city;\n  const scale = SCALES[input.settings.scale] ?? SCALES.us;\n  const timer = input.slot === 'timer';\n  const answer = input.web?.air;\n  let data = null;\n  try {\n    data = answer?.status === 200 ? JSON.parse(answer.text) : null;\n  } catch (e) {\n    data = null;\n  }\n  const now = data?.current;\n  if (!city || !now || typeof now[scale.field] !== 'number') {\n    if (timer) return null;\n    return ui.vstack([\n      ui.hstack([ui.symbol('aqi.medium'), ui.text(say(T.title), { style: 'title' })]),\n      ui.text(say(city ? T.offline : T.pick), { style: 'secondary' })\n    ]);\n  }\n\n  const aqi = Math.round(now[scale.field]);\n  const step = level(scale, aqi);\n  const tint = TINTS[step];\n  const name = scale.levels[lang][step];\n  const icon = ui.symbol(step < 2 ? 'aqi.low' : step < 4 ? 'aqi.medium' : 'aqi.high', { tint: tint });\n  if (timer) return ui.hstack([icon, ui.text(scale.name + ' ' + aqi), ui.chip(name, { tint: tint })]);\n\n  const place = city.name + ' · ' + scale.name;\n  const credit = ui.text(say(T.credit), { style: 'caption' });\n  const header = ui.hstack([icon, ui.text(say(T.title), { style: 'title' })]);\n  if (input.size === 'small') {\n    return ui.vstack([header, ui.text(String(aqi), { style: 'hero' }), ui.chip(name, { tint: tint }),\n      ui.text(city.name, { style: 'secondary' }), credit]);\n  }\n\n  // The pollutant with the highest part of the index is the one to blame.\n  const parts = POLLUTANTS.map(([key, label]) => ({ key: key, label: label, part: now[scale.field + '_' + key] }))\n    .filter((p) => typeof p.part === 'number');\n  const worst = parts.reduce((a, b) => (b.part > a.part ? b : a), parts[0]);\n  const summary = ui.vstack([\n    ui.hstack([ui.text(String(aqi), { style: 'hero' }), ui.chip(name, { tint: tint })]),\n    ui.text(say(ADVICE)[step], { style: 'body' }),\n    worst ? ui.text(say(T.main) + ' ' + worst.label + ' · ' + Math.round(now[worst.key]) + ' µg/m³', { style: 'secondary' }) : null\n  ].filter(Boolean));\n  if (input.size !== 'large') return ui.vstack([header, summary, ui.text(place + ' · ' + say(T.credit), { style: 'caption' })]);\n\n  const rows = parts.map((p) => ui.hstack([\n    ui.text(p.label, { style: 'body' }),\n    ui.spacer(),\n    ui.text(Math.round(now[p.key]) + ' µg/m³', { style: 'secondary' }),\n    ui.chip(String(Math.round(p.part)), { tint: TINTS[level(scale, p.part)] })\n  ]));\n  const hours = data.hourly ?? {};\n  const times = hours.time ?? [];\n  const from = Math.max(0, times.indexOf(localHour(input.now, data.utc_offset_seconds ?? 0) + ':00'));\n  const values = (hours[scale.field] ?? []).slice(from, from + 12).map((v) => (typeof v === 'number' ? v : 0));\n  const labels = times.slice(from, from + 12).map((t, i) => (i % 3 === 0 ? t.slice(11, 13) : ''));\n  const trend = values.length ? [ui.text(say(T.next) + ' · ' + Math.round(Math.min(...values)) + '–'\n    + Math.round(Math.max(...values)), { style: 'secondary' }), ui.bars(values, { labels: labels })] : [];\n  return ui.vstack([\n    header,\n    ui.hstack([summary, ui.spacer(), ui.vstack(rows)]),\n    ui.divider(),\n    ...trend,\n    ui.text(place + ' · ' + say(T.credit), { style: 'caption' })\n  ]);\n}\n"
+    }
+  }
+}
