@@ -22,5 +22,6 @@
   "com.lazycatlabs.qibla@1.0.0": "f999439e81b168278ef55bf8094e95d8c08c4218c324fb2dbbd9916234718038",
   "com.lazycatlabs.islamic-days@1.0.0": "2e502447eaceffdbec94d92caf51993c385ce258bbdf3a456cc6d96eb95eb36c",
   "com.lazycatlabs.healthy-breaks@1.0.0": "36733e0006872f9c9ceb4314484f376666116680ecbe40b3a60498e89bcb5ed5",
-  "com.lazycatlabs.rates-gold@1.0.0": "017a629596020f9bdfa5a4c1fae674f2db9f5c90f8e3d378b9cd97f9e4afc994"
+  "com.lazycatlabs.rates-gold@1.0.0": "017a629596020f9bdfa5a4c1fae674f2db9f5c90f8e3d378b9cd97f9e4afc994",
+  "com.lazycatlabs.sun-moon@1.0.0": "14f769cfd7dc9f19655cebdf0d2c29c6acf2713eaf423e2fa75f532394ba3932"
 }
