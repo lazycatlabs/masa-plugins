@@ -160,6 +160,7 @@ The code here (`lib/`, `scripts/`, `.github/`) and the scripts of Lazycatlabs' p
 | Daily Vocabulary | JLPT N5 list by Jonathan Waller (tanos.co.uk) | CC BY |
 | Daily Vocabulary | Word counts from the Quranic Arabic Corpus | GNU GPL (counts only) |
 | Random Hadith | Arabic text from [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) | Unlicense |
+| Asmaul Husna | English ayahs: Pickthall, *The Meaning of the Glorious Koran* (1930), via Project Gutenberg #16955 | Public domain |
 | Air Quality, Rates & Gold, Random Ayah, Dev Status | Data read at run time from Open-Meteo (CC BY 4.0), Frankfurter, Quran.com and GitHub | Each service's terms |
 
 Translations of the Quran and hadith in Lazycatlabs' plugins are Lazycatlabs' own unless a plugin names another
