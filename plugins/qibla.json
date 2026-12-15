@@ -1,0 +1,47 @@
+{
+  "category": "Views",
+  "color": "#2fa37a",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.qibla",
+    "version": "1.0.0",
+    "name": {
+      "en": "Qibla",
+      "id": "Kiblat",
+      "ms": "Kiblat"
+    },
+    "summary": {
+      "en": "The direction of the Kaaba from a city you pick, in degrees from true north with an arrow and compass point, and how far it is; with a compass dial and how to use it on the large card. Worked out on your Mac.",
+      "id": "Arah Ka'bah dari kota pilihanmu, dalam derajat dari utara sejati dengan panah dan arah mata angin, serta jaraknya; dengan kompas dan cara memakainya di kartu besar. Dihitung di Mac-mu.",
+      "ms": "Arah Kaabah dari bandar pilihan anda, dalam darjah dari utara benar dengan anak panah dan arah mata angin, serta jaraknya; dengan kompas dan cara menggunakannya pada kad besar. Dikira di Mac anda."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "safari",
+    "minMasaVersion": "1.0.0",
+    "widget": {
+      "slots": [
+        "today"
+      ],
+      "permissions": [],
+      "settings": [
+        {
+          "key": "city",
+          "title": {
+            "en": "City",
+            "id": "Kota",
+            "ms": "Bandar"
+          },
+          "subtitle": {
+            "en": "Found with Apple Maps",
+            "id": "Dicari dengan Apple Maps",
+            "ms": "Dicari dengan Apple Maps"
+          },
+          "place": true
+        }
+      ],
+      "script": "// Qibla: the direction of the Kaaba from the picked city, in degrees from true north along the great circle, and\n// how far it is. Worked out here from the city's coordinates; nothing is fetched.\n\nconst KAABA = { lat: 21.4225, lng: 39.8262 };\nconst EARTH_KM = 6371.0088;\n\n// Eight compass points from north, clockwise, and the arrow for each.\nconst ARROWS = ['arrow.up', 'arrow.up.right', 'arrow.right', 'arrow.down.right', 'arrow.down', 'arrow.down.left',\n  'arrow.left', 'arrow.up.left'];\nconst POINTS = {\n  en: { short: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],\n    long: ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'] },\n  id: { short: ['U', 'TL', 'T', 'TG', 'S', 'BD', 'B', 'BL'],\n    long: ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'] },\n  ms: { short: ['U', 'TL', 'T', 'TG', 'S', 'BD', 'B', 'BL'],\n    long: ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'] }\n};\n\nconst WORDS = {\n  en: { title: 'Qibla', pick: 'Pick a city in Settings › Plugins › Qibla.', fromNorth: 'from true north',\n    distance: '{d} km to the Kaaba', here: 'You are at the Kaaba',\n    how: 'A Mac has no compass. Find north with a phone compass or a map, then turn {b} clockwise from it.',\n    note: 'Great-circle direction, worked out on your Mac. A magnetic compass can differ from true north by a few degrees.',\n    sep: ',' },\n  id: { title: 'Kiblat', pick: 'Pilih kota di Pengaturan › Plugin › Kiblat.', fromNorth: 'dari utara sejati',\n    distance: '{d} km ke Ka\\'bah', here: 'Kamu berada di Ka\\'bah',\n    how: 'Mac tidak punya kompas. Cari arah utara dengan kompas ponsel atau peta, lalu putar {b} searah jarum jam.',\n    note: 'Arah lingkaran besar, dihitung di Mac-mu. Kompas magnetik bisa meleset beberapa derajat dari utara sejati.',\n    sep: '.' },\n  ms: { title: 'Kiblat', pick: 'Pilih bandar di Tetapan › Pemalam › Kiblat.', fromNorth: 'dari utara benar',\n    distance: '{d} km ke Kaabah', here: 'Anda berada di Kaabah',\n    how: 'Mac tiada kompas. Cari arah utara dengan kompas telefon atau peta, kemudian pusing {b} ikut arah jam.',\n    note: 'Arah bulatan besar, dikira di Mac anda. Kompas magnet boleh berbeza beberapa darjah daripada utara benar.',\n    sep: ',' }\n};\n\nconst rad = (d) => (d * Math.PI) / 180;\nconst deg = (r) => (r * 180) / Math.PI;\n\n// The initial great-circle bearing (0–360, clockwise from true north) and the distance in km to the Kaaba.\nfunction qibla(lat, lng) {\n  const p1 = rad(lat), p2 = rad(KAABA.lat), dl = rad(KAABA.lng - lng);\n  const y = Math.sin(dl) * Math.cos(p2);\n  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);\n  const bearing = (deg(Math.atan2(y, x)) + 360) % 360;\n  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;\n  return { bearing, km: 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h))) };\n}\n\nconst grouped = (n, sep) => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, sep);\n\n// The eight-point compass as three columns around the arrow, the Kaaba's point marked.\nfunction dial(point, short) {\n  const cell = (i) => (i === point ? ui.chip(short[i], { tint: 'accent' }) : ui.text(short[i], { style: 'secondary' }));\n  return ui.hstack([\n    ui.vstack([cell(7), cell(6), cell(5)]),\n    ui.vstack([cell(0), ui.symbol(ARROWS[point], { tint: 'accent' }), cell(4)]),\n    ui.vstack([cell(1), cell(2), cell(3)])\n  ]);\n}\n\nfunction render(input) {\n  const language = WORDS[input.language] ? input.language : 'en';\n  const words = WORDS[language];\n  const points = POINTS[language];\n  const place = input.settings.city;\n  if (!place) return ui.vstack([ui.text(words.title, { style: 'title' }), ui.text(words.pick, { style: 'secondary' })]);\n\n  const { bearing, km } = qibla(place.latitude, place.longitude);\n  const point = Math.round(bearing / 45) % 8;\n  const degrees = Math.round(bearing) % 360 + '°';\n  const arrow = ui.symbol(ARROWS[point], { tint: 'accent' });\n  // Within a few hundred metres the direction means nothing.\n  if (km < 0.3) return ui.vstack([ui.hstack([arrow, ui.text(place.name, { style: 'secondary' })]), ui.text(words.here, { style: 'title' })]);\n  const distance = words.distance.replace('{d}', grouped(km, words.sep));\n\n  if (input.size === 'small') {\n    return ui.vstack([ui.hstack([arrow, ui.text(place.name, { style: 'secondary' })]), ui.text(degrees, { style: 'hero' }),\n      ui.text(points.long[point], { style: 'body' })]);\n  }\n  if (input.size === 'medium') {\n    return ui.vstack([ui.hstack([arrow, ui.text(words.title + ' · ' + place.name, { style: 'title' })]),\n      ui.hstack([ui.text(degrees, { style: 'hero' }), ui.chip(points.long[point], { tint: 'accent' })]),\n      ui.text(words.fromNorth, { style: 'secondary' }), ui.text(distance, { style: 'secondary' })]);\n  }\n  return ui.vstack([\n    ui.hstack([ui.symbol('safari', { tint: 'accent' }), ui.text(words.title + ' · ' + place.name, { style: 'title' }), ui.spacer(),\n      ui.chip(degrees + ' ' + points.short[point], { tint: 'accent' })]),\n    ui.hstack([ui.spacer(), dial(point, points.short), ui.spacer(),\n      ui.vstack([ui.text(degrees, { style: 'hero' }), ui.text(points.long[point] + ' · ' + words.fromNorth, { style: 'secondary' }),\n        ui.text(distance, { style: 'secondary' })]), ui.spacer()]),\n    ui.divider(),\n    ui.text(words.how.replace('{b}', degrees), { style: 'body' }),\n    ui.text(words.note, { style: 'caption' })\n  ]);\n}\n"
+    }
+  }
+}
