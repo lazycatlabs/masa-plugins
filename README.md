@@ -147,3 +147,22 @@ outside the team may change only its own file in `plugins/`. Never edit an entry
 
     node scripts/plugin-rules.test.mjs
     node scripts/build.mjs --check
+
+## License
+
+The code here (`lib/`, `scripts/`, `.github/`) and the scripts of Lazycatlabs' plugins are under the
+[MIT License](LICENSE). Each plugin credits what it uses in its settings; the content below keeps its own license:
+
+| Plugin | Content | License |
+| --- | --- | --- |
+| Asmaul Husna, Daily Vocabulary | Quran text from the [Tanzil Project](https://tanzil.net), copied verbatim | CC BY 3.0 |
+| Daily Vocabulary | Word lists from the New General Service List and JMdict (EDRDG); Lazycatlabs' lists, meanings and examples built on them | CC BY-SA 4.0 |
+| Daily Vocabulary | JLPT N5 list by Jonathan Waller (tanos.co.uk) | CC BY |
+| Daily Vocabulary | Word counts from the Quranic Arabic Corpus | GNU GPL (counts only) |
+| Random Hadith | Arabic text from [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) | Unlicense |
+| Air Quality, Rates & Gold, Random Ayah, Dev Status | Data read at run time from Open-Meteo (CC BY 4.0), Frankfurter, Quran.com and GitHub | Each service's terms |
+
+Translations of the Quran and hadith in Lazycatlabs' plugins are Lazycatlabs' own unless a plugin names another
+translator. A plugin from someone else stays its author's: by submitting it, the author lets the gallery publish it and
+Masa's users install and run it, and is responsible for the rights to what it bundles. Reviewers check its credits
+(see Review and approve).
