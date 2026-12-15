@@ -19,7 +19,7 @@
     },
     "author": "Lazycatlabs",
     "symbol": "sparkles",
-    "minMasaVersion": "1.0.0",
+    "minMasaVersion": "1.0.2",
     "widget": {
       "slots": [
         "today",
