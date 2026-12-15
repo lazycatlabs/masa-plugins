@@ -7,5 +7,6 @@
   "com.lazycatlabs.agent-activity@1.5.0": "1a37be3917fdcf9bbec723e517b3d128af61439560d8e7e539043316e2de7594",
   "com.lzyct.prayer-times@1.0.0": "19fcd2e8361317352431c188e4d02ae6d0571964356f9f8ac53ebb469cc46e61",
   "com.lzyct.prayer-times@1.1.0": "f9bf18d7df2514cb8fde45f8adfa700617d2f952bff1bd1cd7559e1fdffe8e0b",
-  "com.lzyct.prayer-times@1.2.0": "b22865ce7925659c149974c0efa667eb19b2a41bca7719ffe4e09e6f9f561d93"
+  "com.lzyct.prayer-times@1.2.0": "b22865ce7925659c149974c0efa667eb19b2a41bca7719ffe4e09e6f9f561d93",
+  "com.lazycatlabs.random-ayah@1.0.0": "004fb077df81f35a3548b82193b51895f59cf6cc331b9cc41d05ef55887c6ac7"
 }
