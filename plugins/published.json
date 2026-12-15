@@ -24,5 +24,8 @@
   "com.lazycatlabs.healthy-breaks@1.0.0": "36733e0006872f9c9ceb4314484f376666116680ecbe40b3a60498e89bcb5ed5",
   "com.lazycatlabs.rates-gold@1.0.0": "017a629596020f9bdfa5a4c1fae674f2db9f5c90f8e3d378b9cd97f9e4afc994",
   "com.lazycatlabs.sun-moon@1.0.0": "14f769cfd7dc9f19655cebdf0d2c29c6acf2713eaf423e2fa75f532394ba3932",
-  "com.lazycatlabs.dev-status@1.0.0": "4df914322ff14aa3fa626fd0c37d78ecebe220fa3e8e387ca7d13854bdf5ef3e"
+  "com.lazycatlabs.dev-status@1.0.0": "4df914322ff14aa3fa626fd0c37d78ecebe220fa3e8e387ca7d13854bdf5ef3e",
+  "com.lazycatlabs.asmaul-husna@1.1.0": "70b8b66da83f3e37e2729e7f772f3372ce6d396759f16078b3da241a8855b6ac",
+  "com.lazycatlabs.random-hadith@1.1.0": "f2dca8f9a10fd4ee6c329e1c90618c7b359d120e248368334a21667d3d27434d",
+  "com.lazycatlabs.vocabulary@1.0.1": "4cc59cad71698fbc95fa9f5c27207ba82216436174deedc89342cef52e60e113"
 }
