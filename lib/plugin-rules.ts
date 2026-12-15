@@ -5,7 +5,8 @@ export const LIMITS = { bytes: 5_242_880, items: 1000, templates: 50, pomodoros:
 export const CATEGORIES = ['Quotes', 'Blocklists', 'Days', 'Templates', 'Views'];
 /** Schema 2: a widget (a script Masa runs sandboxed), settings it changes, and assets: pictures for its views and a share card, fonts for a share card. PluginWidget.swift. */
 export const WIDGET = { script: 65_536, options: 10, choices: 10, sections: 6, web: 4, url: 500, refresh: [1, 24 * 60], assets: 8, asset: 1_048_576, audio: 2_097_152, assetsTotal: 3_145_728 };
-export const SLOTS = ['today', 'timer', 'shareCard'];
+/** `break`: the quote on Masa's break screens, from a render that returns `{ quote }` and no view (PluginWidget.swift). */
+export const SLOTS = ['today', 'timer', 'shareCard', 'break'];
 const SETTINGS: Record<string, (v: unknown) => boolean> = {
   ...Object.fromEntries(['idleDetection', 'breathBeforeFocus', 'autoStartNextFocus', 'builtInQuotes', 'suggestBreakIdeas', 'celebrateCompletions', 'glowOnFocusChange', 'cursorCountdown'].map((k) => [k, (v: unknown) => typeof v === 'boolean'])),
   focusNoise: (v) => ['none', 'rain', 'heavyRain', 'waves', 'stream', 'crickets', 'campfire', 'fan', 'airConditioner', 'washingMachine', 'vacuum', 'hairDryer', 'tvStatic', 'airplane'].includes(v as string),
@@ -139,8 +140,10 @@ export function packageProblem(p: any): string | undefined {
   if (!quotes.length && !blockedSites.length && !days.length && !templates.length && !p.widget && !Object.keys(overrides).length) return 'It adds nothing: give it quotes, blockedSites, days, templates, a widget or overrides.';
   if ([quotes, blockedSites, days].some((l: any) => l.length > LIMITS.items)) return `A list holds up to ${LIMITS.items} items.`;
   if (templates.length > LIMITS.templates) return `A plugin holds up to ${LIMITS.templates} templates.`;
-  const q = quotes.findIndex((x: any) => typeof x?.text !== 'string' || !x.text || [...x.text].length > LIMITS.quote || typeof x.author !== 'string' || [...x.author].length > LIMITS.author || (x.kind !== undefined && !['focus', 'rest'].includes(x.kind)));
-  if (q >= 0) return `quotes[${q}]: text up to ${LIMITS.quote} characters, author up to ${LIMITS.author}, kind focus or rest.`;
+  const q = quotes.findIndex((x: any) => typeof x?.text !== 'string' || !x.text || [...x.text].length > LIMITS.quote || typeof x.author !== 'string' || [...x.author].length > LIMITS.author || (x.kind !== undefined && !['focus', 'rest'].includes(x.kind))
+    || (x.translation !== undefined && (typeof x.translation !== 'string' || !x.translation || [...x.translation].length > LIMITS.quote))
+    || (x.language !== undefined && !(typeof x.language === 'string' && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/.test(x.language))));
+  if (q >= 0) return `quotes[${q}]: text and translation up to ${LIMITS.quote} characters, author up to ${LIMITS.author}, kind focus or rest, language a code like ar.`;
   const s = blockedSites.findIndex((x: any) => !isSite(x));
   if (s >= 0) return `blockedSites[${s}]: a domain in lowercase, without www., https:// or a path, like example.com.`;
   const d = days.findIndex((x: any) => !isDate(x?.date) || !text(x.title));
