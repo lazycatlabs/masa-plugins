@@ -1,0 +1,92 @@
+{
+  "category": "Views",
+  "color": "#2f9e7a",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.random-ayah",
+    "version": "1.0.0",
+    "name": {
+      "en": "Random Ayah",
+      "id": "Ayat Acak",
+      "ms": "Ayat Rawak"
+    },
+    "summary": {
+      "en": "A random ayah of the Quran on every break, with its surah and number, in Arabic alone or with a translation in English, Indonesian or Malay, whatever Masa's language. Also on Today in three sizes and on the floating timer. From Quran.com.",
+      "id": "Satu ayat Al-Qur'an acak di setiap istirahat, dengan nama surah dan nomornya, dalam bahasa Arab saja atau dengan terjemahan Inggris, Indonesia atau Melayu, apa pun bahasa Masa. Juga di Today dalam tiga ukuran dan di timer melayang. Dari Quran.com.",
+      "ms": "Satu ayat al-Quran rawak pada setiap rehat, dengan nama surah dan nombornya, dalam bahasa Arab sahaja atau dengan terjemahan Inggeris, Indonesia atau Melayu, apa pun bahasa Masa. Juga di Today dalam tiga saiz dan pada pemasa terapung. Daripada Quran.com."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "book.closed",
+    "minMasaVersion": "1.0.2",
+    "widget": {
+      "slots": [
+        "today",
+        "timer",
+        "break"
+      ],
+      "permissions": [
+        "internet"
+      ],
+      "refreshMinutes": 30,
+      "settings": [
+        {
+          "key": "translation",
+          "title": {
+            "en": "Show",
+            "id": "Tampilkan",
+            "ms": "Paparkan"
+          },
+          "subtitle": {
+            "en": "Chosen here, whatever Masa's language",
+            "id": "Dipilih di sini, apa pun bahasa Masa",
+            "ms": "Dipilih di sini, apa pun bahasa Masa"
+          },
+          "choice": "20",
+          "choices": [
+            {
+              "value": "ar",
+              "title": {
+                "en": "Arabic only",
+                "id": "Arab saja",
+                "ms": "Arab sahaja"
+              }
+            },
+            {
+              "value": "20",
+              "title": {
+                "en": "Arabic and English (Saheeh International)",
+                "id": "Arab dan Inggris (Saheeh International)",
+                "ms": "Arab dan Inggeris (Saheeh International)"
+              }
+            },
+            {
+              "value": "33",
+              "title": {
+                "en": "Arabic and Indonesian (Kemenag)",
+                "id": "Arab dan Indonesia (Kemenag)",
+                "ms": "Arab dan Indonesia (Kemenag)"
+              }
+            },
+            {
+              "value": "39",
+              "title": {
+                "en": "Arabic and Malay (Basmeih)",
+                "id": "Arab dan Melayu (Basmeih)",
+                "ms": "Arab dan Melayu (Basmeih)"
+              }
+            }
+          ]
+        }
+      ],
+      "web": [
+        {
+          "key": "ayah",
+          "url": "https://api.quran.com/api/v4/verses/random?fields=text_uthmani&translations={translation}"
+        }
+      ],
+      "script": "// A random ayah from Quran.com, which Masa reads for it (the internet permission): the Uthmani text as Quran.com\n// gives it, never changed, with its surah and number, and a translation if one is picked.\nconst SURAHS = [\n  \"Al-Fatihah\", \"Al-Baqarah\", \"Ali 'Imran\", \"An-Nisa\", \"Al-Ma'idah\", \"Al-An'am\", \"Al-A'raf\", \"Al-Anfal\", \"At-Tawbah\",\n  \"Yunus\", \"Hud\", \"Yusuf\", \"Ar-Ra'd\", \"Ibrahim\", \"Al-Hijr\", \"An-Nahl\", \"Al-Isra\", \"Al-Kahf\", \"Maryam\", \"Taha\",\n  \"Al-Anbya\", \"Al-Hajj\", \"Al-Mu'minun\", \"An-Nur\", \"Al-Furqan\", \"Ash-Shu'ara\", \"An-Naml\", \"Al-Qasas\", \"Al-'Ankabut\",\n  \"Ar-Rum\", \"Luqman\", \"As-Sajdah\", \"Al-Ahzab\", \"Saba\", \"Fatir\", \"Ya-Sin\", \"As-Saffat\", \"Sad\", \"Az-Zumar\", \"Ghafir\",\n  \"Fussilat\", \"Ash-Shuraa\", \"Az-Zukhruf\", \"Ad-Dukhan\", \"Al-Jathiyah\", \"Al-Ahqaf\", \"Muhammad\", \"Al-Fath\",\n  \"Al-Hujurat\", \"Qaf\", \"Adh-Dhariyat\", \"At-Tur\", \"An-Najm\", \"Al-Qamar\", \"Ar-Rahman\", \"Al-Waqi'ah\", \"Al-Hadid\",\n  \"Al-Mujadila\", \"Al-Hashr\", \"Al-Mumtahanah\", \"As-Saf\", \"Al-Jumu'ah\", \"Al-Munafiqun\", \"At-Taghabun\", \"At-Talaq\",\n  \"At-Tahrim\", \"Al-Mulk\", \"Al-Qalam\", \"Al-Haqqah\", \"Al-Ma'arij\", \"Nuh\", \"Al-Jinn\", \"Al-Muzzammil\", \"Al-Muddaththir\",\n  \"Al-Qiyamah\", \"Al-Insan\", \"Al-Mursalat\", \"An-Naba\", \"An-Nazi'at\", \"'Abasa\", \"At-Takwir\", \"Al-Infitar\",\n  \"Al-Mutaffifin\", \"Al-Inshiqaq\", \"Al-Buruj\", \"At-Tariq\", \"Al-A'la\", \"Al-Ghashiyah\", \"Al-Fajr\", \"Al-Balad\",\n  \"Ash-Shams\", \"Al-Layl\", \"Ad-Duhaa\", \"Ash-Sharh\", \"At-Tin\", \"Al-'Alaq\", \"Al-Qadr\", \"Al-Bayyinah\", \"Az-Zalzalah\",\n  \"Al-'Adiyat\", \"Al-Qari'ah\", \"At-Takathur\", \"Al-'Asr\", \"Al-Humazah\", \"Al-Fil\", \"Quraysh\", \"Al-Ma'un\", \"Al-Kawthar\",\n  \"Al-Kafirun\", \"An-Nasr\", \"Al-Masad\", \"Al-Ikhlas\", \"Al-Falaq\", \"An-Nas\"\n];\n\nconst WORDS = {\n  en: { offline: \"No ayah right now: Masa couldn't reach Quran.com.\", long: \"A long ayah: shown in full on Large and on breaks.\" },\n  id: { offline: \"Belum ada ayat: Masa tidak bisa menghubungi Quran.com.\", long: \"Ayat panjang: tampil utuh di ukuran Besar dan saat istirahat.\" },\n  ms: { offline: \"Tiada ayat buat masa ini: Masa tidak dapat menghubungi Quran.com.\", long: \"Ayat panjang: dipaparkan penuh pada saiz Besar dan semasa rehat.\" }\n};\n\n// Masa draws up to 300 characters a text and shows up to 1000 on a break.\nconst TEXT_MAX = 300;\nconst BREAK_MAX = 1000;\nconst SHORT = 60;\n\n// The translation without its footnote marks and tags; the Arabic is never touched.\nfunction plain(html) {\n  return html.replace(/<sup[^>]*>.*?<\\/sup>/g, \"\").replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \" \").trim();\n}\n\n// Long text as several texts of whole words, each one Masa can draw: nothing is cut.\nfunction pieces(text, style) {\n  const parts = [];\n  let line = \"\";\n  for (const word of text.split(\" \")) {\n    if (line && line.length + 1 + word.length > TEXT_MAX) {\n      parts.push(line);\n      line = word;\n    } else {\n      line = line ? line + \" \" + word : word;\n    }\n  }\n  if (line) parts.push(line);\n  return parts.map((part) => ui.text(part, { style: style }));\n}\n\nfunction ayah(input) {\n  const answer = input.web && input.web.ayah;\n  if (!answer || answer.status !== 200 || !answer.text) return null;\n  const verse = JSON.parse(answer.text).verse;\n  if (!verse || !verse.text_uthmani || !verse.verse_key) return null;\n  const surah = SURAHS[Number(verse.verse_key.split(\":\")[0]) - 1] || \"\";\n  const translated = (verse.translations || [])[0];\n  return {\n    arabic: verse.text_uthmani,\n    key: verse.verse_key,\n    reference: surah + \" \" + verse.verse_key,\n    surah: surah,\n    translation: translated ? plain(translated.text) : null\n  };\n}\n\nfunction render(input) {\n  const words = WORDS[input.language] || WORDS.en;\n  const found = ayah(input);\n  if (input.slot === \"break\") {\n    // Nothing ready, or too long for a break: Masa shows its own quote.\n    if (!found || found.arabic.length > BREAK_MAX) return null;\n    const quote = { text: found.arabic, author: found.reference, language: \"ar\" };\n    if (found.translation && found.translation.length <= BREAK_MAX) quote.translation = found.translation;\n    return { quote: quote };\n  }\n  if (!found) return ui.hstack([ui.symbol(\"book.closed\", { tint: \"secondary\" }), ui.text(words.offline, { style: \"secondary\" })]);\n  const short = found.arabic.length <= SHORT;\n  if (input.slot === \"timer\") {\n    return ui.hstack([ui.symbol(\"book.closed\", { tint: \"accent\" }), ui.text(short ? found.arabic : found.reference)]);\n  }\n  const header = ui.hstack([ui.symbol(\"book.closed\", { tint: \"accent\" }), ui.text(found.surah, { style: \"title\" }), ui.spacer(),\n    ui.chip(found.key, { tint: \"accent\" })]);\n  if (input.size === \"small\") {\n    return ui.vstack(short ? [header, ui.text(found.arabic, { style: \"title\" })] : [header]);\n  }\n  if (input.size === \"medium\") {\n    if (found.arabic.length > TEXT_MAX) return ui.vstack([header, ui.text(words.long, { style: \"secondary\" })]);\n    return ui.vstack([header, ui.text(found.arabic, { style: \"title\" })]);\n  }\n  const parts = [header].concat(pieces(found.arabic, \"title\"));\n  if (found.translation) parts.push(...pieces(found.translation, \"secondary\"));\n  parts.push(ui.text(\"Quran.com\", { style: \"caption\" }));\n  return ui.vstack(parts);\n}\n"
+    }
+  }
+}
