@@ -7,10 +7,29 @@ needs a deploy.
 
 ## Plugins
 
-| Plugin | Id | Version | What it shows |
-| --- | --- | --- | --- |
-| [Agent Activity](plugins/agent-activity.json) | `com.lazycatlabs.agent-activity` | 1.5.0 | The coding agents at work right now (Claude Code, Codex, Antigravity) with their logos, and how long each has been on its current task in minutes and seconds, on Today or the floating timer; gone about two to three minutes after an agent's last step (it redraws once a minute), and focus doesn't pause as idle until agents have been quiet for five minutes |
-| [Prayer Times](plugins/prayer-times.json) | `com.lzyct.prayer-times` | 1.0.0 | Today's prayer times for a city you pick (or only the next one), official times from Kemenag RI, JAKIM or MUIS in Indonesia, Malaysia and Singapore (Masa asks them), else worked out from the sun's position with the method of the city's country (ISNA, Egypt, Umm al-Qura, Karachi, else MWL); a countdown on Today or the floating timer, or "Maghrib +9" for ten minutes after a prayer begins; a reminder before each prayer and a notification when it begins, with a macOS sound or your own adhan file |
+| Plugin | Category | Id | Version | Needs Masa | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| [Agent Activity](plugins/agent-activity.json) | Views | `com.lazycatlabs.agent-activity` | 1.5.0 | 1.0.0 | The coding agents at work right now, and how long each has been on its current task in minutes and seconds, on Today or the floating timer; gone about two to three minutes after an agent's last step. Focus doesn't pause as idle until an agent has been quiet for five minutes. |
+| [Air Quality](plugins/air-quality.json) | Views | `com.lazycatlabs.air-quality` | 1.0.0 | 1.0.2 | The air index for your city (US AQI or European EAQI) with its level, the main pollutant and what to do, every pollutant and the next twelve hours. From Open-Meteo's forecast of Copernicus CAMS data, read at most once an hour. |
+| [Asmaul Husna](plugins/asmaul-husna.json) | Views | `com.lazycatlabs.asmaul-husna` | 1.0.0 | 1.0.2 | One of Allah's names each day: the Arabic, its transliteration and meaning, and the ayah or sahih hadith it comes from, with a translation, and another on each break screen. 97 names, each from the Quran or a sahih hadith. |
+| [Daily Du'a](plugins/doa-harian.json) | Quotes | `com.lazycatlabs.doa-harian` | 1.0.0 | 1.0.2 | A short doa for the moment: ease and beneficial knowledge as a focus starts, rest or work done on a break, else at random; on Today, the timer and break screens. Only from the Quran or sahih hadith, each with its source and grade. Arabic alone or with an English, Indonesian or Malay translation. |
+| [Daily Vocabulary](plugins/vocabulary.json) | Views | `com.lazycatlabs.vocabulary` | 1.0.0 | 1.0.2 | A word a day in the language you learn: Quranic Arabic (its most frequent words, with an ayah where each appears), English or Japanese, explained in English, Indonesian or Malay. With its pronunciation and an example on larger cards. Also on break screens. |
+| [Deadline Countdown](plugins/deadlines.json) | Views | `com.lazycatlabs.deadlines` | 1.0.0 | 1.0.2 | Days left to up to four dates you name, turning warmer as each comes near: the nearest on a small card, the next three on a medium one, all with progress bars on a large one. A notification the day before, if you want one. |
+| [Dev Status](plugins/dev-status.json) | Views | `com.lazycatlabs.dev-status` | 1.0.0 | 1.0.1 | The latest GitHub Actions run of up to three public repos (passing, failed or running) and whether GitHub is up; on the floating timer, a red dot when one fails. Branch and time of the last run on a large card. Masa asks GitHub at most every 15 minutes. |
+| [Dzikir Pagi & Petang](plugins/dzikir-pagi-petang.json) | Views | `com.lazycatlabs.dzikir-pagi-petang` | 1.0.0 | 1.0.0 | The morning dzikir from Subuh until sunrise and the evening dzikir from Asr until Maghrib, only from sahih hadith, each with its source, grade, count and stated virtue. Times from your city's prayer times or fixed hours; an optional reminder. |
+| [Hijri & Sunnah](plugins/hijri-sunnah.json) | Days | `com.lazycatlabs.hijri-sunnah` | 1.0.0 | 1.0.0 | Today's Hijri date (Umm al-Qura, adjustable a day or two for local rukyat) and the day's sunnah: Monday and Thursday, Ayyamul Bidh, Ashura, Arafah, Shawwal, Friday, and the days fasting is forbidden, each with its hadith. A month grid, and an optional evening reminder. |
+| [Islamic Days Countdown](plugins/islamic-days.json) | Days | `com.lazycatlabs.islamic-days` | 1.0.0 | 1.0.0 | Days left to Ramadan, its last ten nights, Eid al-Fitr, Arafah, Eid al-Adha and 1 Muharram, from the Umm al-Qura calendar on your Mac, a day or two earlier or later to match the moon sighting where you are. Estimates. |
+| [Prayer Times](plugins/prayer-times.json) | Views | `com.lzyct.prayer-times` | 1.2.0 | 1.0.0 | Today's prayer times for your city, or only the next, with a countdown on Today or the floating timer (Maghrib +9 for ten minutes after one begins). Official times from Kemenag RI, JAKIM or MUIS, else worked out on your Mac. Reminders with a macOS sound or your own adhan. |
+| [Qibla](plugins/qibla.json) | Views | `com.lazycatlabs.qibla` | 1.0.0 | 1.0.0 | The direction of the Kaaba from a city you pick, in degrees from true north with an arrow and compass point, and how far it is; with a compass dial and how to use it on the large card. Worked out on your Mac. |
+| [Random Ayah](plugins/random-ayah.json) | Views | `com.lazycatlabs.random-ayah` | 1.0.0 | 1.0.2 | A random ayah of the Quran on every break, with its surah and number, in Arabic alone or with a translation in English, Indonesian or Malay, whatever Masa's language. Also on Today in three sizes and on the floating timer. From Quran.com. |
+| [Random Hadith](plugins/random-hadith.json) | Quotes | `com.lazycatlabs.random-hadith` | 1.0.0 | 1.0.2 | A sahih hadith from Sahih al-Bukhari or Sahih Muslim on every break screen, and on Today or the floating timer (new each hour), with its reference every time: collection, number, book, narrator and grade. Arabic with an English or Indonesian translation, picked apart from Masa's language. |
+| [Rates & Gold](plugins/rates-gold.json) | Views | `com.lazycatlabs.rates-gold` | 1.0.0 | 1.0.1 | Exchange rates for up to four currencies against one you pick (USD to IDR, MYR, SGD, SAR…) with their change over a week, and gold's price per gram with a 12-week trend. Central bank reference rates through Frankfurter, checked at most once an hour. Information only, not advice. |
+| [Sun & Moon](plugins/sun-moon.json) | Views | `com.lazycatlabs.sun-moon` | 1.0.0 | 1.0.0 | Sunrise, sunset, day length and golden hour for your city, the moon's phase and how much of it is lit, and the next full and new moon. Worked out on your Mac, nothing asked online. |
+| [Tilawah & Khatam Target](plugins/tilawah.json) | Views | `com.lazycatlabs.tilawah` | 1.0.0 | 1.0.0 | Today's pages of a plan to finish the Quran (Madinah mushaf) in 30, 60 or more days, or a number of pages a day: the pages, juz, days left and progress over the plan. An optional reminder after a prayer or at a time. |
+| [Water & Eye Breaks](plugins/healthy-breaks.json) | Views | `com.lazycatlabs.healthy-breaks` | 1.0.0 | 1.0.2 | Gentle reminders while you focus: a glass of water every so many minutes of focus, and the 20-20-20 rule for your eyes (every 20 minutes, look 6 m away for 20 seconds). Counted from focus time, not the clock. A button counts the glasses you drink. Notifications optional. |
+| [World Clock](plugins/world-clock.json) | Views | `com.lazycatlabs.world-clock` | 1.0.0 | 1.0.0 | The time now in up to eight cities you pick, with how far each is from yours, day or night, and yesterday or tomorrow. Worked out on your Mac with summer time, no network; 12- or 24-hour. |
+
+The table follows `plugins/`: add a row when a plugin is added, and change its version when it's updated.
 
 ## Quotes on break screens (the `break` slot)
 
@@ -41,6 +60,30 @@ you were away) and its block screen their quote, in place of a random one. Needs
   `translation` and `language` the same way (up to 300 characters each).
 
 [Random Ayah](plugins/random-ayah.json) is the example.
+
+## Buttons and values kept between renders
+
+A plugin on a Today card can have buttons, and can keep a few values from one render to the next. Needs Masa 1.0.2 or
+later.
+
+- `ui.button(text, action, { symbol })` draws a button. `action` is up to 40 letters, digits, `_` or `-`; `symbol` is
+  an optional SF Symbol name. A click runs the script again with `input.action` set to that action. Clicks on one plugin
+  run in turn, so two quick clicks count twice.
+- Buttons work on Today's cards only. Elsewhere (the floating timer) the same node shows as a chip.
+- Return `state` beside `ui` to keep values: up to 20 keys of 1 to 40 letters, digits or `_`, each a boolean, a number
+  or text of up to 200 characters. Masa gives it back as `input.state` on every render, writes it only when it changes,
+  and deletes it with the plugin. A bad `state` or button fails the render like a broken view.
+- A place (a city setting's value) can't go in `state`; it stays on the Mac, in Masa's preferences, and isn't in the vault.
+
+  ```js
+  const today = input.now.slice(0, 10);
+  const kept = input.state?.day === today ? input.state.drank : 0;
+  const drank = kept + (input.action === "drink" ? 1 : 0);
+  return { ui: ui.vstack([ui.text(drank + " glasses"), ui.button("I drank a glass", "drink", { symbol: "plus" })]),
+           state: { day: today, drank } };
+  ```
+
+[Water & Eye Breaks](plugins/healthy-breaks.json) is the example.
 
 ## Submit a plugin
 
@@ -97,8 +140,10 @@ outside the team may change only its own file in `plugins/`. Never edit an entry
 | `plugins/` | One file per plugin, `revoked.json`, and the ledger `published.json` |
 | `lib/plugin-rules.ts` | What Masa accepts: the same checks as its `PluginPackage.swift`. The site's checker and docs import it |
 | `lib/plugin-review.ts` | The gallery's security review, stricter than Masa |
+| `lib/audio-review.ts` | The structural check of a sound a plugin brings (WAV, M4A, MP3) |
 | `scripts/build.mjs` | Checks `plugins/` and writes `dist/index.json` and `dist/packages/<id>-<version>.json`; `--check` writes nothing |
 | `scripts/plugin-rules.test.mjs` | The rules against a few packages |
+| `.github/workflows/` | `check.yml` and `review.yml` on pull requests, `publish.yml` on every merge to `main` |
 
     node scripts/plugin-rules.test.mjs
     node scripts/build.mjs --check
