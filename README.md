@@ -155,7 +155,7 @@ The code here (`lib/`, `scripts/`, `.github/`) and the scripts of Lazycatlabs' p
 
 | Plugin | Content | License |
 | --- | --- | --- |
-| Asmaul Husna, Daily Vocabulary | Quran text from the [Tanzil Project](https://tanzil.net), copied verbatim | CC BY 3.0 |
+| Asmaul Husna, Daily Vocabulary | Quran text from the [Tanzil Project](https://tanzil.net), copied verbatim (a long ayah may show only its part, marked "…") | CC BY 3.0 |
 | Daily Vocabulary | Word lists from the New General Service List and JMdict (EDRDG); Lazycatlabs' lists, meanings and examples built on them | CC BY-SA 4.0 |
 | Daily Vocabulary | JLPT N5 list by Jonathan Waller (tanos.co.uk) | CC BY |
 | Daily Vocabulary | Word counts from the Quranic Arabic Corpus | GNU GPL (counts only) |
