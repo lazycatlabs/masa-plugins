@@ -1,0 +1,360 @@
+{
+  "category": "Views",
+  "color": "#3fb950",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.dev-status",
+    "version": "1.0.0",
+    "name": {
+      "en": "Dev Status",
+      "id": "Status Dev",
+      "ms": "Status Dev"
+    },
+    "summary": {
+      "en": "The latest GitHub Actions run of up to three public repos (passing, failed or running) and whether GitHub is up; on the floating timer, a red dot when one fails. Branch and time of the last run on a large card. Masa asks GitHub at most every 15 minutes.",
+      "id": "Run GitHub Actions terakhir dari hingga tiga repo publik (lulus, gagal atau berjalan) dan apakah GitHub normal; di timer melayang, titik merah saat ada yang gagal. Branch dan waktu run terakhir di kartu besar. Masa bertanya ke GitHub paling sering tiap 15 menit.",
+      "ms": "Larian GitHub Actions terakhir bagi sehingga tiga repo awam (lulus, gagal atau sedang berjalan) dan sama ada GitHub normal; di pemasa terapung, titik merah apabila ada yang gagal. Cabang dan masa larian terakhir pada kad besar. Masa bertanya kepada GitHub paling kerap setiap 15 minit."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "hammer",
+    "minMasaVersion": "1.0.1",
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "permissions": [
+        "internet"
+      ],
+      "refreshMinutes": 5,
+      "sections": [
+        {
+          "key": "repos",
+          "title": {
+            "en": "Repos",
+            "id": "Repo",
+            "ms": "Repo"
+          },
+          "footer": {
+            "en": "Public repos only, from this list: Masa settings take no typed text or tokens.",
+            "id": "Hanya repo publik dari daftar ini: pengaturan Masa tidak menerima teks ketikan atau token.",
+            "ms": "Repo awam sahaja daripada senarai ini: tetapan Masa tidak menerima teks taipan atau token."
+          }
+        }
+      ],
+      "settings": [
+        {
+          "key": "repo1",
+          "title": {
+            "en": "Repo 1",
+            "id": "Repo 1",
+            "ms": "Repo 1"
+          },
+          "choice": "1487140422",
+          "choices": [
+            {
+              "value": "none",
+              "title": {
+                "en": "None",
+                "id": "Tidak ada",
+                "ms": "Tiada"
+              }
+            },
+            {
+              "value": "1487140422",
+              "title": {
+                "en": "lazycatlabs/masa-plugins",
+                "id": "lazycatlabs/masa-plugins",
+                "ms": "lazycatlabs/masa-plugins"
+              }
+            },
+            {
+              "value": "1432660814",
+              "title": {
+                "en": "lazycatlabs/recopy",
+                "id": "lazycatlabs/recopy",
+                "ms": "lazycatlabs/recopy"
+              }
+            },
+            {
+              "value": "476324401",
+              "title": {
+                "en": "lazycatlabs/flutter_auth_app",
+                "id": "lazycatlabs/flutter_auth_app",
+                "ms": "lazycatlabs/flutter_auth_app"
+              }
+            },
+            {
+              "value": "31792824",
+              "title": {
+                "en": "flutter/flutter",
+                "id": "flutter/flutter",
+                "ms": "flutter/flutter"
+              }
+            },
+            {
+              "value": "44838949",
+              "title": {
+                "en": "swiftlang/swift",
+                "id": "swiftlang/swift",
+                "ms": "swiftlang/swift"
+              }
+            },
+            {
+              "value": "27193779",
+              "title": {
+                "en": "nodejs/node",
+                "id": "nodejs/node",
+                "ms": "nodejs/node"
+              }
+            },
+            {
+              "value": "41881900",
+              "title": {
+                "en": "microsoft/vscode",
+                "id": "microsoft/vscode",
+                "ms": "microsoft/vscode"
+              }
+            },
+            {
+              "value": "724712",
+              "title": {
+                "en": "rust-lang/rust",
+                "id": "rust-lang/rust",
+                "ms": "rust-lang/rust"
+              }
+            },
+            {
+              "value": "133442384",
+              "title": {
+                "en": "denoland/deno",
+                "id": "denoland/deno",
+                "ms": "denoland/deno"
+              }
+            }
+          ],
+          "section": "repos"
+        },
+        {
+          "key": "repo2",
+          "title": {
+            "en": "Repo 2",
+            "id": "Repo 2",
+            "ms": "Repo 2"
+          },
+          "choice": "1432660814",
+          "choices": [
+            {
+              "value": "none",
+              "title": {
+                "en": "None",
+                "id": "Tidak ada",
+                "ms": "Tiada"
+              }
+            },
+            {
+              "value": "1487140422",
+              "title": {
+                "en": "lazycatlabs/masa-plugins",
+                "id": "lazycatlabs/masa-plugins",
+                "ms": "lazycatlabs/masa-plugins"
+              }
+            },
+            {
+              "value": "1432660814",
+              "title": {
+                "en": "lazycatlabs/recopy",
+                "id": "lazycatlabs/recopy",
+                "ms": "lazycatlabs/recopy"
+              }
+            },
+            {
+              "value": "476324401",
+              "title": {
+                "en": "lazycatlabs/flutter_auth_app",
+                "id": "lazycatlabs/flutter_auth_app",
+                "ms": "lazycatlabs/flutter_auth_app"
+              }
+            },
+            {
+              "value": "31792824",
+              "title": {
+                "en": "flutter/flutter",
+                "id": "flutter/flutter",
+                "ms": "flutter/flutter"
+              }
+            },
+            {
+              "value": "44838949",
+              "title": {
+                "en": "swiftlang/swift",
+                "id": "swiftlang/swift",
+                "ms": "swiftlang/swift"
+              }
+            },
+            {
+              "value": "27193779",
+              "title": {
+                "en": "nodejs/node",
+                "id": "nodejs/node",
+                "ms": "nodejs/node"
+              }
+            },
+            {
+              "value": "41881900",
+              "title": {
+                "en": "microsoft/vscode",
+                "id": "microsoft/vscode",
+                "ms": "microsoft/vscode"
+              }
+            },
+            {
+              "value": "724712",
+              "title": {
+                "en": "rust-lang/rust",
+                "id": "rust-lang/rust",
+                "ms": "rust-lang/rust"
+              }
+            },
+            {
+              "value": "133442384",
+              "title": {
+                "en": "denoland/deno",
+                "id": "denoland/deno",
+                "ms": "denoland/deno"
+              }
+            }
+          ],
+          "section": "repos"
+        },
+        {
+          "key": "repo3",
+          "title": {
+            "en": "Repo 3",
+            "id": "Repo 3",
+            "ms": "Repo 3"
+          },
+          "choice": "none",
+          "choices": [
+            {
+              "value": "none",
+              "title": {
+                "en": "None",
+                "id": "Tidak ada",
+                "ms": "Tiada"
+              }
+            },
+            {
+              "value": "1487140422",
+              "title": {
+                "en": "lazycatlabs/masa-plugins",
+                "id": "lazycatlabs/masa-plugins",
+                "ms": "lazycatlabs/masa-plugins"
+              }
+            },
+            {
+              "value": "1432660814",
+              "title": {
+                "en": "lazycatlabs/recopy",
+                "id": "lazycatlabs/recopy",
+                "ms": "lazycatlabs/recopy"
+              }
+            },
+            {
+              "value": "476324401",
+              "title": {
+                "en": "lazycatlabs/flutter_auth_app",
+                "id": "lazycatlabs/flutter_auth_app",
+                "ms": "lazycatlabs/flutter_auth_app"
+              }
+            },
+            {
+              "value": "31792824",
+              "title": {
+                "en": "flutter/flutter",
+                "id": "flutter/flutter",
+                "ms": "flutter/flutter"
+              }
+            },
+            {
+              "value": "44838949",
+              "title": {
+                "en": "swiftlang/swift",
+                "id": "swiftlang/swift",
+                "ms": "swiftlang/swift"
+              }
+            },
+            {
+              "value": "27193779",
+              "title": {
+                "en": "nodejs/node",
+                "id": "nodejs/node",
+                "ms": "nodejs/node"
+              }
+            },
+            {
+              "value": "41881900",
+              "title": {
+                "en": "microsoft/vscode",
+                "id": "microsoft/vscode",
+                "ms": "microsoft/vscode"
+              }
+            },
+            {
+              "value": "724712",
+              "title": {
+                "en": "rust-lang/rust",
+                "id": "rust-lang/rust",
+                "ms": "rust-lang/rust"
+              }
+            },
+            {
+              "value": "133442384",
+              "title": {
+                "en": "denoland/deno",
+                "id": "denoland/deno",
+                "ms": "denoland/deno"
+              }
+            }
+          ],
+          "section": "repos"
+        },
+        {
+          "key": "github",
+          "title": {
+            "en": "GitHub's status",
+            "id": "Status GitHub",
+            "ms": "Status GitHub"
+          },
+          "subtitle": {
+            "en": "From githubstatus.com, with Actions on its own",
+            "id": "Dari githubstatus.com, dengan Actions tersendiri",
+            "ms": "Daripada githubstatus.com, dengan Actions tersendiri"
+          },
+          "toggle": true
+        }
+      ],
+      "web": [
+        {
+          "key": "repo1",
+          "url": "https://api.github.com/repositories/{repo1}/actions/runs?per_page=1"
+        },
+        {
+          "key": "repo2",
+          "url": "https://api.github.com/repositories/{repo2}/actions/runs?per_page=1"
+        },
+        {
+          "key": "repo3",
+          "url": "https://api.github.com/repositories/{repo3}/actions/runs?per_page=1"
+        },
+        {
+          "key": "github",
+          "url": "https://www.githubstatus.com/api/v2/summary.json"
+        }
+      ],
+      "script": "// Dev Status: the latest GitHub Actions run of up to three public repos, and whether GitHub itself is up.\n// Masa asks GitHub at most every 15 minutes (4 addresses, so 16 of the 60 requests an hour GitHub allows without a\n// token). Repos come from a list, by GitHub's number for them: Masa settings have no free text.\n\n// Repo numbers in the settings menus, and their names for before GitHub answers.\nconst REPOS = {\n  '1487140422': 'lazycatlabs/masa-plugins', '1432660814': 'lazycatlabs/recopy', '476324401': 'lazycatlabs/flutter_auth_app',\n  '31792824': 'flutter/flutter', '44838949': 'swiftlang/swift', '27193779': 'nodejs/node', '41881900': 'microsoft/vscode',\n  '724712': 'rust-lang/rust', '133442384': 'denoland/deno'\n};\nconst KEYS = ['repo1', 'repo2', 'repo3'];\n\nconst WORDS = {\n  en: {\n    title: 'Dev Status', passing: 'passing', failed: 'failed', running: 'running', cancelled: 'cancelled',\n    waiting: 'needs action', none: 'no runs', unknown: 'no answer', limited: 'rate limited',\n    pick: 'Pick a repo in Settings › Plugins › Dev Status.',\n    github: 'GitHub', up: 'up', degraded: 'degraded', down: 'down', actions: 'Actions',\n    ago: (n, u) => n + u + ' ago', units: ['m', 'h', 'd'], now: 'just now'\n  },\n  id: {\n    title: 'Status Dev', passing: 'lulus', failed: 'gagal', running: 'berjalan', cancelled: 'dibatalkan',\n    waiting: 'perlu tindakan', none: 'belum ada run', unknown: 'tak ada jawaban', limited: 'batas API',\n    pick: 'Pilih repo di Pengaturan › Plugin › Status Dev.',\n    github: 'GitHub', up: 'normal', degraded: 'terganggu', down: 'gangguan', actions: 'Actions',\n    ago: (n, u) => n + ' ' + u + ' lalu', units: ['mnt', 'jam', 'hari'], now: 'baru saja'\n  },\n  ms: {\n    title: 'Status Dev', passing: 'lulus', failed: 'gagal', running: 'sedang berjalan', cancelled: 'dibatalkan',\n    waiting: 'perlu tindakan', none: 'tiada larian', unknown: 'tiada jawapan', limited: 'had API',\n    pick: 'Pilih repo di Tetapan › Pemalam › Status Dev.',\n    github: 'GitHub', up: 'normal', degraded: 'terganggu', down: 'gangguan', actions: 'Actions',\n    ago: (n, u) => n + ' ' + u + ' lalu', units: ['min', 'jam', 'hari'], now: 'baru sahaja'\n  }\n};\n\n// A tint and a word for each state; red is what the timer line shows.\nconst TINTS = { passing: 'green', failed: 'red', running: 'orange', waiting: 'orange', cancelled: 'secondary', none: 'secondary',\n  unknown: 'secondary', limited: 'secondary', up: 'green', degraded: 'orange', down: 'red' };\n\nfunction parse(result) {\n  if (!result || !result.text) return null;\n  try { return JSON.parse(result.text); } catch (e) { return null; }\n}\n\n// The state of a run as GitHub reports it: status while it goes, conclusion once it's done.\nfunction state(run) {\n  if (run.status !== 'completed') return run.status === 'waiting' ? 'waiting' : 'running';\n  if (run.conclusion === 'success') return 'passing';\n  if (['failure', 'timed_out', 'startup_failure'].includes(run.conclusion)) return 'failed';\n  if (run.conclusion === 'action_required') return 'waiting';\n  return 'cancelled';\n}\n\nfunction repo(key, input) {\n  const id = input.settings[key];\n  if (!REPOS[id]) return null;\n  const result = (input.web ?? {})[key];\n  const row = { name: REPOS[id], state: 'unknown' };\n  if (result && (result.status === 403 || result.status === 429)) return { ...row, state: 'limited' };\n  const body = parse(result);\n  if (!body || !Array.isArray(body.workflow_runs)) return row;\n  const run = body.workflow_runs[0];\n  if (!run) return { ...row, state: 'none' };\n  return { ...row, name: run.repository?.full_name ?? row.name, state: state(run), branch: run.head_branch,\n    workflow: run.name, at: run.updated_at ?? run.run_started_at };\n}\n\n// GitHub's own status page: up, degraded (minor) or down (major, critical), and Actions on its own.\nfunction github(input) {\n  const body = parse((input.web ?? {}).github);\n  if (!body || !body.status) return { name: 'GitHub', state: 'unknown' };\n  const level = body.status.indicator;\n  const actions = (body.components ?? []).find((c) => c.name === 'Actions');\n  const actionsState = !actions || actions.status === 'operational' ? 'up' : actions.status === 'major_outage' ? 'down' : 'degraded';\n  return { name: 'GitHub', state: level === 'none' ? 'up' : level === 'minor' ? 'degraded' : 'down', actions: actionsState };\n}\n\nfunction ago(at, now, w) {\n  const minutes = Math.floor((Date.parse(now) - Date.parse(at)) / 60000);\n  if (!(minutes >= 1)) return w.now;\n  if (minutes < 60) return w.ago(minutes, w.units[0]);\n  if (minutes < 48 * 60) return w.ago(Math.floor(minutes / 60), w.units[1]);\n  return w.ago(Math.floor(minutes / 1440), w.units[2]);\n}\n\nconst dot = (s) => ui.symbol('circle.fill', { tint: TINTS[s] });\nconst short = (name) => name.split('/')[1] ?? name;\n\nfunction render(input) {\n  const w = WORDS[input.language] ?? WORDS.en;\n  const repos = KEYS.map((k) => repo(k, input)).filter(Boolean);\n  const hub = input.settings.github ? github(input) : null;\n  const rows = hub ? [...repos, hub] : repos;\n\n  if (input.slot === 'timer') {\n    // Only when something fails: a red dot and what.\n    const bad = rows.filter((r) => r.state === 'failed' || r.state === 'down' || r.actions === 'down');\n    if (!bad.length) return null;\n    return ui.hstack([dot('failed'), ui.text(bad.map((r) => short(r.name)).join(', ') + ' · ' + w.failed)]);\n  }\n  if (!rows.length) return ui.text(w.pick, { style: 'secondary' });\n\n  if (input.size === 'small') {\n    const r = rows[0];\n    return ui.vstack([\n      ui.hstack([dot(r.state), ui.text(short(r.name))]),\n      ui.text(w[r.state], { style: 'secondary' })\n    ]);\n  }\n  if (input.size !== 'large') {\n    return ui.vstack(rows.map((r) => ui.hstack([dot(r.state), ui.text(short(r.name)), ui.spacer(),\n      ui.text(w[r.state], { style: 'secondary' })])));\n  }\n  const lines = [ui.text(w.title, { style: 'caption' })];\n  for (const r of repos) {\n    lines.push(ui.hstack([dot(r.state), ui.text(r.name), ui.spacer(), ui.chip(w[r.state], { tint: TINTS[r.state] })]));\n    if (r.at) lines.push(ui.text([r.branch, r.workflow, ago(r.at, input.now, w)].filter(Boolean).join(' · '), { style: 'secondary' }));\n  }\n  if (hub) {\n    if (repos.length) lines.push(ui.divider());\n    lines.push(ui.hstack([dot(hub.state), ui.text(w.github), ui.spacer(), ui.chip(w[hub.state], { tint: TINTS[hub.state] })]));\n    if (hub.actions) lines.push(ui.hstack([dot(hub.actions), ui.text(w.actions + ': ' + w[hub.actions], { style: 'secondary' })]));\n  }\n  return ui.vstack(lines);\n}"
+    }
+  }
+}
