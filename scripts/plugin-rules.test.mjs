@@ -26,6 +26,19 @@ for (const url of ['http://api.example.com/', 'https://{units}.example.com/', 'h
   'https://api.example.com/{tone}', 'https://api.example.com/{units.name}', 'https://api.example.com/{city.street}', 'https://api.example.com/#x']) {
   assert.ok(packageProblem(web(url)), url);
 }
+// Days Masa fills in (PluginWebDate in PluginWeb.swift).
+for (const url of ['https://api.example.com/?from={today-84d}&to={today}&u={units}', 'https://api.example.com/{today+3650d}',
+  'https://api.example.com/?a={firstDate.week}&b={lastDate.month}&c={firstDate.year}']) {
+  assert.equal(packageProblem(web(url)), undefined, url);
+}
+for (const url of ['https://api.example.com/{today-0d}', 'https://api.example.com/{today+01d}', 'https://api.example.com/{today--1d}',
+  'https://api.example.com/{today-3651d}', 'https://api.example.com/{firstDate.decade}', 'https://api.example.com/{today.week}',
+  'https://api.example.com/{Today}', 'https://{today}.example.com/', 'https://api.example.com/{today', 'https://api.example.com/today}']) {
+  assert.ok(packageProblem(web(url)), url);
+}
+for (const key of ['today', 'firstDate', 'lastDate']) {
+  assert.ok(packageProblem(web('https://api.example.com/', { settings: [city, { ...units, key }] })), `a setting called ${key}`);
+}
 assert.ok(packageProblem(web('https://api.example.com/', { permissions: [] })), 'web needs the internet permission');
 assert.ok(packageProblem(widget({ permissions: ['internet'] })), 'and the permission needs web');
 // Text and day settings: a line of text up to maxLength (60 unless given, at most 100), a day with nothing else.

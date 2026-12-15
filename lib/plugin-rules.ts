@@ -90,20 +90,31 @@ function layoutProblem(w: any, options: any[]): string | undefined {
   }
 }
 const PLACE_FIELDS = ['name', 'latitude', 'longitude', 'countryCode'];
-const PLACEHOLDER = /\{([a-zA-Z][a-zA-Z0-9]{0,31})(?:\.([a-zA-Z]+))?\}/g;
-/** Addresses Masa reads for it: https, a fixed host, and only its own settings (not a sound) after the host. PluginWeb.swift. */
+/** Days Masa fills in itself, YYYY-MM-DD in UTC: `{today}`, `{today-84d}` (1 to 3650 days), `{firstDate.month}`. PluginWebDate. */
+const DATE = /^(today(?:[+-]([1-9][0-9]{0,3})d)?|(firstDate|lastDate)\.(week|month|year))$/;
+const RESERVED = ['today', 'firstDate', 'lastDate'];
+const SETTING = /^([a-zA-Z][a-zA-Z0-9]{0,31})(?:\.([a-zA-Z]+))?$/;
+/** Addresses Masa reads for it: https, a fixed host, and only its own settings (not a sound) or days after the host. PluginWeb.swift. */
 function webProblem(w: any, granted: string[], options: any[]): string | undefined {
   const web = w.web ?? [];
   if (!Array.isArray(web) || granted.includes('internet') !== web.length > 0) return 'widget.web and the internet permission come together.';
   if (web.length > WIDGET.web || !unique(web.map((r: any) => r?.key))) return `widget.web: up to ${WIDGET.web}, each key once.`;
+  if (options.some((o) => RESERVED.includes(o.key))) return `widget.settings: ${RESERVED.join(', ')} are days Masa fills in, not setting keys.`;
   for (const [i, r] of web.entries()) {
     const url = r?.url;
-    const bad = `widget.web[${i}]: a key and an https url up to ${WIDGET.url} characters, with no user, no #, and only its settings in braces after the host.`;
+    const bad = `widget.web[${i}]: a key and an https url up to ${WIDGET.url} characters, with no user, no #, and only its settings or days in braces after the host.`;
     if (!KEY.test(r?.key ?? '') || typeof url !== 'string' || url.length > WIDGET.url || !url.startsWith('https://')) return bad;
     const authority = url.slice('https://'.length).split(/[/?]/)[0];
-    if (!authority || /[{}@]/.test(authority) || url.includes('#')) return bad;
-    try { if (!new URL(url.replace(/\{[^}]*\}/g, 'x')).hostname) return bad; } catch { return bad; }
-    for (const [, key, field] of url.matchAll(PLACEHOLDER)) {
+    const bare = url.replace(/\{[^{}]*\}/g, 'x');
+    if (!authority || /[{}@]/.test(authority) || url.includes('#') || /[{}]/.test(bare)) return bad;
+    try { if (!new URL(bare).hostname) return bad; } catch { return bad; }
+    for (const [, inside] of url.matchAll(/\{([^{}]*)\}/g)) {
+      const date = DATE.exec(inside);
+      if (date) {
+        if (date[2] !== undefined && Number(date[2]) > 3650) return bad;
+        continue;
+      }
+      const [, key, field] = SETTING.exec(inside) ?? [];
       const o = options.find((x) => x.key === key);
       if (!o || o.audio !== undefined || (o.place !== undefined ? field !== undefined && !PLACE_FIELDS.includes(field) : field !== undefined)) return bad;
     }
