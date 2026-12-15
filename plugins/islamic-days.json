@@ -1,0 +1,292 @@
+{
+  "category": "Days",
+  "color": "#2fa37a",
+  "addedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "package": {
+    "schemaVersion": 2,
+    "id": "com.lazycatlabs.islamic-days",
+    "version": "1.0.0",
+    "name": {
+      "en": "Islamic Days Countdown",
+      "id": "Hitung Mundur Hari Besar Islam",
+      "ms": "Kiraan Detik Hari Kebesaran Islam"
+    },
+    "summary": {
+      "en": "Days left to Ramadan, its last ten nights, Eid al-Fitr, Arafah, Eid al-Adha and 1 Muharram, from the Umm al-Qura calendar on your Mac, a day or two earlier or later to match the moon sighting where you are. Estimates.",
+      "id": "Sisa hari menuju Ramadhan, 10 malam terakhirnya, Idul Fitri, Arafah, Idul Adha dan 1 Muharram, dari kalender Umm al-Qura di Mac-mu, bisa digeser sehari atau dua mengikuti rukyat di negaramu. Perkiraan.",
+      "ms": "Baki hari menuju Ramadan, 10 malam terakhirnya, Aidilfitri, Arafah, Aidiladha dan 1 Muharam, daripada kalendar Umm al-Qura di Mac anda, boleh dianjak sehari atau dua mengikut rukyah di negara anda. Anggaran."
+    },
+    "author": "Lazycatlabs",
+    "symbol": "moon.stars",
+    "minMasaVersion": "1.0.0",
+    "days": [
+      {
+        "date": "2027-02-08",
+        "title": {
+          "en": "Ramadan begins (estimate)",
+          "id": "Awal Ramadhan (perkiraan)",
+          "ms": "Awal Ramadan (anggaran)"
+        }
+      },
+      {
+        "date": "2027-02-27",
+        "title": {
+          "en": "Last ten nights of Ramadan from Maghrib (estimate)",
+          "id": "10 malam terakhir Ramadhan mulai Maghrib (perkiraan)",
+          "ms": "10 malam terakhir Ramadan mulai Maghrib (anggaran)"
+        }
+      },
+      {
+        "date": "2027-03-09",
+        "title": {
+          "en": "Eid al-Fitr (estimate)",
+          "id": "Idul Fitri (perkiraan)",
+          "ms": "Aidilfitri (anggaran)"
+        }
+      },
+      {
+        "date": "2027-05-15",
+        "title": {
+          "en": "Day of Arafah (estimate)",
+          "id": "Hari Arafah (perkiraan)",
+          "ms": "Hari Arafah (anggaran)"
+        }
+      },
+      {
+        "date": "2027-05-16",
+        "title": {
+          "en": "Eid al-Adha (estimate)",
+          "id": "Idul Adha (perkiraan)",
+          "ms": "Aidiladha (anggaran)"
+        }
+      },
+      {
+        "date": "2027-06-06",
+        "title": {
+          "en": "Islamic New Year (estimate)",
+          "id": "Tahun Baru Islam (perkiraan)",
+          "ms": "Awal Muharam (anggaran)"
+        }
+      },
+      {
+        "date": "2028-01-28",
+        "title": {
+          "en": "Ramadan begins (estimate)",
+          "id": "Awal Ramadhan (perkiraan)",
+          "ms": "Awal Ramadan (anggaran)"
+        }
+      },
+      {
+        "date": "2028-02-16",
+        "title": {
+          "en": "Last ten nights of Ramadan from Maghrib (estimate)",
+          "id": "10 malam terakhir Ramadhan mulai Maghrib (perkiraan)",
+          "ms": "10 malam terakhir Ramadan mulai Maghrib (anggaran)"
+        }
+      },
+      {
+        "date": "2028-02-26",
+        "title": {
+          "en": "Eid al-Fitr (estimate)",
+          "id": "Idul Fitri (perkiraan)",
+          "ms": "Aidilfitri (anggaran)"
+        }
+      },
+      {
+        "date": "2028-05-04",
+        "title": {
+          "en": "Day of Arafah (estimate)",
+          "id": "Hari Arafah (perkiraan)",
+          "ms": "Hari Arafah (anggaran)"
+        }
+      },
+      {
+        "date": "2028-05-05",
+        "title": {
+          "en": "Eid al-Adha (estimate)",
+          "id": "Idul Adha (perkiraan)",
+          "ms": "Aidiladha (anggaran)"
+        }
+      },
+      {
+        "date": "2028-05-25",
+        "title": {
+          "en": "Islamic New Year (estimate)",
+          "id": "Tahun Baru Islam (perkiraan)",
+          "ms": "Awal Muharam (anggaran)"
+        }
+      },
+      {
+        "date": "2029-01-16",
+        "title": {
+          "en": "Ramadan begins (estimate)",
+          "id": "Awal Ramadhan (perkiraan)",
+          "ms": "Awal Ramadan (anggaran)"
+        }
+      },
+      {
+        "date": "2029-02-04",
+        "title": {
+          "en": "Last ten nights of Ramadan from Maghrib (estimate)",
+          "id": "10 malam terakhir Ramadhan mulai Maghrib (perkiraan)",
+          "ms": "10 malam terakhir Ramadan mulai Maghrib (anggaran)"
+        }
+      },
+      {
+        "date": "2029-02-14",
+        "title": {
+          "en": "Eid al-Fitr (estimate)",
+          "id": "Idul Fitri (perkiraan)",
+          "ms": "Aidilfitri (anggaran)"
+        }
+      },
+      {
+        "date": "2029-04-23",
+        "title": {
+          "en": "Day of Arafah (estimate)",
+          "id": "Hari Arafah (perkiraan)",
+          "ms": "Hari Arafah (anggaran)"
+        }
+      },
+      {
+        "date": "2029-04-24",
+        "title": {
+          "en": "Eid al-Adha (estimate)",
+          "id": "Idul Adha (perkiraan)",
+          "ms": "Aidiladha (anggaran)"
+        }
+      },
+      {
+        "date": "2029-05-14",
+        "title": {
+          "en": "Islamic New Year (estimate)",
+          "id": "Tahun Baru Islam (perkiraan)",
+          "ms": "Awal Muharam (anggaran)"
+        }
+      },
+      {
+        "date": "2030-01-05",
+        "title": {
+          "en": "Ramadan begins (estimate)",
+          "id": "Awal Ramadhan (perkiraan)",
+          "ms": "Awal Ramadan (anggaran)"
+        }
+      },
+      {
+        "date": "2030-01-24",
+        "title": {
+          "en": "Last ten nights of Ramadan from Maghrib (estimate)",
+          "id": "10 malam terakhir Ramadhan mulai Maghrib (perkiraan)",
+          "ms": "10 malam terakhir Ramadan mulai Maghrib (anggaran)"
+        }
+      },
+      {
+        "date": "2030-02-04",
+        "title": {
+          "en": "Eid al-Fitr (estimate)",
+          "id": "Idul Fitri (perkiraan)",
+          "ms": "Aidilfitri (anggaran)"
+        }
+      },
+      {
+        "date": "2030-04-12",
+        "title": {
+          "en": "Day of Arafah (estimate)",
+          "id": "Hari Arafah (perkiraan)",
+          "ms": "Hari Arafah (anggaran)"
+        }
+      },
+      {
+        "date": "2030-04-13",
+        "title": {
+          "en": "Eid al-Adha (estimate)",
+          "id": "Idul Adha (perkiraan)",
+          "ms": "Aidiladha (anggaran)"
+        }
+      },
+      {
+        "date": "2030-05-04",
+        "title": {
+          "en": "Islamic New Year (estimate)",
+          "id": "Tahun Baru Islam (perkiraan)",
+          "ms": "Awal Muharam (anggaran)"
+        }
+      },
+      {
+        "date": "2030-12-26",
+        "title": {
+          "en": "Ramadan begins (estimate)",
+          "id": "Awal Ramadhan (perkiraan)",
+          "ms": "Awal Ramadan (anggaran)"
+        }
+      }
+    ],
+    "widget": {
+      "slots": [
+        "today",
+        "timer"
+      ],
+      "refreshMinutes": 60,
+      "settings": [
+        {
+          "key": "adjust",
+          "title": {
+            "en": "Adjust dates",
+            "id": "Geser tanggal",
+            "ms": "Laraskan tarikh"
+          },
+          "subtitle": {
+            "en": "Moon sighting differs by country: if your country's month began a day later than Saudi Arabia's, pick +1 day. All dates are estimates.",
+            "id": "Rukyat berbeda tiap negara: jika awal bulan di negaramu sehari setelah Arab Saudi, pilih +1 hari. Semua tanggal adalah perkiraan.",
+            "ms": "Rukyah berbeza mengikut negara: jika awal bulan di negara anda sehari selepas Arab Saudi, pilih +1 hari. Semua tarikh adalah anggaran."
+          },
+          "choice": "0",
+          "choices": [
+            {
+              "value": "-2",
+              "title": {
+                "en": "2 days earlier",
+                "id": "2 hari lebih awal",
+                "ms": "2 hari lebih awal"
+              }
+            },
+            {
+              "value": "-1",
+              "title": {
+                "en": "1 day earlier",
+                "id": "1 hari lebih awal",
+                "ms": "1 hari lebih awal"
+              }
+            },
+            {
+              "value": "0",
+              "title": {
+                "en": "As Umm al-Qura",
+                "id": "Sesuai Umm al-Qura",
+                "ms": "Ikut Umm al-Qura"
+              }
+            },
+            {
+              "value": "1",
+              "title": {
+                "en": "1 day later",
+                "id": "1 hari lebih lambat",
+                "ms": "1 hari lebih lewat"
+              }
+            },
+            {
+              "value": "2",
+              "title": {
+                "en": "2 days later",
+                "id": "2 hari lebih lambat",
+                "ms": "2 hari lebih lewat"
+              }
+            }
+          ]
+        }
+      ],
+      "script": "// Islamic Days Countdown: days left to Ramadan, the last ten nights, Eid al-Fitr, Arafah, Eid al-Adha and 1 Muharram,\n// from the Umm al-Qura calendar the Mac knows, moved a day or two either way where the moon is sighted later or earlier.\n\n// Each event as a Hijri month and day. The last ten nights begin at Maghrib on the 20th, the eve of the 21st.\nconst EVENTS = [\n  { key: 'muharram', month: 1, day: 1 },\n  { key: 'ramadan', month: 9, day: 1 },\n  { key: 'lastTen', month: 9, day: 20, evening: true },\n  { key: 'fitr', month: 10, day: 1 },\n  { key: 'arafah', month: 12, day: 9 },\n  { key: 'adha', month: 12, day: 10 }\n];\n\nconst NAMES = {\n  en: { muharram: 'Islamic New Year', ramadan: 'Ramadan', lastTen: 'Last ten nights', fitr: 'Eid al-Fitr', arafah: 'Day of Arafah',\n    adha: 'Eid al-Adha' },\n  id: { muharram: 'Tahun Baru Islam', ramadan: 'Ramadhan', lastTen: '10 malam terakhir', fitr: 'Idul Fitri', arafah: 'Hari Arafah',\n    adha: 'Idul Adha' },\n  ms: { muharram: 'Awal Muharam', ramadan: 'Ramadan', lastTen: '10 malam terakhir', fitr: 'Aidilfitri', arafah: 'Hari Arafah',\n    adha: 'Aidiladha' }\n};\n\nconst MONTHS = {\n  en: { 1: 'Muharram', 9: 'Ramadan', 10: 'Shawwal', 12: 'Dhu al-Hijjah' },\n  id: { 1: 'Muharram', 9: 'Ramadhan', 10: 'Syawal', 12: 'Dzulhijjah' },\n  ms: { 1: 'Muharam', 9: 'Ramadan', 10: 'Syawal', 12: 'Zulhijjah' }\n};\n\nconst WORDS = {\n  en: { title: 'Islamic Days', next: 'Next', today: 'Today', tonight: 'Tonight', tomorrow: 'Tomorrow', tomorrowNight: 'Tomorrow night',\n    unit: 'days', evening: 'from Maghrib', note: 'Umm al-Qura estimates; your country may sight the moon a day apart',\n    adjusted: (n) => 'Umm al-Qura ' + (n > 0 ? '+' : '') + n + (Math.abs(n) === 1 ? ' day' : ' days') + ' · estimates',\n    none: 'No Umm al-Qura calendar on your Mac' },\n  id: { title: 'Hari Besar Islam', next: 'Berikutnya', today: 'Hari ini', tonight: 'Malam ini', tomorrow: 'Besok', tomorrowNight: 'Besok malam',\n    unit: 'hari lagi', evening: 'mulai Maghrib', note: 'Perkiraan Umm al-Qura; rukyat di negaramu bisa beda sehari',\n    adjusted: (n) => 'Umm al-Qura ' + (n > 0 ? '+' : '') + n + ' hari · perkiraan', none: 'Kalender Umm al-Qura tidak ada di Mac ini' },\n  ms: { title: 'Hari Kebesaran Islam', next: 'Seterusnya', today: 'Hari ini', tonight: 'Malam ini', tomorrow: 'Esok', tomorrowNight: 'Esok malam',\n    unit: 'hari lagi', evening: 'mulai Maghrib', note: 'Anggaran Umm al-Qura; rukyah di negara anda mungkin berbeza sehari',\n    adjusted: (n) => 'Umm al-Qura ' + (n > 0 ? '+' : '') + n + ' hari · anggaran', none: 'Kalendar Umm al-Qura tiada di Mac ini' }\n};\n\nconst DAY = 86400000;\n// A year ahead and a little: every event comes once in that.\nconst LOOKAHEAD = 390;\n\n// Each event's next date from today (UTC midnights of the Mac's local days), and the days left to it. A day's Hijri\n// date is Umm al-Qura's moved by `adjust` days: +1 when the month starts a day later where you are.\nfunction upcoming(now, adjust) {\n  const hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });\n  if (hijri.resolvedOptions().calendar !== 'islamic-umalqura') return null;\n  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());\n  const found = {};\n  for (let offset = 0; offset <= LOOKAHEAD; offset++) {\n    const date = today + offset * DAY;\n    const parts = {};\n    for (const part of hijri.formatToParts(new Date(date - adjust * DAY))) parts[part.type] = Number(part.value);\n    for (const event of EVENTS) {\n      if (!found[event.key] && parts.month === event.month && parts.day === event.day) {\n        found[event.key] = { ...event, date, left: offset, year: parts.year };\n      }\n    }\n  }\n  return EVENTS.map((event) => found[event.key]).filter(Boolean).sort((a, b) => a.date - b.date);\n}\n\nfunction when(event, words) {\n  if (event.left === 0) return event.evening ? words.tonight : words.today;\n  if (event.left === 1) return event.evening ? words.tomorrowNight : words.tomorrow;\n  return event.left + ' ' + words.unit;\n}\n\nfunction render(input) {\n  const language = NAMES[input.language] ? input.language : 'en';\n  const names = NAMES[language];\n  const words = WORDS[language];\n  const adjust = Number(input.settings.adjust ?? 0) || 0;\n  const list = upcoming(new Date(input.now), adjust);\n  if (!list || !list.length) {\n    if (input.slot === 'timer') return null;\n    return ui.vstack([ui.text(words.title, { style: 'title' }), ui.text(words.none, { style: 'secondary' })]);\n  }\n  const locale = language === 'en' ? 'en-GB' : language;\n  const short = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });\n  const gregorian = (event) => short.format(new Date(event.date)) + (event.evening ? ' · ' + words.evening : '');\n  const hijri = (event) => event.day + ' ' + MONTHS[language][event.month] + ' ' + event.year;\n  const tint = (event) => (event.left <= 1 ? 'green' : 'accent');\n  const next = list[0];\n\n  if (input.slot === 'timer') {\n    return ui.hstack([ui.symbol('moon.stars'), ui.text(names[next.key]), ui.chip(when(next, words), { tint: tint(next) })]);\n  }\n  // A quarter of Today: the next one, its days left large.\n  if (input.size === 'small') {\n    const soon = next.left <= 1;\n    return ui.vstack([\n      ui.hstack([ui.symbol('moon.stars', { tint: 'accent' }), ui.text(words.next, { style: 'secondary' })]),\n      ui.text(names[next.key], { style: 'title' }),\n      ui.text(soon ? when(next, words) : String(next.left), { style: 'hero' }),\n      ui.text(soon ? gregorian(next) : words.unit + ' · ' + gregorian(next), { style: 'caption' })\n    ]);\n  }\n  const header = ui.hstack([ui.symbol('moon.stars', { tint: 'accent' }), ui.text(words.title, { style: 'title' }), ui.spacer(),\n    ui.text(adjust ? words.adjusted(adjust) : 'Umm al-Qura', { style: 'caption' })]);\n  // Half of Today: the next three.\n  if (input.size === 'medium') {\n    const rows = list.slice(0, 3).map((event) => ui.hstack([\n      ui.text(names[event.key]), ui.spacer(), ui.text(gregorian(event), { style: 'secondary' }), ui.chip(when(event, words), { tint: tint(event) })\n    ]));\n    return ui.vstack([header, ...rows]);\n  }\n  // All of Today: the year ahead, each with its Hijri date, and the note that they're estimates.\n  const rows = list.map((event) => ui.hstack([\n    ui.vstack([ui.text(names[event.key]), ui.text(hijri(event) + ' · ' + gregorian(event), { style: 'caption' })]),\n    ui.spacer(),\n    ui.chip(when(event, words), { tint: tint(event) })\n  ]));\n  return ui.vstack([header, ...rows, ui.divider(), ui.text(words.note, { style: 'caption' })]);\n}\n"
+    }
+  }
+}
