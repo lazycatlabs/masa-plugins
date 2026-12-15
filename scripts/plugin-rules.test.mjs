@@ -28,6 +28,18 @@ for (const url of ['http://api.example.com/', 'https://{units}.example.com/', 'h
 }
 assert.ok(packageProblem(web('https://api.example.com/', { permissions: [] })), 'web needs the internet permission');
 assert.ok(packageProblem(widget({ permissions: ['internet'] })), 'and the permission needs web');
+// Text and day settings: a line of text up to maxLength (60 unless given, at most 100), a day with nothing else.
+const name = { key: 'name', title: { en: 'Name' }, text: '' };
+const due = { key: 'due', title: { en: 'Due' }, date: true };
+assert.equal(packageProblem(widget({ settings: [name, { ...name, key: 'short', text: 'abc', maxLength: 3 }, due] })), undefined);
+assert.equal(packageProblem(web('https://api.example.com/{name}?d={due}', { settings: [name, due] })), undefined, 'typed text in an address is encoded');
+for (const [bad, why] of [[{ ...name, maxLength: 0 }, 'too short a limit'], [{ ...name, maxLength: 101 }, 'too long a limit'],
+  [{ ...name, text: 'abcd', maxLength: 3 }, 'a default over its limit'], [{ ...name, text: 1 }, 'not text'], [{ ...name, toggle: true }, 'two kinds'],
+  [{ ...name, date: true }, 'text and day'], [{ ...due, date: false }, 'date: false'], [{ ...due, maxLength: 10 }, 'a day with a limit'],
+  [{ ...due, place: true }, 'a day and a city'], [{ ...number, maxLength: 10 }, 'a limit on a number']]) {
+  assert.ok(packageProblem(widget({ settings: [bad] })), why);
+}
+assert.ok(packageProblem(widget({ settings: [due, { key: 'b', title: { en: 'B' }, toggle: true, showWhen: { key: 'due', equals: ['2026-12-31'] } }] })), 'no condition on a day');
 // Sections and showWhen.
 const sound = { key: 'sound', title: { en: 'Sound' }, section: 'alerts', choice: 'glass', choices: [{ value: 'glass', title: { en: 'G' } }, { value: 'file', title: { en: 'F' } }] };
 const file = { key: 'file', title: { en: 'File' }, section: 'alerts', audio: true, showWhen: { key: 'sound', equals: ['file'] } };

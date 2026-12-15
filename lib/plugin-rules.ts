@@ -17,11 +17,25 @@ export const PERMISSIONS = ['agents', 'focus', 'focusDetails', 'insights', 'noti
 const unique = (a: unknown[]) => new Set(a).size === a.length;
 const NUMBER_LIMIT = 100_000;
 const noneOf = (o: any, keys: string[]) => keys.every((k) => o[k] === undefined);
-/** One kind each: a switch (toggle), a menu (choice + choices), a whole number (number, min, max), a city (place: true) or a sound of your own (audio: true). */
+const TEXT_LIMIT = 100;
+const TEXT_DEFAULT_LIMIT = 60;
+/**
+ * One kind each: a switch (toggle), a menu (choice + choices), a whole number (number, min, max), a city (place: true), a
+ * sound of your own (audio: true), a line of text (text is its default, up to maxLength characters, 60 unless given, at
+ * most 100) or a day (date: true, YYYY-MM-DD, none until picked). Typed text is percent-encoded in a web address.
+ */
 const option = (o: any): boolean => {
   if (typeof o?.key !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(o.key) || !text(o.title)) return false;
   if (o.subtitle !== undefined && !text(o.subtitle)) return false;
   if (o.section !== undefined && typeof o.section !== 'string') return false;
+  const others = ['toggle', 'choice', 'choices', 'number', 'min', 'max', 'place', 'audio'];
+  if (o.text !== undefined) {
+    const limit = o.maxLength ?? TEXT_DEFAULT_LIMIT;
+    return typeof o.text === 'string' && noneOf(o, [...others, 'date']) && Number.isInteger(limit) && limit >= 1 && limit <= TEXT_LIMIT
+      && [...o.text].length <= limit;
+  }
+  if (o.date !== undefined) return o.date === true && noneOf(o, [...others, 'maxLength']);
+  if (o.maxLength !== undefined) return false;
   if (o.audio !== undefined) return o.audio === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max', 'place']);
   if (typeof o.toggle === 'boolean') return noneOf(o, ['choice', 'choices', 'number', 'min', 'max', 'place']);
   if (o.place !== undefined) return o.place === true && noneOf(o, ['toggle', 'choice', 'choices', 'number', 'min', 'max']);
@@ -46,7 +60,7 @@ function widgetProblem(w: any): string | undefined {
   const options = w.settings ?? [];
   if (!Array.isArray(options) || options.length > WIDGET.options || !unique(options.map((o: any) => o?.key))) return `widget.settings: up to ${WIDGET.options}, each key once.`;
   const o = options.findIndex((x: any) => !option(x));
-  if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, place: true or audio: true.`;
+  if (o >= 0) return `widget.settings[${o}]: a key, a title, and one of toggle (true or false), choice with 2 to ${WIDGET.choices} choices, number with min and max, place: true, audio: true, text (with maxLength up to ${TEXT_LIMIT}) or date: true.`;
   return layoutProblem(w, options) ?? webProblem(w, granted, options);
 }
 const KEY = /^[a-zA-Z][a-zA-Z0-9]{0,31}$/;
@@ -68,7 +82,8 @@ function layoutProblem(w: any, options: any[]): string | undefined {
     const when = o.showWhen;
     if (when === undefined) continue;
     const other = options.find((x) => x.key === when?.key);
-    if (!other || other === o || other.place !== undefined || other.audio !== undefined || !Array.isArray(when.equals)
+    if (!other || other === o || other.place !== undefined || other.audio !== undefined || other.text !== undefined
+      || other.date !== undefined || !Array.isArray(when.equals)
       || when.equals.length < 1 || when.equals.length > WIDGET.choices || !when.equals.every((v: unknown) => accepts(other, v))) {
       return `widget.settings[${i}].showWhen: the key of another switch, menu or number, and equals with 1 to ${WIDGET.choices} of its values.`;
     }
